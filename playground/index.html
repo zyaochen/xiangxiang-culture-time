@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>想想的中国文化与时间长河馆 · 3–6 岁</title>
+  <meta name="description" content="献给想想妈妈和想想的零广告离线中国文化馆：12 个中华传统节日 · 12 只生肖双面故事 · 32 句成语寓言 · 16 张古今对比翻翻卡 · 纯本机零上传隐私存储。">
+  <meta name="theme-color" content="#C23616">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="想想中国文化">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <div class="back-links">
+          <a class="back-link" href="../">← 回到《想想的中国文化与时间长河馆》电子书</a>
+          <a class="back-link" href="https://zyaochen.github.io/xiangxiang-encyclopedia/playground/">🌿 自然大百科</a>
+          <a class="back-link" href="https://zyaochen.github.io/xiangxiang-atlas/playground/">🌍 世界地图</a>
+          <a class="back-link" href="https://zyaochen.github.io/xiangxiang-art-music/playground/">🎨 名画古典乐</a>
+          <a class="back-link" href="https://zyaochen.github.io/xiangxiang-city-life/playground/">🏙️ 城市生活社会</a>
+        </div>
+        <h1>🏮 想想的中国文化与时间长河馆</h1>
+        <p class="subtitle">12 个中华传统节日 · 12 只生肖双面故事 · 32 句成语寓言 · 16 张古今对比翻翻卡 · 零广告纯本机隐私存储</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-offline-pack" class="primary-btn" type="button">📥 离线包（&lt;1MB）</button>
+        <button id="btn-random" class="coral-btn" type="button">🎲 抽 1 个成语</button>
+        <button id="btn-font-size" class="pill-btn" type="button" title="切换字号大小">A 字号</button>
+        <button id="btn-night" class="pill-btn" type="button" title="切换暖纸/暖杏护眼/暗夜">📜 护眼色</button>
+        <button id="btn-sfx" class="pill-btn" type="button">🔔 音效</button>
+      </div>
+    </header>
+
+    <nav class="tab-bar" role="tablist" aria-label="文化乐园功能切换">
+      <button class="tab-btn active" data-tab="festivals" type="button">🏮 12 个节日</button>
+      <button class="tab-btn" data-tab="zodiac" type="button">🐭 12 生肖</button>
+      <button class="tab-btn" data-tab="idioms" type="button">📜 32 句成语</button>
+      <button class="tab-btn" data-tab="river" type="button">⏳ 时间长河</button>
+      <button class="tab-btn" data-tab="shop" type="button">🛒 生肖年份店</button>
+      <button class="tab-btn" data-tab="quiz" type="button">🤔 文化小问答</button>
+      <button class="tab-btn" data-tab="print" type="button">🖨️ A4 打印</button>
+    </nav>
+
+    <!-- TAB 1: FESTIVALS -->
+    <section id="panel-festivals" class="panel active">
+      <div id="tonight-strip" class="tonight-strip"></div>
+      <div class="filter-box">
+        <div class="filter-row">
+          <input id="search-input" class="search-input" type="search" placeholder="搜节日名字或关键词（如：饺子 · 中秋 · 年糕）">
+          <button id="btn-reset-filter" class="pill-btn" type="button">重置</button>
+        </div>
+        <div class="filter-row" style="margin-bottom:0;">
+          <div id="season-chips" class="h-chips"></div>
+        </div>
+        <details class="more-filters">
+          <summary>🎛️ 更多筛选与想想设置（年龄段 · 春夏 / 秋冬） ▾</summary>
+          <div class="kid-bar">
+            <div class="kid-bar-group">
+              <strong>讲解年龄：</strong>
+              <button class="age-pill active" data-age="age3" type="button">3 岁 · 指着看</button>
+              <button class="age-pill" data-age="age4" type="button">4 岁 · 为什么</button>
+              <button class="age-pill" data-age="age5" type="button">5–6 岁 · 小科学家</button>
+            </div>
+          </div>
+        </details>
+      </div>
+      <div class="stats-bar">
+        <span id="festival-count"></span>
+        <span id="festival-fav-stat"></span>
+      </div>
+      <div id="festival-grid" class="card-grid"></div>
+    </section>
+
+    <!-- TAB 2: ZODIAC -->
+    <section id="panel-zodiac" class="panel">
+      <div class="filter-box">
+        <div class="filter-row">
+          <span class="filter-label">按元素：</span>
+          <button class="pill-btn active" data-zodiac-cat="all" type="button">全部 12</button>
+          <button class="pill-btn" data-zodiac-cat="first" type="button">前 6 只</button>
+          <button class="pill-btn" data-zodiac-cat="second" type="button">后 6 只</button>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <span id="zodiac-count"></span>
+        <span id="zodiac-fav-stat"></span>
+      </div>
+      <div id="zodiac-grid" class="card-grid"></div>
+    </section>
+
+    <!-- TAB 3: IDIOMS -->
+    <section id="panel-idioms" class="panel">
+      <div class="filter-box">
+        <div class="filter-row">
+          <input id="idiom-search" class="search-input" type="search" placeholder="搜成语或关键词（如：坚持 · 智慧 · 父母）">
+          <button id="btn-reset-idiom" class="pill-btn" type="button">重置</button>
+        </div>
+        <div class="filter-row" style="margin-bottom:0;">
+          <div id="idiom-chips" class="h-chips"></div>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <span id="idiom-count"></span>
+        <span id="idiom-fav-stat"></span>
+      </div>
+      <div id="idiom-grid" class="card-grid"></div>
+    </section>
+
+    <!-- TAB 4: TIME LONG RIVER -->
+    <section id="panel-river" class="panel">
+      <div class="game-card" style="max-width:1180px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
+          <h2 style="margin:0;font-size:1.2rem;">⏳ 古今对比长廊</h2>
+          <span style="font-size:0.84rem;color:var(--muted);">横向左右滑动，拍打卡片古今对比！</span>
+        </div>
+        <div class="time-axis" style="margin-top:0.85rem;">
+          <div class="time-track" id="time-track"></div>
+        </div>
+        <div style="margin-top:0.95rem;font-size:0.85rem;color:var(--muted);">小提醒：每张卡左边是「很久很久以前」，右边是「现在我们」。想想可以挑 3 张最喜欢的卡片，回家和爸爸妈妈做一个小手工！</div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ZODIAC YEAR SHOP -->
+    <section id="panel-shop" class="panel">
+      <div class="game-card" style="max-width:820px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
+          <h2 style="margin:0;font-size:1.2rem;">🛒 生肖年份店</h2>
+          <button id="btn-apply-random" class="primary-btn" type="button">🎂 我设好了生日</button>
+        </div>
+        <p style="font-size:0.84rem;color:var(--muted);margin:0.4rem 0 0.6rem;">想想的生日是哪一年？选择之后，我们将用喜庆的灯笼标记起来！</p>
+        <div style="display:flex;gap:0.55rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+          <select id="year-select" class="pill-btn">
+            <option value="2020">🐭 2020 · 鼠</option>
+            <option value="2021">🐮 2021 · 牛</option>
+            <option value="2022">🐯 2022 · 虎</option>
+            <option value="2023">🐰 2023 · 兔</option>
+            <option value="2024">🐉 2024 · 龙</option>
+            <option value="2025" selected>🐍 2025 · 蛇</option>
+            <option value="2026">🐴 2026 · 马</option>
+            <option value="2027">🐑 2027 · 羊</option>
+          </select>
+          <button id="btn-apply-year" class="coral-btn" type="button">✓ 应用生日</button>
+        </div>
+        <div class="zodiac-shop" id="zodiac-shop"></div>
+        <div id="zodiac-shop-feedback" style="font-size:0.86rem;color:var(--muted);margin-top:0.65rem;text-align:center;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: CULTURE QUIZ -->
+    <section id="panel-quiz" class="panel">
+      <div class="game-card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.6rem;">
+          <h2 style="margin:0;font-size:1.2rem;">🤔 中华成语小问答</h2>
+          <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+            <select id="quiz-scope" class="pill-btn">
+              <option value="all">全部 32 句成语</option>
+              <option value="persistence">坚持篇</option>
+              <option value="wisdom">智慧篇</option>
+              <option value="family">父母互助篇</option>
+            </select>
+            <button id="btn-quiz-next" class="primary-btn" type="button">下一题 →</button>
+          </div>
+        </div>
+        <p id="quiz-score-line" style="font-size:0.84rem;color:var(--muted);margin:0.5rem 0 0.8rem;"></p>
+        <div id="quiz-question" class="age-box highlight"></div>
+        <div id="quiz-options" class="game-options"></div>
+        <div id="quiz-feedback" style="margin-top:0.9rem;font-size:0.9rem;font-weight:700;"></div>
+      </div>
+    </section>
+
+    <!-- TAB 7: A4 PRINT CENTER -->
+    <section id="panel-print" class="panel">
+      <div class="filter-box no-print">
+        <div class="filter-row">
+          <span class="filter-label">打印样式：</span>
+          <button class="pill-btn active" data-print-mode="zodiac" type="button">🐭 12 生肖闪卡</button>
+          <button class="pill-btn" data-print-mode="idioms" type="button">📜 12 句成语闪卡</button>
+          <button class="pill-btn" data-print-mode="festivals" type="button">🏮 12 节日闪卡</button>
+        </div>
+        <div class="filter-row">
+          <button id="btn-do-print" class="primary-btn" type="button">🖨️ 一键打印 A4 纸卡</button>
+        </div>
+      </div>
+      <div id="print-preview" class="print-sheet"></div>
+    </section>
+  </main>
+
+  <!-- Detail Modal -->
+  <div id="detail-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="modal-title" style="margin:0;font-size:1.35rem;"></h2>
+          <div id="modal-sub" style="font-size:0.84rem;color:var(--muted);margin-top:0.15rem;"></div>
+        </div>
+        <div style="display:flex;gap:0.42rem;flex-wrap:wrap;">
+          <button id="btn-speak-card" class="primary-btn" type="button">🔊 中文口播</button>
+          <button id="btn-stop-speak" class="pill-btn" type="button">⏹ 停</button>
+          <button id="btn-close-modal" class="pill-btn" type="button">✕</button>
+        </div>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+# Online edition of book/, published to GitHub Pages by .github/workflows/pages.yml.
+site_name: 想想的中国文化与时间长河馆
+site_url: https://zyaochen.github.io/xiangxiang-culture-time/
+site_description: 献给想想妈妈和想想的 3–6 岁中华传统理解绘本馆：12 个中华传统节日 + 12 只生肖小动物双面故事 + 32 句中华成语寓言 + 16 张古今对比翻翻卡 · 零广告 PWA 离线游乐场。
+repo_url: https://github.com/zyaochen/xiangxiang-culture-time
+repo_name: zyaochen/xiangxiang-culture-time
+edit_uri: blob/main/book/
+docs_dir: book
+site_dir: site
+copyright: 献给想想和妈妈 · <a href="https://github.com/zyaochen/xiangxiang-culture-time">xiangxiang-culture-time</a> · <a href="https://zyaochen.github.io/xiangxiang-encyclopedia/">姐妹馆：自然大百科</a> · <a href="https://zyaochen.github.io/xiangxiang-atlas/">世界地图</a> · <a href="https://zyaochen.github.io/xiangxiang-art-music/">名画古典乐</a> · <a href="https://zyaochen.github.io/xiangxiang-city-life/">城市生活社会</a> · MIT
+
+theme:
+  name: material
+  custom_dir: docs-site/overrides
+  language: zh
+  features:
+    - navigation.instant
+    - navigation.instant.progress
+    - navigation.sections
+    - navigation.path
+    - navigation.footer
+    - navigation.top
+    - navigation.tracking
+    - search.highlight
+    - content.action.view
+    - toc.follow
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-night, name: 切换到夜间模式 }
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/weather-sunny, name: 切换到暖纸模式 }
+  font: false
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search:
+      lang: en
+      separator: '[\s​\-_,:!=\[\]()"`/]+|\.(?!\d)|&[lg]t;|(?!\b)(?=[A-Z][a-z])|(?<=[㐀-鿿])|(?=[㐀-鿿])'
+
+hooks:
+  - docs-site/hooks.py
+
+markdown_extensions:
+  - tables
+  - attr_list
+  - md_in_html
+  - admonition
+  - footnotes
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+extra:
+  repo_prefix: "book"
+  nav_stages:
+    指南: 零、3-6 岁认识中华文化是「传承，更是爱的样子」（CULT-01）
+    中华节日馆·春夏篇: 一、春夏天节日（CULT-02）
+    中华节日馆·秋冬篇: 二、秋冬天节日（CULT-03）
+    中华美食馆: 三、节日美食故事（CULT-04）
+    中国生肖馆 I: 四、生肖鼠牛虎兔龙蛇（CULT-05）
+    中国生肖馆 II: 五、生肖马羊猴鸡狗猪（CULT-06）
+    中华成语馆·坚持篇: 六、成语·坚持（CULT-07）
+    中华成语馆·智慧篇: 七、成语·智慧（CULT-08）
+    中华成语馆·父母篇: 八、成语·父母互爱（CULT-09）
+    古今对比长廊: 九、16 张时间长河翻翻卡（CULT-10）
+    岁月轮回馆: 十、24 节气（CULT-11）
+    中华文化小仪式: 十一、每月小种植（CULT-12）
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/zyaochen/xiangxiang-culture-time

@@ -1,0 +1,31 @@
+{
+  "name": "想想的中国文化与时间长河馆 · 3–6 岁",
+  "short_name": "想想中国文化",
+  "description": "献给想想妈妈和想想的零广告离线中国文化馆：12 个中华传统节日 · 12 只生肖双面故事 · 32 句成语寓言 · 16 张古今对比翻翻卡 · 零广告纯本机隐私存储。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#C23616",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
