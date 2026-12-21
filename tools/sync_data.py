@@ -485,26 +485,26 @@ def render_outputs() -> dict[Path, str]:
         + "\n".join(render_zodiac(z) for z in z_second)
     )
 
-    # 07-09 idiom chapters: 32 idioms split as 11/11/10
-    idioms_1 = idioms[:11]
-    idioms_2 = idioms[11:22]
-    idioms_3 = idioms[22:]
+    # 07-09 idiom chapters: 25 idioms split as 9/8/8 (after deduping 7 fabricated entries)
+    idioms_1 = idioms[:9]
+    idioms_2 = idioms[9:17]
+    idioms_3 = idioms[17:]
     outputs[BOOK_DIR / "07-idioms-persistence.md"] = (
-        "# CULT-07｜中华成语馆·坚持篇｜锲而不舍、精卫填海、女娲补天、夸父追日\n\n"
-        "![30 句智慧故事](assets/svg/03-idiom-board.svg)\n\n"
-        "> 本章收录 **前 11 句成语故事**（愚公移山 · 塞翁失马 · 南辕北辙 · 井底之蛙 · 叶公好龙 · 画蛇添足 · 亡羊补牢 · 指鹿为马 · 掩耳盗铃 · 打草惊蛇 · 背水一战），围绕「坚持」、「坚韧」与「责任」。\n\n"
+        "# CULT-07｜中华成语馆·坚持篇｜愚公移山、精卫填海、女娲补天、夸父追日\n\n"
+        "![25 句智慧故事](assets/svg/03-idiom-board.svg)\n\n"
+        "> 本章收录 **前 9 句成语故事**（愚公移山 · 塞翁失马 · 南辕北辙 · 井底之蛙 · 叶公好龙 · 画蛇添足 · 亡羊补牢 · 指鹿为马 · 掩耳盗铃），围绕「坚持」、「责任」与「诚实」。\n\n"
         + "\n".join(render_idiom(s) for s in idioms_1)
     )
     outputs[BOOK_DIR / "08-idioms-wisdom.md"] = (
-        "# CULT-08｜中华成语馆·智慧篇｜望梅止渴、夸父追日、精卫填海、女娲补天、对牛弹琴\n\n"
-        "![30 句智慧故事](assets/svg/03-idiom-board.svg)\n\n"
-        "> 本章收录 **中段 11 句成语故事**（望梅止渴 · 夸父追日 · 精卫填海 · 女娲补天 · 对牛弹琴 · 班门弄斧 · 三人成虎 · 亡羊得牛 · 盲人摸象），教孩子聪明、方向、真诚、谦卑、补救。\n\n"
+        "# CULT-08｜中华成语馆·智慧篇｜望梅止渴、背水一战、对牛弹琴、盲人摸象\n\n"
+        "![25 句智慧故事](assets/svg/03-idiom-board.svg)\n\n"
+        "> 本章收录 **中段 8 句成语故事**（望梅止渴 · 背水一战 · 对牛弹琴 · 班门弄斧 · 三人成虎 · 盲人摸象 · 画龙点睛），教孩子方向、勇气、谦虚与灵感。\n\n"
         + "\n".join(render_idiom(s) for s in idioms_2)
     )
     outputs[BOOK_DIR / "09-idioms-family.md"] = (
-        "# CULT-09｜中华成语馆·父母篇｜画龙点睛、井底蚌精、杯水车薪、狗尾续貂、班门弄斧\n\n"
-        "![30 句智慧故事](assets/svg/03-idiom-board.svg)\n\n"
-        "> 本章收录 **后段 10 句成语故事**，助孩子与父母互敬互爱，学习尊敬、感恩、聆听、学习与谦虚。\n\n"
+        "# CULT-09｜中华成语馆·家庭篇｜打草惊蛇、杯水车薪、狗尾续貂、孔融让梨\n\n"
+        "![25 句智慧故事](assets/svg/03-idiom-board.svg)\n\n"
+        "> 本章收录 **后段 8 句成语故事**（打草惊蛇 · 杯水车薪 · 狗尾续貂 · 沐猴而冠 · 厚此薄彼 · 孔融让梨），教孩子谨慎、能力、诚实、谦虚与礼让。\n\n"
         + "\n".join(render_idiom(s) for s in idioms_3)
     )
 

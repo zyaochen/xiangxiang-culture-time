@@ -59,7 +59,7 @@ class TestCultureData(unittest.TestCase):
             (ROOT / "data" / "culture.json").read_text(encoding="utf-8")
         )
         idioms = culture["idioms"]
-        self.assertEqual(len(idioms), 32)
+        self.assertEqual(len(idioms), 25)
         for s in idioms:
             for k in (
                 "id",

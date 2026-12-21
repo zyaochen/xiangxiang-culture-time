@@ -7,9 +7,16 @@ from __future__ import annotations
 
 from culture_enrich_estates import zodiac_gold2
 from culture_enrich_gold import gold_enrichment
+from culture_estates2 import festivals_gold2, time_cards_gold
+from culture_idioms_gold_part1 import idioms_gold
+from culture_idioms_gold_part2 import idioms_gold_part2
 
 GOLD = gold_enrichment()
 GOLD.update(zodiac_gold2())
+GOLD.update(festivals_gold2())
+GOLD.update(time_cards_gold())
+GOLD.update(idioms_gold())
+GOLD.update(idioms_gold_part2())
 
 POEM_BY_FESTIVAL = {
     "春节": ("「爆竹声中一岁除，春风送暖入屠苏」", "王安石《元日》 · 宋诗"),

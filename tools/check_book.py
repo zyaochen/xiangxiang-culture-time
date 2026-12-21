@@ -31,8 +31,8 @@ def main() -> int:
         errs.append(f"Expected 12 festivals, got {len(culture['festivals'])}")
     if len(culture["zodiac"]) != 12:
         errs.append(f"Expected 12 zodiac stories, got {len(culture['zodiac'])}")
-    if len(culture["idioms"]) != 32:
-        errs.append(f"Expected 32 idioms, got {len(culture['idioms'])}")
+    if len(culture["idioms"]) != 25:
+        errs.append(f"Expected 25 idioms, got {len(culture['idioms'])}")
     if len(culture["time_cards"]) != 16:
         errs.append(f"Expected 16 time cards, got {len(culture['time_cards'])}")
 
