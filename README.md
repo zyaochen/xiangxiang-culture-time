@@ -1,5 +1,7 @@
 # 想想的中国文化与时间长河馆 · 3–6 岁
 
+[![六馆首页](https://img.shields.io/badge/🏠-六馆首页-f5d8b5?style=flat-square)](https://zyaochen.github.io/xiangxiang/)
+
 > 献给想想妈妈和想想的 3–6 岁中华传统理解绘本馆与零广告 PWA 游乐场
 
 ## 这是什么
