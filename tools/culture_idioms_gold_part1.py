@@ -175,7 +175,7 @@ def idioms_gold() -> dict:
                 "explain": "答对啦！「指鹿为马」是秦朝末期的宦官赵高，把鹿说成马来试探群臣。",
             },
             "lookalikes": ["quanludi", "dengdryan"],
-            "sister_link": "🏛️ [去世界地图馆看西安](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🏮 [去犬戎文化长河馆看秦朝](https://zyaochen.github.io/xiangxiang-culture-time/)",
+            "sister_link": "🏛️ [去世界地图馆看西安](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🏮 [去中国文化与时间长河馆看秦朝](https://zyaochen.github.io/xiangxiang-culture-time/)",
         },
         "quanludi": {
             "habitat": "《吕氏春秋·自知》记载：有个人想偷别人家大钟，但钟太大，一人抬不动。他心想：「敲钟时会响，被发现就糟了。」于是他把耳朵捂住，觉得这样就没人听得见，冲进去抱钟。结果钟声一响，他被守卫当场抓住。",
@@ -195,7 +195,7 @@ def idioms_gold() -> dict:
                 "explain": "答对啦！「掩耳盗铃」是想偷钟的人捂住自己耳朵，以为别人听不到钟声。",
             },
             "lookalikes": ["shulujx", "lougenpi"],
-            "sister_link": "🏛️ [去世界地图馆看秦国](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🏮 [去犬戎文化长河馆看耳朵](https://zyaochen.github.io/xiangxiang-culture-time/)",
+            "sister_link": "🏛️ [去世界地图馆看秦国](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🏮 [去中国文化与时间长河馆看耳朵](https://zyaochen.github.io/xiangxiang-culture-time/)",
         },
         "dengdryan": {
             "habitat": "唐代《晋书·束皙传》已有「打草惊蛇、小题大作」之语；宋代《南唐书》记载：南唐的鲁公告诉他的朋友：「你若惊动了那条蛇，它便会跑来咬你。」后泛指做某件事时不谨慎、「惊动对方」让本可公平解决的问题恶化。",
@@ -235,7 +235,7 @@ def idioms_gold() -> dict:
                 "explain": "答对啦！「背水一战」是汉将韩信对赵国的著名战役。",
             },
             "lookalikes": ["caimeng", "yugong"],
-            "sister_link": "🏛️ [去世界地图馆看黄河](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🏮 [去犬戎文化长河馆看汉代](https://zyaochen.github.io/xiangxiang-culture-time/)",
+            "sister_link": "🏛️ [去世界地图馆看黄河](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🏮 [去中国文化与时间长河馆看汉代](https://zyaochen.github.io/xiangxiang-culture-time/)",
         },
         "caimeng": {
             "habitat": "刘义庆《世说新语·假谲》记载：魏武帝曹操带领大军在炎热的天气里长途行军，士兵们都口渴到极点。曹操远远望见前方没有水源，就大声说：「前方有一片梅林，结满了又酸又甜的梅子，吃一颗就解渴！」士兵们听到梅子，口中都流出津液，口渴感消失，精神一下子振奋起来，加快脚步赶到目的地。",
@@ -275,7 +275,7 @@ def idioms_gold() -> dict:
                 "explain": "答对啦！「夸父追日」出自《山海经》，是先秦地理志。",
             },
             "lookalikes": ["yugong", "jingwei"],
-            "sister_link": "🏮 [去犬戎文化长河馆看太阳](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看黄河](https://zyaochen.github.io/xiangxiang-encyclopedia/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看太阳](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看黄河](https://zyaochen.github.io/xiangxiang-encyclopedia/)",
         },
         "jingwei": {
             "habitat": "《山海经·北山经》记载：炎帝的小女儿女娃到东海游玩，不幸在大海中溺亡，化作一只小鸟，名叫「精卫」。她每天从西山衔石子和草枝，飞临东海，将石子投下，决心把东海填平。",
@@ -315,6 +315,6 @@ def idioms_gold() -> dict:
                 "explain": "答对啦！「女娲补天」出自《淮南子》，是西汉刘安主持编纂的。",
             },
             "lookalikes": ["jingwei", "kuafu"],
-            "sister_link": "🏮 [去犬戎文化长河馆看女娲](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看天空](https://zyaochen.github.io/xiangxiang-encyclopedia/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看女娲](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看天空](https://zyaochen.github.io/xiangxiang-encyclopedia/)",
         },
     }

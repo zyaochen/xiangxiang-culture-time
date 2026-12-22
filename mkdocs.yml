@@ -1,7 +1,7 @@
 # Online edition of book/, published to GitHub Pages by .github/workflows/pages.yml.
 site_name: 想想的中国文化与时间长河馆
 site_url: https://zyaochen.github.io/xiangxiang-culture-time/
-site_description: 献给想想妈妈和想想的 3–6 岁中华传统理解绘本馆：12 个中华传统节日 + 12 只生肖小动物双面故事 + 32 句中华成语寓言 + 16 张古今对比翻翻卡 · 零广告 PWA 离线游乐场。
+site_description: 献给想想妈妈和想想的 3–6 岁中华传统理解绘本馆：12 个中华传统节日 + 12 只生肖小动物双面故事 + 25 句中华成语寓言 + 16 张古今对比翻翻卡 · 零广告 PWA 离线游乐场。
 repo_url: https://github.com/zyaochen/xiangxiang-culture-time
 repo_name: zyaochen/xiangxiang-culture-time
 edit_uri: blob/main/book/
@@ -52,6 +52,7 @@ markdown_extensions:
   - attr_list
   - md_in_html
   - admonition
+  - pymdownx.details
   - footnotes
   - toc:
       permalink: true
@@ -72,7 +73,7 @@ extra:
     中国生肖馆 II: 五、生肖马羊猴鸡狗猪（CULT-06）
     中华成语馆·坚持篇: 六、成语·坚持（CULT-07）
     中华成语馆·智慧篇: 七、成语·智慧（CULT-08）
-    中华成语馆·父母篇: 八、成语·父母互爱（CULT-09）
+    中华成语馆·家庭篇: 八、成语·家庭与礼让（CULT-09）
     古今对比长廊: 九、16 张时间长河翻翻卡（CULT-10）
     岁月轮回馆: 十、24 节气（CULT-11）
     中华文化小仪式: 十一、每月小种植（CULT-12）

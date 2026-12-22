@@ -6,7 +6,7 @@
 
 ## F05 · 七夕节（牛郎织女的星河相会）（农历七月初七）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🏮 🌌</span>
   <span class="enc-pill enc-pill-warm">📅 农历七月初七</span>
@@ -39,7 +39,7 @@
 
 ## F06 · 中秋节（月亮最圆的思念）（农历八月十五）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🏮 🥮</span>
   <span class="enc-pill enc-pill-warm">📅 农历八月十五</span>
@@ -72,7 +72,7 @@
 
 ## F07 · 重阳节（尊老敬老的节）（农历九月九日）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🏮 🏔️</span>
   <span class="enc-pill enc-pill-warm">📅 农历九月九日</span>
@@ -82,7 +82,7 @@
 > **🌏 节日氛围**：重阳节（农历九月初九）是中国传统的「老人节」。这天人们喜欢爬山登高、赏菊花、喝菊花酒，祝福爷爷奶奶健健康康。
 > **📜 时代背景**：重阳节起源于先秦时期，古人认为「九」是阳数，九月初九「九九重阳」是吉祥之日。唐代被正式定为节日；1989 年中国将重阳节定为「老人节」，2012 年写入法律。
 
-- **👶 3 岁指着看**：全家一起陪同爷爷奶奶爬山，吃桂花糕，妈妈孩子们还会给爷爷拜个『人生之酒』！
+- **👶 3 岁指着看**：陪着爷爷奶奶、外公外婆去登高看秋叶，一起吃香甜的桂花重阳糕！
 - **🤔 4 岁为什么**：重阳节由于『九九』与「久久」谐音，自唐朝就是尊敬老人的节日！
 - **🔬 5–6 岁小科学家**：中国每年重阳节会有超过 1,000 万老人得到孩子的祝福与温心！
 - **🍽️ 这天该吃**：重阳糕（桂花糕 / 蜜糖糕 / 芝麻糕）
@@ -105,7 +105,7 @@
 
 ## F08 · 腊八节（新一年的开始）（农历腊月初八）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🏮 🍚</span>
   <span class="enc-pill enc-pill-warm">📅 农历腊月初八</span>
@@ -138,7 +138,7 @@
 
 ## F09 · 小年（春节的哨兵）（农历腊月二十三或二十四）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🏮 🎉</span>
   <span class="enc-pill enc-pill-warm">📅 农历腊月二十三或二十四</span>
@@ -171,7 +171,7 @@
 
 ## F10 · 除夕（一年最后的温柔）（农历十二月三十日（或二十九））
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🏮 🎊</span>
   <span class="enc-pill enc-pill-warm">📅 农历十二月三十日（或二十九）</span>
@@ -184,7 +184,7 @@
 - **👶 3 岁指着看**：全家一起吃完年夜饭，点亮灯迎接凌晨 12 点的烟花！
 - **🤔 4 岁为什么**：除夕源于 4,000 多年前，是最早的「家庭团圆通宵」夜晚！
 - **🔬 5–6 岁小科学家**：中国农历的最后一天，家家户户都会留下来，一起送走烦恼，拥抱新一年的清晨！
-- **🍽️ 这天该吃**：年夜饭（白鱼+红烧肉+鱼+蒸年糕+炒菜+甜点+汤圆）
+- **🍽️ 这天该吃**：年夜饭（清蒸鱼「年年有余」、红烧肉、蒸年糕、饺子、时令青菜）
 - **✨ 哇！冷知识**：除夕夜晚吃饭时，中国每一口锅都会同时煮 ≥ 12 道菜！
 - **🔍 放大镜 3 个特征**：
   - 「守岁」：全家一起坐到新年钟声敲响
@@ -204,7 +204,7 @@
 
 ## F12 · 冬至（一年最冷最香的饺子）（公历 12 月 21 日或 22 日）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🏮 ❄️</span>
   <span class="enc-pill enc-pill-warm">📅 公历 12 月 21 日或 22 日</span>

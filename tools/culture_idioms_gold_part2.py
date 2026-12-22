@@ -49,7 +49,7 @@ def idioms_gold_part2() -> dict:
                 "explain": "答对啦！「班」指鲁班，是中国最伟大的木工祖师，成语意为「在行家面前卖弄本事」。",
             },
             "lookalikes": ["aici", "yuechuddn"],
-            "sister_link": "🏮 [去犬戎文化长河馆看鲁班](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🎨 [去艺术古典乐馆看木工作坊](https://zyaochen.github.io/xiangxiang-art-music/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看鲁班](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🎨 [去艺术古典乐馆看木工作坊](https://zyaochen.github.io/xiangxiang-art-music/)",
         },
         "shenjdeng": {
             "habitat": "《战国策·魏策二》记载：魏国大臣庞藉奉魏惠王之命出使赵国，临行前问魏惠王：「如果有人说赵国有老虎，您相信吗？」魏惠王说：「不信。」庞藉问：「如果两个人都说有，您信吗？」魏惠王说：「开始怀疑。」庞藉又问：「如果第三个人也这么说，您信吗？」魏惠王说：「我就信了。」庞藉于是告诫魏惠王：老虎明明没有，但三个人都这么说，就成了「事实」，这就是我第一次感到可怕。",
@@ -69,7 +69,7 @@ def idioms_gold_part2() -> dict:
                 "explain": "答对啦！「三人成虎」意思是谎话重复多遍，人们就会信以为真。",
             },
             "lookalikes": ["quanludi", "shulujx"],
-            "sister_link": "🏛️ [去世界地图馆看魏国](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🏮 [去犬戎文化长河馆看老虎](https://zyaochen.github.io/xiangxiang-culture-time/)",
+            "sister_link": "🏛️ [去世界地图馆看魏国](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🏮 [去中国文化与时间长河馆看老虎](https://zyaochen.github.io/xiangxiang-culture-time/)",
         },
         "lougenpi": {
             "habitat": "南朝梁代《百喻经》记载：有位国王想让 4 个盲人认识大象，他牵来一头大象让盲人们摸。摸到耳朵的说「大象就像一面大蒲扇」；摸到腿的说「大象就像一根大柱子」；摸到身体的说「大象就像一堵墙」；摸到尾巴的说「大象就像一条大绳子」。4 个人争执不下，每个人都说得对，但每个人又都「只摸到了一部分」。",
@@ -149,7 +149,7 @@ def idioms_gold_part2() -> dict:
                 "explain": "答对啦！「狗尾续貂」原是晋朝百姓讽刺官员继承名不副实，后泛指前后不称。",
             },
             "lookalikes": ["huaibi", "muhuan"],
-            "sister_link": "🏛️ [去世界地图馆看东晋](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🏮 [去犬戎文化长河馆看晋朝](https://zyaochen.github.io/xiangxiang-culture-time/)",
+            "sister_link": "🏛️ [去世界地图馆看东晋](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🏮 [去中国文化与时间长河馆看晋朝](https://zyaochen.github.io/xiangxiang-culture-time/)",
         },
         "muhuan": {
             "habitat": "《史记·项羽本纪》记载：秦朝灭亡后，项羽进入咸阳，烧毁了秦宫。有人劝项羽在关中建都，项羽说：「富贵不归故乡，如衣绣夜行（穿了漂亮衣服在夜晚走路，谁能看到呢）？」这人就私下里议论：「人们说楚人沐猴而冠（意思是：楚人虽然表面像人，其实骨子里还是猴子」，果然项羽听到后很生气，把这个人烹煮了。「沐猴而冠」字面意思是「刚洗完澡戴帽子的猴子」，比喻表面装扮成人样，实际上并不能掩盖本质。",
@@ -169,7 +169,7 @@ def idioms_gold_part2() -> dict:
                 "explain": "答对啦！「沐猴而冠」字面意思是「刚洗完澡戴帽子的猴子」，讽刺表面装扮、本质不变的人。",
             },
             "lookalikes": ["gourohudan", "houshi"],
-            "sister_link": "🏛️ [去世界地图馆看楚国](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🏮 [去犬戎文化长河馆看秦汉](https://zyaochen.github.io/xiangxiang-culture-time/)",
+            "sister_link": "🏛️ [去世界地图馆看楚国](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🏮 [去中国文化与时间长河馆看秦汉](https://zyaochen.github.io/xiangxiang-culture-time/)",
         },
         "houshi": {
             "habitat": "南朝梁代《世说新语》与唐代房玄龄《晋书·王濛传》都曾使用过「厚此薄彼」这个成语。原意是「看重这个家而看轻那个家」，一般指待人处事有偏心。",

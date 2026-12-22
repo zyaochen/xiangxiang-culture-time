@@ -2,11 +2,11 @@
 
 ![中华节日](assets/svg/01-festival-calendar.svg)
 
-> 本章收录 **5 个春夏天节日**，与孩子一起：贴对联、看灯笼、祭悼祖先、赛龙舟、吃春卷！
+> 本章收录 **5 个春夏天节日**，与孩子一起：贴对联、看灯笼、缅怀祖先、赛龙舟、吃春卷！
 
 ## F01 · 春节（中国新年）（农历正月初一）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🏮 🧧</span>
   <span class="enc-pill enc-pill-warm">📅 农历正月初一</span>
@@ -39,7 +39,7 @@
 
 ## F02 · 元宵节（灯节）（农历正月十五）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🏮 🏮</span>
   <span class="enc-pill enc-pill-warm">📅 农历正月十五</span>
@@ -72,7 +72,7 @@
 
 ## F03 · 清明节（思念祖先的日子）（公历 4 月 4 日或 5 日）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🏮 🌸</span>
   <span class="enc-pill enc-pill-warm">📅 公历 4 月 4 日或 5 日</span>
@@ -103,9 +103,9 @@
 
     **答案**：**A. 是** — 答对啦！清明是中国传统节日里唯一一个同时是节气的节日。
 
-## F04 · 端午节（纪忪诗人的节日）（农历五月初五）
+## F04 · 端午节（纪念屈原的龙舟节）（农历五月初五）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🏮 🐉</span>
   <span class="enc-pill enc-pill-warm">📅 农历五月初五</span>
@@ -115,7 +115,7 @@
 > **🌏 节日氛围**：端午节（农历五月初五）家家包粽子、挂艾草与菖蒲。南方水乡有龙舟比赛:鼓声咚咚、船桨齐齐,大人小孩都在岸边加油。
 > **📜 时代背景**：端午最广为流传的起源是纪念战国时期（约公元前 278 年）投汨罗江的楚国诗人屈原。2009 年端午节成为中国首个入选世界非物质文化遗产的传统节日。
 
-- **👶 3 岁指着看**：吃粽子、看龙舟、绑五彩绳，妈妈还给想想抹上一点点雄黄香包！
+- **👶 3 岁指着看**：吃甜甜的粽子、看长长的彩色龙舟在水上划呀划，手腕上系一根五彩绳！
 - **🤔 4 岁为什么**：端午节纪念爱国诗人屈原已有 2,300 多年历史！
 - **🔬 5–6 岁小科学家**：端午节是中国最古老的健康节，通过吃粽子、插艾叶、赛舟，传承家人『平安』的心愿！
 - **🍽️ 这天该吃**：粽子（甜的豆沙三角粽 / 咸的肉粽）
@@ -138,7 +138,7 @@
 
 ## F11 · 立春（大地响起春天的铃声）（公历 2 月 3 日或 4 日）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🏮 🌸</span>
   <span class="enc-pill enc-pill-warm">📅 公历 2 月 3 日或 4 日</span>

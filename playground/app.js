@@ -14,12 +14,12 @@
   const Z_BY_ID = Object.fromEntries(ZODIAC.map((z) => [z.id, z]));
   const I_BY_ID = Object.fromEntries(IDIOMS.map((s) => [s.id, s]));
 
-  const CACHE_NAME = "xiangxiang-culture-time-v1";
+  const CACHE_NAME = "xiangxiang-culture-time-v2";
   const PROFILE_KEY = "xiangxiang_culture_time_profile_v1";
 
-  const QUIZ_PERSISTENCE = ["I01", "I13", "I14", "I15", "I11", "I12", "I25", "I23", "I29", "I31"];
-  const QUIZ_WISDOM = ["I02", "I03", "I04", "I05", "I06", "I08", "I09", "I10", "I20", "I22"];
-  const QUIZ_FAMILY = ["I07", "I16", "I17", "I18", "I21", "I24", "I26", "I27", "I28", "I30"];
+  const QUIZ_PERSISTENCE = ["yugong", "jingwei", "nuxia", "kuafu", "chishui", "caimeng", "wanjx", "yuechuddn"];
+  const QUIZ_WISDOM = ["sleon", "nanji", "jingdiwa", "lougenpi", "zhangonglong", "huaibi", "dengdryan", "beizhou", "aici"];
+  const QUIZ_FAMILY = ["rangli", "shulujx", "quanludi", "shenjdeng", "banjhan", "gourohudan", "muhuan", "houshi"];
 
   function loadProfile() {
     const base = {
@@ -322,14 +322,14 @@
   function renderIdiomChips() {
     const box = document.getElementById("idiom-chips");
     if (!box) return;
-    const firstBatch = IDIOMS.slice(0, 11);
-    const secondBatch = IDIOMS.slice(11, 22);
-    const thirdBatch = IDIOMS.slice(22);
+    const firstBatch = IDIOMS.filter((s) => QUIZ_PERSISTENCE.includes(s.id));
+    const secondBatch = IDIOMS.filter((s) => QUIZ_WISDOM.includes(s.id));
+    const thirdBatch = IDIOMS.filter((s) => QUIZ_FAMILY.includes(s.id));
     const cats = [
       ["all", `全部 ${IDIOMS.length}`],
       ["persistence", `坚持篇 ${firstBatch.length}`],
       ["wisdom", `智慧篇 ${secondBatch.length}`],
-      ["family", `父母篇 ${thirdBatch.length}`],
+      ["family", `家庭与礼让 ${thirdBatch.length}`],
     ];
     box.innerHTML = cats
       .map(([c, label]) => `<button class="chip" data-idiom-stage="${c}" type="button">${label}</button>`)
@@ -346,9 +346,9 @@
 
   function idiomsFiltered() {
     let list = IDIOMS.slice();
-    if (idiomFilter.stage === "persistence") list = list.slice(0, 11);
-    if (idiomFilter.stage === "wisdom") list = list.slice(11, 22);
-    if (idiomFilter.stage === "family") list = list.slice(22);
+    if (idiomFilter.stage === "persistence") list = list.filter((s) => QUIZ_PERSISTENCE.includes(s.id));
+    if (idiomFilter.stage === "wisdom") list = list.filter((s) => QUIZ_WISDOM.includes(s.id));
+    if (idiomFilter.stage === "family") list = list.filter((s) => QUIZ_FAMILY.includes(s.id));
     if (idiomFilter.q) {
       const q = idiomFilter.q.toLowerCase();
       list = list.filter((s) => (s.idiom + s.moral_lesson + s.fable_story).toLowerCase().includes(q));
@@ -482,7 +482,34 @@
         <div class="age-box highlight"><strong>📖 ${item.title}</strong><br>${item.description}</div>`;
     }
 
-    document.getElementById("modal-body").innerHTML = bodyHtml + `
+    const deepHtml = (item.habitat || item.era_background)
+      ? `<div class="info-grid" style="margin-top:0.55rem;">
+          ${item.habitat ? `<div class="info-tile"><strong>🌏 文化氛围</strong><br>${item.habitat}</div>` : ""}
+          ${item.era_background ? `<div class="info-tile"><strong>📜 时代背景</strong><br>${item.era_background}</div>` : ""}
+        </div>`
+      : "";
+    const magHtml = Array.isArray(item.magnifier_3) && item.magnifier_3.length
+      ? `<div class="info-tile" style="margin-top:0.55rem;"><strong>🔍 放大镜 3 个特征</strong><ul style="margin:0.35rem 0 0 1.1rem;padding:0;line-height:1.6;">${item.magnifier_3.map((x) => `<li>${x}</li>`).join("")}</ul></div>`
+      : "";
+    const moreHtml = (item.poem_or_song || item.hands_on || item.safety_tip)
+      ? `<div class="info-grid" style="margin-top:0.55rem;">
+          ${item.poem_or_song ? `<div class="info-tile"><strong>🎵 古诗与歌谣</strong><br>${item.poem_or_song}</div>` : ""}
+          ${item.hands_on ? `<div class="info-tile"><strong>🎨 亲子手工/游戏</strong><br>${item.hands_on}</div>` : ""}
+        </div>
+        ${item.safety_tip ? `<div class="info-tile" style="margin-top:0.55rem;"><strong>🛡️ 文化礼仪与小提醒</strong><br>${item.safety_tip}</div>` : ""}`
+      : "";
+    const qa = item.parent_qa && Array.isArray(item.parent_qa.options) && item.parent_qa.options.length === 3 ? item.parent_qa : null;
+    const qaHtml = qa
+      ? `<div class="info-tile" style="margin-top:0.65rem;border:1.5px dashed var(--accent);">
+          <strong>❓ 亲子小问答：${qa.q}</strong>
+          <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.5rem;">
+            ${qa.options.map((opt, idx) => `<button class="pill-btn modal-qa-opt" data-idx="${idx}" type="button">${["A", "B", "C"][idx]}. ${opt}</button>`).join("")}
+          </div>
+          <div id="modal-qa-res" style="margin-top:0.45rem;font-size:0.86rem;font-weight:700;"></div>
+        </div>`
+      : "";
+
+    document.getElementById("modal-body").innerHTML = bodyHtml + deepHtml + magHtml + moreHtml + qaHtml + `
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
         <button class="primary-btn" id="btn-toggle-fav" type="button">${
           kind === "festival"
@@ -494,6 +521,21 @@
             : "🎨 加入手工制作清单"
         }</button>
       </div>`;
+
+    if (qa) {
+      document.querySelectorAll(".modal-qa-opt").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const picked = Number(btn.dataset.idx);
+          const ok = picked === qa.answer;
+          const res = document.getElementById("modal-qa-res");
+          if (res) {
+            res.style.color = ok ? "var(--green, #15803d)" : "var(--coral, #c2410c)";
+            res.textContent = ok ? `✅ ${qa.explain}` : `💡 正确答案是 ${["A", "B", "C"][qa.answer]}. ${qa.options[qa.answer]} —— ${qa.explain}`;
+          }
+          playChime(ok ? "win" : "err");
+        });
+      });
+    }
 
     document.getElementById("btn-toggle-fav").addEventListener("click", () => {
       if (kind === "festival") {
@@ -518,15 +560,18 @@
       playChime("ok");
     });
 
-    document.getElementById("btn-speak-card").addEventListener("click", () => {
-      const text = kind === "idiom"
-        ? `${item.idiom}。${item.fable_story}。${item.moral_lesson}`
-        : kind === "time_card"
-        ? `${item.title}。${item.description}`
-        : `${title}。${item[profile.age_band] || item.age3}。${item.fun_fact || ""}`;
-      speakText(text);
-      playChime("ok");
-    });
+    const speakBtn = document.getElementById("btn-speak-card");
+    if (speakBtn) {
+      speakBtn.onclick = () => {
+        const text = kind === "idiom"
+          ? `${item.idiom}。${item.fable_story}。${item.moral_lesson}`
+          : kind === "time_card"
+          ? `${item.title}。${item.description}`
+          : `${title}。${item[profile.age_band] || item.age3}。${item.fun_fact || ""}`;
+        speakText(text);
+        playChime("ok");
+      };
+    }
 
     const modal = document.getElementById("detail-modal");
     modal.classList.add("open");
@@ -580,9 +625,9 @@
   function newQuizRound() {
     const scope = document.getElementById("quiz-scope").value;
     let pool = IDIOMS.slice();
-    if (scope === "persistence") pool = pool.filter((s) => QUIZ_PERSISTENCE.includes(s.code));
-    if (scope === "wisdom") pool = pool.filter((s) => QUIZ_WISDOM.includes(s.code));
-    if (scope === "family") pool = pool.filter((s) => QUIZ_FAMILY.includes(s.code));
+    if (scope === "persistence") pool = pool.filter((s) => QUIZ_PERSISTENCE.includes(s.id));
+    if (scope === "wisdom") pool = pool.filter((s) => QUIZ_WISDOM.includes(s.id));
+    if (scope === "family") pool = pool.filter((s) => QUIZ_FAMILY.includes(s.id));
     const idx = Math.floor(Math.random() * pool.length);
     quizState.current = pool[idx];
     profile.quiz_score.total++;

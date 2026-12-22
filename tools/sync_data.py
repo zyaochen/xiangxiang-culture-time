@@ -29,7 +29,7 @@ CHAPTER_SPEC = [
         "03-festivals-autumn-winter.md",
         "CULT-03",
         "中华节日馆·秋冬篇",
-        "七夕 · 中秋 · 重阳 · 腊八 · 小年 · 除夕 2 · 冬至",
+        "七夕 · 中秋 · 重阳 · 腊八 · 小年 · 除夕 · 冬至",
         ["秋", "冬"],
     ),
     ("04-festival-foods.md", "CULT-04", "中华美食馆", "12 个节日的中华美食故事", []),
@@ -64,9 +64,9 @@ CHAPTER_SPEC = [
     (
         "09-idioms-family.md",
         "CULT-09",
-        "中华成语馆·父母篇",
-        "孔融让梨 · 三人成虎 · 掩耳盗铃 · 班门弄斧 · 对牛弹琴...",
-        ["孔融让梨", "三人成虎", "掩耳盗铃", "班门弄斧", "对牛弹琴"],
+        "中华成语馆·家庭篇",
+        "孔融让梨 · 指鹿为马 · 掩耳盗铃 · 三人成虎 · 班门弄斧...",
+        ["孔融让梨", "指鹿为马", "掩耳盗铃", "三人成虎", "班门弄斧"],
     ),
     (
         "10-time-long-river.md",
@@ -118,7 +118,7 @@ def render_festival(f: dict, items_by_id: dict | None = None) -> str:
         )
     return f"""## {f["code"]} · {f["name"]}（{f["lunar_date"]}）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">🏮 {f["emoji"]}</span>
   <span class="enc-pill enc-pill-warm">📅 {f["lunar_date"]}</span>
@@ -171,7 +171,7 @@ def render_zodiac(z: dict, items_by_id: dict | None = None) -> str:
         )
     return f"""## {z["code"]} · {z["name"]}（{z["emoji"]}）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
   <span class="enc-pill">{z["emoji"]}</span>
   <span class="enc-pill enc-pill-warm">🌈 {z["color_word"]}</span>
@@ -224,9 +224,9 @@ def render_idiom(s: dict, items_by_id: dict | None = None) -> str:
         )
     return f"""## {s["code"]} · {s["idiom"]}（{s["source_dynasty"]}）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>{s["emoji"]}</span>
+  <span class="enc-pill">{s["emoji"]}</span>
   <span class="enc-pill enc-pill-warm">📜 出自{s["source_dynasty"]}</span>
 </div>
 
@@ -274,9 +274,9 @@ def render_time_card(t: dict, items_by_id: dict | None = None) -> str:
         )
     return f"""## {t["code"]} · {t["title"]}（{t["flip_label"]}）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>{t["flip_label"].split(" vs ")[0]}</span>
+  <span class="enc-pill">{t["flip_label"].split(" vs ")[0]}</span>
   <span class="enc-pill enc-pill-warm">{t["flip_label"].split(" vs ")[1]}</span>
 </div>
 
@@ -299,23 +299,12 @@ def render_time_card(t: dict, items_by_id: dict | None = None) -> str:
 
 def render_readme(culture: dict) -> str:
     festivals = culture["festivals"]
-    culture["zodiac"]
-    culture["idioms"]
+    idioms = culture["idioms"]
     time_cards = culture["time_cards"]
-    return """# CULT-00｜想想的中国文化与时间长河馆
-
-> 献给**想想妈妈**和**想想**的 3–6 岁中华传统理解绘本馆：**12 个中华传统节日** + **12 只生肖小动物双面故事** + **30 句中华成语寓言** + **16 张古今对比翻翻卡**，配备护眼零广告的 **[想想的中国传统小宇宙游乐场](playground/)**（节日倒计时转盘 · 生肖排序小游戏 · 横向时间长河轴 · 成语故事抢答 · A4 制作卡打印）。
-
-![想想的中国文化与时间长河馆全景路线](assets/svg/00-culture-time-overview.svg)
-
-## 全书目录（13 篇 · 12 节日 + 12 生肖 + 30 成语 + 16 古今对比）
-
-| 编号 | 分卷 | 章节标题 | 收录 |
-|---|---|---|---|
-"""
-
-    rows = []
-    for fname, code, stage, title, seasons in CHAPTER_SPEC:
+    rows = [
+        "| CULT-01 | 指南 | [3–6 岁认识中华文化是「传承，更是爱的样子」](01-how-to-chinese-culture.md) | 方法论 |",
+    ]
+    for fname, code, stage, title, _ in CHAPTER_SPEC:
         if fname == "02-festivals-spring.md":
             cnt = sum(
                 1
@@ -328,82 +317,86 @@ def render_readme(culture: dict) -> str:
                 for f in festivals
                 if f["name"].startswith(("春节", "元宵", "清明", "端午", "立春"))
             )
-        elif fname == "05-zodiac-stories.md" or fname == "06-zodiac-stories-2.md":
+        elif fname in ("05-zodiac-stories.md", "06-zodiac-stories-2.md"):
             cnt = 6
-        elif fname.startswith(("07-", "08-", "09-")):
-            cnt = 10
+        elif fname == "07-idioms-persistence.md":
+            cnt = 8
+        elif fname == "08-idioms-wisdom.md":
+            cnt = 9
+        elif fname == "09-idioms-family.md":
+            cnt = 8
         elif fname == "10-time-long-river.md":
             cnt = len(time_cards)
+        elif fname == "04-festival-foods.md":
+            cnt = len(festivals)
+        elif fname == "11-year-cycle.md":
+            cnt = 24
         else:
-            cnt = 1
+            cnt = 12
         rows.append(f"| {code} | {stage} | [{title}]({fname}) | {cnt} 件 |")
-    return (
-        "\n".join(
-            [
-                """# CULT-00｜想想的中国文化与时间长河馆
+    return "\n".join(
+        [
+            f"""# CULT-00｜想想的中国文化与时间长河馆
 
-> 献给**想想妈妈**和**想想**的 3–6 岁中华传统理解绘本馆：**12 个中华传统节日** + **12 只生肖小动物双面故事** + **30 句中华成语寓言** + **16 张古今对比翻翻卡**，配备护眼零广告的 **[想想的中国传统小宇宙游乐场](playground/)**。
+> 献给**想想妈妈**和**想想**的 3–6 岁中华文化启蒙绘本馆：**12 个传统节日** + **12 只生肖双面故事** + **{len(idioms)} 句经典成语寓言** + **{len(time_cards)} 张古今对比翻翻卡**，配备护眼零广告的 **[想想的中国传统小宇宙游乐场](playground/)**（节日速览 · 生肖年份店 · 横向时间长河轴 · 成语故事抢答 · A4 打印中心）。
 
 ![想想的中国文化与时间长河馆全景路线](assets/svg/00-culture-time-overview.svg)
 
-## 全书目录
+## 全书目录（12 篇 · 12 节日 + 12 生肖 + {len(idioms)} 成语 + {len(time_cards)} 古今对比）
 
 | 编号 | 分卷 | 章节标题 | 收录 |
-|---|---|---|---|
-""",
-                *rows,
-                "",
-                "## 方法、传承与隐私底线",
-                "",
-                "- **内容是娱教与传承**：本馆采用传说、神话与史书视角，教孩子熟悉传统节日与传统道德；并通过实体制作、生肖追踪、古今对比三者，让孩子体会到「我爱中华」的温柔根基。",
-                "- **不强行灌输神话**：所有生肖与成语故事都保留「传说」和「史料」双视角，告诉孩子「这是先人们对世界的温柔想象」，不试图把它当成科学史实来传授。",
-                "- **涉及文化膳节**：本馆没有推广任何特定宗教信仰，也没有评价任何触及的家庭或个人的生活习俗。",
-                "- **零上传家庭隐私**：想想和妈妈/爸爸的属相是纯粹的趣味编年，不附带任何幸运预测；全部只存自家本机，支持一键导出完整 JSON 备份。",
-                "- **护眼舒适阅读**：支持无波点暖纸 / 暖杏护眼 / 柔和暗夜三色温、三档字号、专注阅读模式与 15 分钟温柔护眼提醒。",
-                "",
-                "## 每日小仪式（睡前 3 分钟）",
-                "",
-                "1. **看**：今晚是孩子属相的节日？翻开 12 生肖讲解图。",
-                "2. **读**：从中华成语馆选一句本周的成语，想象妈妈讲寓言故事。",
-                "3. **想**：孩子表演一次属于自己生肖的个性（鼠的机灵、虎的勇气、兔的温柔...）。",
-                "",
-                "坚持 21 天，孩子会记住你与他们的属相 + 成语精髓，并能用自己的言语解释其文化智慧！",
-            ]
-        )
-        + ""
+|---|---|---|---|""",
+            *rows,
+            "",
+            "## 方法、传承与隐私底线",
+            "",
+            "- **寓教于乐与温柔传承**：本馆从典籍原典、民间传说与日常节俗三重视角出发，陪孩子熟悉传统节日、生肖故事与经典成语，在陪伴里体会中华文化的温度。",
+            "- **尊重想象与科学边界**：神话与传说作为先民对自然与世界的美好想象来讲述，既保护孩子的想象力，也分清故事与科学常识。",
+            "- **尊重多元生活习惯**：本馆聚焦传统岁时节令与典籍寓言，不强加特定观念，温柔尊重每个家庭的过节习惯。",
+            "- **零上传家庭隐私**：想想和爸爸妈妈的属相与收藏记录全部只存自家本机（`localStorage`），支持随时离线打开。",
+            "- **护眼舒适阅读**：支持无波点暖纸 / 暖杏护眼 / 柔和暗夜三色温、三档字号、专注阅读模式与 15 分钟温柔护眼提醒。",
+            "",
+            "## 每日小仪式（睡前 3 分钟）",
+            "",
+            "1. **看**：这个月最接近哪个传统节日或节气？一起看看它的节令美食与手工。",
+            "2. **读**：从中华成语馆选 1 句经典成语，讲完 1 分钟寓言小故事再答 1 道亲子小问答。",
+            "3. **演**：请孩子表演一个小动物生肖动作（小老鼠的机灵、小老虎的勇敢、小兔子的温柔……）。",
+            "",
+            "坚持 21 天，孩子会记住全家人的属相与几十个经典成语故事，还能用自己的话复述给爷爷奶奶听！",
+        ]
     )
 
 
 def render_ch01() -> str:
     return """# CULT-01｜指南｜3–6 岁认识中华文化是「传承，更是爱的样子」
 
-> 「妈妈，为什么我们每年过年要剪红纸？」「因为这是我们对新年的祝福，也是中华民族几千年的文化故事！」——最好的中华文化启蒙，不是让孩子背诵诗句，而是让孩子每天吃完饭后妈妈读一个寓言，并告诉自己：「这片大地，爱了你 4,000 余年。」
+> 「妈妈，为什么我们每年过年都要贴红红的窗花和春联？」「因为这是我们对新年的祝福，也是代代相传了几千年的家庭仪式！」——最好的中华文化启蒙，不是让孩子死记硬背，而是每天睡前共读 1 个温暖小故事，在饭桌与节令里感受爱与传承。
 
 ![引导页](assets/svg/00-culture-time-overview.svg)
 
-## 1. 三岁、四岁、五六岁怎么学这套馆？
+## 1. 三岁、四岁、五六岁怎么用这套馆？
 
-- **3在前走最简单的**：每天只看 2 张节日卡，是最温柔的小手指识。指着灯笼说「灯笼」，指着月亮说「月亮」，不需要读。
-- **4岁每个人的道德**：可以听 5 个生肖故事（鼠牛虎兔龙）+ 简单寓言，明白「鼠很机灵，牛很勤劳，虎很勇敢」。「妈妈，我属狗！」
-- **5–6 岁理解时空与文化**：能明白古今对比的差异（书 vs 屏），被想到相关成语记在心里（「爸爸要相信『三人成虎』，我们要看事实！」）。「妈妈，你真好，就像那个老爷爷一样懂得『塞翁失马』！」
+- **3 岁（从具象与画面开始）**：每天只看 2 张节日或生肖卡，指着灯笼说「灯笼」、指着月亮说「月亮」、指着汤圆说「汤圆」，先爱上热闹温暖的氛围。
+- **4 岁（听故事与认属相）**：开始听 12 生肖双面故事和简短的成语寓言，记住爸爸妈妈和自己的属相，懂得「小牛勤劳、小虎勇敢、小兔温柔」。
+- **5–6 岁（理解古今与思考寓意）**：玩一玩「古今对比长廊」（竹简 vs 书本、马车 vs 高铁），再一起聊聊《塞翁失马》《盲人摸象》《三人成虎》里的生活小智慧。
 
 ## 2. 这套馆的「5 条家长使用原则」
 
-1. **从具象开始**：每念一句节日卡或生肖故事，先请孩子指出图案：兔子、月饼、灯笼、龙等等。
-2. **不强迫拼写汉字**：每天 15 分钟之内，不要求 3-6 岁孩子记忆生辰八字或 5,000 个汉字。
-3. **温柔地传递传说**：告诉孩子每一个故事都是先人们对世界的解读，永远不要像讲解确切科学一样传授神话。
-4. **善用诗句与成语**：每天最多 3 个新诗或 5 个成语；成语不能牵强地“行为纠正”，而是让孩子初步感知「爷爷对我说『矛盾』，矛盾其实是人、行动和环境的三角形」。
-5. **做一个中华父母**：仪式感 dinners、温柔故事、知识启蒙，都应该与孩子一同完成。这套馆是献礼的，本质在于：与孩子的连接是中华文明最核心、最重要的家人传承！
+1. **从具象开始**：每念一张节日卡或成语故事，先和孩子一起找画面里的关键物件——月亮、龙舟、大象、竹简、马车。
+2. **不强迫背诵默写**：每天 15 分钟以内，3–6 岁重在听懂故事画面和生活道理，不拿识字量考孩子。
+3. **温柔分清传说与常识**：告诉孩子神话与寓言是古人留给我们的想象礼物，既好玩又能带来启发。
+4. **把成语用在温柔的日常里**：不用成语来批评说教，而是在拼积木坚持完成时夸一句「哇，像愚公移山一样有恒心！」。
+5. **把节日过成全家的温暖记忆**：包一顿饺子、做一盏红纸灯笼、给爷爷奶奶写一张祝福卡——家庭的陪伴本身，就是中华文化最动人的传承。
 
 ![节日小月历](assets/svg/01-festival-calendar.svg)
 
 ## 3. 今晚 3 分钟中华小仪式
 
-1. **看**：今晚是孩子属相的节日？翻开 12 生肖讲解图。
-2. **读**：从中华成语馆选一句本周的成语，想象妈妈讲寓言故事。
-3. **想**：孩子表演一次属于自己生肖的个性（鼠的机灵、虎的勇气、兔的温柔...）。
+1. **看**：看看今晚靠近哪个传统节日或节气。
+2. **读**：从中华成语馆选 1 句经典成语，讲完故事再一起点开亲子小问答。
+3. **演**：和孩子一起演一演故事里最有趣的一个小动作。
 
-坚持 21 天，孩子会记住你与他们的属相 + 成语精髓，并能用自己的言语解释其文化智慧！
+坚持 21 天，孩子会把传统节日、生肖与成语变成自己最熟悉的童年记忆！
 """
 
 
@@ -433,7 +426,7 @@ def render_outputs() -> dict[Path, str]:
     outputs[BOOK_DIR / "02-festivals-spring.md"] = (
         "# CULT-02｜中华节日馆·春夏篇｜春节 · 元宵 · 清明 · 端午 · 立春\n\n"
         f"![中华节日](assets/svg/01-festival-calendar.svg)\n\n"
-        f"> 本章收录 **{len(spring_summer)} 个春夏天节日**，与孩子一起：贴对联、看灯笼、祭悼祖先、赛龙舟、吃春卷！\n\n"
+        f"> 本章收录 **{len(spring_summer)} 个春夏天节日**，与孩子一起：贴对联、看灯笼、缅怀祖先、赛龙舟、吃春卷！\n\n"
         + "\n".join(render_festival(f) for f in spring_summer)
     )
     outputs[BOOK_DIR / "03-festivals-autumn-winter.md"] = (
@@ -485,26 +478,29 @@ def render_outputs() -> dict[Path, str]:
         + "\n".join(render_zodiac(z) for z in z_second)
     )
 
-    # 07-09 idiom chapters: 25 idioms split as 9/8/8 (after deduping 7 fabricated entries)
-    idioms_1 = idioms[:9]
-    idioms_2 = idioms[9:17]
-    idioms_3 = idioms[17:]
+    # 07-09 idiom chapters: 25 idioms grouped accurately by theme (8 / 9 / 8)
+    persist_ids = {"yugong", "jingwei", "nuxia", "kuafu", "chishui", "caimeng", "wanjx", "yuechuddn"}
+    wisdom_ids = {"sleon", "nanji", "jingdiwa", "lougenpi", "zhangonglong", "huaibi", "dengdryan", "beizhou", "aici"}
+    family_ids = {"rangli", "shulujx", "quanludi", "shenjdeng", "banjhan", "gourohudan", "muhuan", "houshi"}
+    idioms_1 = [s for s in idioms if s["id"] in persist_ids]
+    idioms_2 = [s for s in idioms if s["id"] in wisdom_ids]
+    idioms_3 = [s for s in idioms if s["id"] in family_ids]
     outputs[BOOK_DIR / "07-idioms-persistence.md"] = (
         "# CULT-07｜中华成语馆·坚持篇｜愚公移山、精卫填海、女娲补天、夸父追日\n\n"
         "![25 句智慧故事](assets/svg/03-idiom-board.svg)\n\n"
-        "> 本章收录 **前 9 句成语故事**（愚公移山 · 塞翁失马 · 南辕北辙 · 井底之蛙 · 叶公好龙 · 画蛇添足 · 亡羊补牢 · 指鹿为马 · 掩耳盗铃），围绕「坚持」、「责任」与「诚实」。\n\n"
+        f"> 本章收录 **{len(idioms_1)} 句坚持与志向成语**（愚公移山 · 精卫填海 · 女娲补天 · 夸父追日 · 背水一战 · 望梅止渴 · 亡羊补牢 · 画龙点睛），陪孩子感受恒心、担当与勇气。\n\n"
         + "\n".join(render_idiom(s) for s in idioms_1)
     )
     outputs[BOOK_DIR / "08-idioms-wisdom.md"] = (
-        "# CULT-08｜中华成语馆·智慧篇｜望梅止渴、背水一战、对牛弹琴、盲人摸象\n\n"
+        "# CULT-08｜中华成语馆·智慧篇｜塞翁失马、南辕北辙、井底之蛙、盲人摸象\n\n"
         "![25 句智慧故事](assets/svg/03-idiom-board.svg)\n\n"
-        "> 本章收录 **中段 8 句成语故事**（望梅止渴 · 背水一战 · 对牛弹琴 · 班门弄斧 · 三人成虎 · 盲人摸象 · 画龙点睛），教孩子方向、勇气、谦虚与灵感。\n\n"
+        f"> 本章收录 **{len(idioms_2)} 句思辨与智慧成语**（塞翁失马 · 南辕北辙 · 井底之蛙 · 盲人摸象 · 叶公好龙 · 画蛇添足 · 打草惊蛇 · 杯水车薪 · 对牛弹琴），教孩子看清方向、开阔眼界与换位思考。\n\n"
         + "\n".join(render_idiom(s) for s in idioms_2)
     )
     outputs[BOOK_DIR / "09-idioms-family.md"] = (
-        "# CULT-09｜中华成语馆·家庭篇｜打草惊蛇、杯水车薪、狗尾续貂、孔融让梨\n\n"
+        "# CULT-09｜中华成语馆·家庭篇｜孔融让梨、指鹿为马、掩耳盗铃、三人成虎\n\n"
         "![25 句智慧故事](assets/svg/03-idiom-board.svg)\n\n"
-        "> 本章收录 **后段 8 句成语故事**（打草惊蛇 · 杯水车薪 · 狗尾续貂 · 沐猴而冠 · 厚此薄彼 · 孔融让梨），教孩子谨慎、能力、诚实、谦虚与礼让。\n\n"
+        f"> 本章收录 **{len(idioms_3)} 句诚实、谦虚与礼让成语**（孔融让梨 · 指鹿为马 · 掩耳盗铃 · 三人成虎 · 班门弄斧 · 狗尾续貂 · 沐猴而冠 · 厚此薄彼），教孩子真诚友善、实事求是与谦虚待人。\n\n"
         + "\n".join(render_idiom(s) for s in idioms_3)
     )
 
@@ -602,20 +598,39 @@ def render_outputs() -> dict[Path, str]:
         ]
     )
     outputs[BOOK_DIR / "12-today-cut.md"] = (
-        "# CULT-12｜中华文化小仪式｜每月 1 个小小的「家庭种植」\n\n> 本章每月 1 个 5 分钟小仪式：从节气小种植、春联小字写、生肖小追踪到成语小表演。让生活在 length 中加上中华文化的体温。\n\n## 🗓️ 12 个月的小仪式\n\n| 月份 | 节气 / 节日 | 家庭小仪式 |\n|---|---|---|\n| 1 月 | 大寒·腊八 | 熬一碗腊八粥，孩子说「腊八蒜 · 腊八醋 · 一碗粥」 |\n| 2 月 | 立春·春节 | 写一副小春联（上联 / 下联 / 横批），贴在卧室 |\n| 3 月 | 惊蛰·清明 | 门前种一棵青菜；清明时给祖先寄一封信 |\n| 4 月 | 谷雨·立夏 | 摘一片茶叶；画一幅「夏天的脸」 |\n| 5 月 | 小满·端午 | 包一只粽子；酿一罐五色线蛋茶 |\n| 6 月 | 夏至·小暑 | 与爸妈去河畔赏夕阳 |\n| 7 月 | 大暑·立秋 | 自制一杯冰糖茶，喝一口感恩夏天 |\n| 8 月 | 处暑·白露 | 摘一颗番茄，教孩子说「谢谢你」 |\n| 9 月 | 秋分·中秋 | 与爷爷奶奶一起看月亮，讲嫦娥奔月 |\n| 10 月 | 寒露·重阳 | 爬山拜高；给爷爷写一封「我爱您」的信 |\n| 11 月 | 立冬·小雪 | 吃一顿水饺 + 一碗热汤；挂一盏小灯笼 |\n| 12 月 | 大雪·冬至 | 包一顿饺子 + 一只汤圆；与爸妈看窗上霜花 |\n\n---\n\n## 💌 中华父母小诗句（每晚 1 分钟）\n\n睡前 1 分钟，与爸爸妈妈一起念：\n\n> 「春眠不觉晓，处处闻啼鸟。」\n> 「海上生明月，天涯共此时。」\n> 「锄禾日当午，汗滴禾下土。」\n\n> 这些诗句不在于「背诵」，而在于「温柔地成为 4,000 年文明的一小部分」。\n\n## 🎁 生肖小追踪（用 12 年来观察）\n\n把孩子的出生日加入家庭小日历，每 12 年是一个大循环。每一年全家：\n\n1. 春节时挂孩子属相的小灯笼（如果鼠年，挂小老鼠灯笼）。\n2. 年底给孩子讲一个 ta 属相的故事。\n3. 告诉孩子：「每一次 12 年过去，就是又长大了一轮」。\n\n---\n\n## 21 天中华文化小收成（每月底）\n\n每月最后一天的晚上，与爸爸妈妈围坐在一起，互相分享：\n\n- 我这个月完成了哪个小仪式？\n- 我最喜欢的一句节气歌谣是什么？\n- 下个月我想跟爸妈一起做什么？\n\n> 这就是传承 —— 不严肃的，但每晚上 3 分钟持续 21 天的温柔陪伴。"
+        "# CULT-12｜中华文化小仪式｜每月 1 个小小的「家庭种植」\n\n> 本章每月 1 个 5 分钟小仪式：从节气小种植、写春联、生肖追踪到成语小剧场，让平凡的日子充满中华文化的温柔体温。\n\n## 🗓️ 12 个月的小仪式\n\n| 月份 | 节气 / 节日 | 家庭小仪式 |\n|---|---|---|\n| 1 月 | 大寒 · 腊八 | 熬一碗热腾腾的腊八粥，数一数锅里放了几种谷物和果干 |\n| 2 月 | 立春 · 春节 | 一起贴春联、剪小窗花，向爷爷奶奶说一句吉祥拜年话 |\n| 3 月 | 惊蛰 · 清明 | 窗台种下一盆小绿豆或向日葵；清明时踏青缅怀先人 |\n| 4 月 | 谷雨 · 立夏 | 泡一杯清香春茶闻一闻茶香；画一幅「春末夏初的花园」 |\n| 5 月 | 小满 · 端午 | 一起闻艾草香、系五彩绳、动手包一只迷你小粽子 |\n| 6 月 | 夏至 · 小暑 | 傍晚去公园河畔赏夕阳，观察一年里白昼最长的天色 |\n| 7 月 | 大暑 · 立秋 | 自制一杯冰镇酸梅汤或西瓜汁，感受盛夏里的清凉 |\n| 8 月 | 处暑 · 白露 | 挑一颗饱满红番茄，和孩子聊聊农民伯伯丰收的故事 |\n| 9 月 | 秋分 · 中秋 | 陪爷爷奶奶一起赏圆月、吃月饼，讲玉兔捣药与嫦娥奔月 |\n| 10 月 | 寒露 · 重阳 | 登高看漫山秋叶；给爷爷奶奶和外公外婆画一张祝福贺卡 |\n| 11 月 | 立冬 · 小雪 | 煮一顿热腾腾的水饺，在窗台挂一盏暖黄小纸灯 |\n| 12 月 | 大雪 · 冬至 | 一起包饺子或搓汤圆，看冬日里最短的白天和窗上的雾花 |\n\n---\n\n## 💌 中华父母小诗句（每晚 1 分钟）\n\n睡前 1 分钟，与爸爸妈妈一起轻声念：\n\n> 「春眠不觉晓，处处闻啼鸟。」\n> 「海上生明月，天涯共此时。」\n> 「锄禾日当午，汗滴禾下土。」\n\n> 念诗不在于死记硬背，而在于让优美的韵律温柔地陪伴孩子的童年。\n\n## 🎁 生肖小追踪（用 12 年来观察）\n\n把全家人的生肖标在家庭小日历上，每 12 年正好走完一个大循环：\n\n1. 春节时在家里摆一个小摆件或挂一盏当年值班生肖的小灯笼。\n2. 每年年末给孩子讲一个生肖故事，看看新的一年轮到哪只小动物来值班。\n3. 告诉孩子：「每过 12 年，十二生肖就再次团圆，你也又长大了一整轮！」\n\n---\n\n## 21 天中华文化小收成（每月底）\n\n每月最后一天的晚上，全家围坐在一起，互相分享：\n\n- 我这个月完成了哪个小仪式？\n- 我最喜欢的一句成语故事或节气歌谣是什么？\n- 下个月我想和爸爸妈妈一起做哪件文化小手工？\n\n> 这就是传承——不严肃、不枯燥，而是每晚 3 分钟温柔陪伴里的文化根脉。"
     )
 
-    # playground/data.js
+    # playground/data.js (embed all 9 depth enrichment fields!)
+    def _attach(items: list[dict], kind: str) -> list[dict]:
+        out = []
+        for it in items:
+            en = template_enrichment(it, kind)
+            merged = dict(it)
+            for ek in (
+                "habitat",
+                "era_background",
+                "poem_or_song",
+                "hands_on",
+                "safety_tip",
+                "magnifier_3",
+                "parent_qa",
+                "lookalikes",
+            ):
+                merged[ek] = en.get(ek)
+            out.append(merged)
+        return out
+
     svg_assets = [
         f"../assets/svg/{p.name}"
         for p in sorted((BOOK_DIR / "assets" / "svg").glob("*.svg"))
     ]
     payload = {
-        "version": "1.0",
-        "festivals": festivals,
-        "zodiac": zodiac,
-        "idioms": idioms,
-        "time_cards": time_cards,
+        "version": "2.0",
+        "festivals": _attach(festivals, "festival"),
+        "zodiac": _attach(zodiac, "zodiac"),
+        "idioms": _attach(idioms, "idiom"),
+        "time_cards": _attach(time_cards, "time_card"),
         "svgAssets": svg_assets,
     }
     outputs[PG_DIR / "data.js"] = (

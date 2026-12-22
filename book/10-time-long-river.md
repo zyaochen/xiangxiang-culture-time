@@ -6,9 +6,9 @@
 
 ## T01 · 纸 vs 屏（📜 vs 📱）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>📜</span>
+  <span class="enc-pill">📜</span>
   <span class="enc-pill enc-pill-warm">📱</span>
 </div>
 
@@ -24,7 +24,7 @@
 - **🎵 诗与古今**：「纸上得来终觉浅，绝知此事要躬行」—— 陆游《冬夜读书示子聿》· 宋诗
 - **🎨 亲子手工**：和爸爸妈妈玩「古代 vs 现代」：拿出一片竹简的照片和一台平板电脑，让孩子说一说「哪一种更轻」。
 - **👀 同款对照**：《inkkey-vs-keyboard》、《bamboo-vs-book》
-- **📚 姐妹馆互链**：🏮 [去犬戎文化长河馆看竹简](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国](https://zyaochen.github.io/xiangxiang-atlas/)
+- **📚 姐妹馆互链**：🏮 [去中国文化与时间长河馆看竹简](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国](https://zyaochen.github.io/xiangxiang-atlas/)
 - **🛡️ 古今文明**：让孩子知道「屏幕上的字和纸上的字一样都是真的，但眼睛看纸更舒服」。
 </div>
 
@@ -33,18 +33,18 @@
 
     **答案**：**B. 造纸术** — 答对啦！蔡伦是东汉的造纸术改进者，让纸 cheaper 走进普通家庭。
 
-## T02 · 针线 vs 耳机（🧵 vs 🎧）
+## T02 · 手工针线 vs 缝纫机（🧵 vs 🪡）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>🧵</span>
-  <span class="enc-pill enc-pill-warm">🎧</span>
+  <span class="enc-pill">🧵</span>
+  <span class="enc-pill enc-pill-warm">🪡</span>
 </div>
 
 > **🌏 时间氛围**：2,000 年前，妈妈用手中的银针一针一线缝补一家人的衣服；今天，孩子把小耳朵放进「小耳塞」，听妈妈从远方发来的晚安故事。
 > **📜 时代背景**：古代：手工缝纫是每个家庭的必备技能，从衣服的裁剪到装饰全靠一双巧手。19 世纪，爱迪生发明留声机之后，人类第一次可以「保存声音」；今天，一根无线蓝牙耳塞就能把妈妈的声音从远方送到孩子耳边。
 
-古时候手工缝纫，现在我们使用机器操作
+古时候妈妈在油灯下一针一线手缝棉衣，现在现代缝纫机哒哒哒几分钟就能缝出平整衣衫。
 
 - **🔍 放大镜 3 个特征**：
   - 古代：一件棉袄需要妈妈缝 7 天 7 夜
@@ -53,7 +53,7 @@
 - **🎵 诗与古今**：「临行密密缝，意恐迟迟归」—— 孟郊《游子吟》· 唐诗
 - **🎨 亲子手工**：玩「缝大纽扣」：在厚纸板上剪一个大圆当作纽扣，用粗棉线让孩子「穿过去-拉出来」，模仿妈妈缝衣。
 - **👀 同款对照**：《paper-vs-screen》、《candle-vs-light》
-- **📚 姐妹馆互链**：🏮 [去犬戎文化长河馆看服饰](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🎨 [去艺术古典乐馆看留声机画](https://zyaochen.github.io/xiangxiang-art-music/)
+- **📚 姐妹馆互链**：🏮 [去中国文化与时间长河馆看服饰](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🎨 [去艺术古典乐馆看留声机画](https://zyaochen.github.io/xiangxiang-art-music/)
 - **🛡️ 古今文明**：粗棉线即可，不让孩子接触真的缝纫针；「无线耳塞」音量要设到最温柔的一档。
 </div>
 
@@ -64,9 +64,9 @@
 
 ## T03 · 毛笔 vs 键盘（🖊️ vs ⌨️）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>🖊️</span>
+  <span class="enc-pill">🖊️</span>
   <span class="enc-pill enc-pill-warm">⌨️</span>
 </div>
 
@@ -82,7 +82,7 @@
 - **🎵 诗与古今**：「书山有路勤为径，学海无涯苦作舟」—— 韩愈《增广贤文》
 - **🎨 亲子手工**：用一支粗水彩笔代替毛笔，蘸一点清水在黑色的石头（或深色地砖）上「练字」，10 分钟水干字消，不浪费纸。
 - **👀 同款对照**：《paper-vs-screen》、《abacus-vs-calc》
-- **📚 姐妹馆互链**：🏮 [去犬戎文化长河馆看兰亭](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国](https://zyaochen.github.io/xiangxiang-atlas/)
+- **📚 姐妹馆互链**：🏮 [去中国文化与时间长河馆看兰亭](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国](https://zyaochen.github.io/xiangxiang-atlas/)
 - **🛡️ 古今文明**：宣纸与墨需在家长看护下使用；如果孩子对平板上瘾，请家长温柔地设定「使用 15 分钟就休息」的约定。
 </div>
 
@@ -93,9 +93,9 @@
 
 ## T04 · 油灯 vs 电灯（ 🕯️ vs 💡）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill> 🕯️</span>
+  <span class="enc-pill"> 🕯️</span>
   <span class="enc-pill enc-pill-warm">💡</span>
 </div>
 
@@ -111,7 +111,7 @@
 - **🎵 诗与古今**：「昼短苦夜长，何不秉烛游」—— 《古诗十九首》· 汉诗
 - **🎨 亲子手工**：和爸爸妈妈一起关掉所有灯，只点 1 支小蜡烛（家长看护），用手在墙上做「小兔子」「小鸽子」的手影。
 - **👀 同款对照**：《fire-vs-gas》、《pin-vs-tty》
-- **📚 姐妹馆互链**：🏮 [去犬戎文化长河馆看古代油灯](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看美国](https://zyaochen.github.io/xiangxiang-atlas/)
+- **📚 姐妹馆互链**：🏮 [去中国文化与时间长河馆看古代油灯](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看美国](https://zyaochen.github.io/xiangxiang-atlas/)
 - **🛡️ 古今文明**：蜡烛要在家长看护下使用，不到 3 岁的孩子建议用手电筒代替。
 </div>
 
@@ -122,9 +122,9 @@
 
 ## T05 · 走路 vs 汽车（🚶 vs 🚗）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>🚶</span>
+  <span class="enc-pill">🚶</span>
   <span class="enc-pill enc-pill-warm">🚗</span>
 </div>
 
@@ -151,9 +151,9 @@
 
 ## T06 · 马车 vs 高铁（🐎 vs 🚄）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>🐎</span>
+  <span class="enc-pill">🐎</span>
   <span class="enc-pill enc-pill-warm">🚄</span>
 </div>
 
@@ -180,9 +180,9 @@
 
 ## T07 · 手洗 vs 洗衣机（🧺 vs 🌀）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>🧺</span>
+  <span class="enc-pill">🧺</span>
   <span class="enc-pill enc-pill-warm">🌀</span>
 </div>
 
@@ -209,9 +209,9 @@
 
 ## T08 · 柴火 vs 煤气（🔥 vs 💨）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>🔥</span>
+  <span class="enc-pill">🔥</span>
   <span class="enc-pill enc-pill-warm">💨</span>
 </div>
 
@@ -227,7 +227,7 @@
 - **🎵 诗与古今**：「绿蚁新醅酒，红泥小火炉」—— 白居易《问刘十九》· 唐诗
 - **🎨 亲子手工**：用积木搭一座「小火塘」：把红色积木摆成三角形，下面放「小木柴」（咖啡色铅笔），孩子围坐在旁边讲一个短小故事。
 - **👀 同款对照**：《candle-vs-light》、《wash-vs-machine》
-- **📚 姐妹馆互链**：🏮 [去犬戎文化长河馆看古人的餐桌](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看火](https://zyaochen.github.io/xiangxiang-encyclopedia/)
+- **📚 姐妹馆互链**：🏮 [去中国文化与时间长河馆看古人的餐桌](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看火](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🛡️ 古今文明**：这是关于「火的历史」的卡片，孩子请不接触真的火源；煤气灶请家长使用。
 </div>
 
@@ -238,9 +238,9 @@
 
 ## T09 · 书信 vs 短信（📜 vs 💬）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>📜</span>
+  <span class="enc-pill">📜</span>
   <span class="enc-pill enc-pill-warm">💬</span>
 </div>
 
@@ -265,18 +265,18 @@
 
     **答案**：**A. 贝尔** — 答对啦！贝尔在 1876 年发明了电话，从此人类可以瞬间「隔空说话」。
 
-## T10 · 木弓 vs 步枪（🏹 vs 🔫）
+## T10 · 木帆船 vs 现代大轮船（⛵ vs 🚢）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>🏹</span>
-  <span class="enc-pill enc-pill-warm">🔫</span>
+  <span class="enc-pill">⛵</span>
+  <span class="enc-pill enc-pill-warm">🚢</span>
 </div>
 
 > **🌏 时间氛围**：古代士兵用一张「木弓 + 十支箭」保卫家园；今天，孩子从解放军叔叔身上看到了更先进的国防武器。
 > **📜 时代背景**：弓箭是中国 3,000 多年的主要远程武器，从商代的青铜镞到宋代的神臂弓；14 世纪中国发明了早期火器「火铳」；19 世纪步枪成为现代军队的主要武器；今天，国防科技已发展出更加安全、精准的装备。
 
-古时候用弓箭猎动物，现在用现代武器
+古时候出海靠风吹动布帆慢慢航行，现在现代大轮船靠发动机平稳驶向远方港口。
 
 - **🔍 放大镜 3 个特征**：
   - 古代：一名神箭手一箭可射 200 步远
@@ -285,7 +285,7 @@
 - **🎵 诗与古今**：「林暗草惊风，将军夜引弓」—— 卢纶《塞下曲》· 唐诗
 - **🎨 亲子手工**：玩「小小神射手」：用皱纹纸卷成「小箭」，用小皮筋做「弓弦」，射向 1 米外的大纸箱，看谁投进最多。
 - **👀 同款对照**：《horse-vs-high-speed》、《fire-vs-gas》
-- **📚 姐妹馆互链**：🏮 [去犬戎文化长河馆看古代武士](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国边防](https://zyaochen.github.io/xiangxiang-atlas/)
+- **📚 姐妹馆互链**：🏮 [去中国文化与时间长河馆看古代武士](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国边防](https://zyaochen.github.io/xiangxiang-atlas/)
 - **🛡️ 古今文明**：玩射箭游戏时家长在场，用软质材料箭，箭头不可对人。
 </div>
 
@@ -296,9 +296,9 @@
 
 ## T11 · 算盘 vs 计算器（🧮 vs 📱）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>🧮</span>
+  <span class="enc-pill">🧮</span>
   <span class="enc-pill enc-pill-warm">📱</span>
 </div>
 
@@ -314,7 +314,7 @@
 - **🎵 诗与古今**：「一算黄粱梦，休将一世闲」—— 中国古算歌谣
 - **🎨 亲子手工**：「小算盘早教」：用 9 颗珠子与一根竹筷穿成迷你算盘，教孩子「1+1」「2+1」「3-1」。
 - **👀 同款对照**：《paper-vs-screen》、《inkkey-vs-keyboard》
-- **📚 姐妹馆互链**：🏮 [去犬戎文化长河馆看古代商人](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🎨 [去艺术古典乐馆看巴赫的赋格](https://zyaochen.github.io/xiangxiang-art-music/)
+- **📚 姐妹馆互链**：🏮 [去中国文化与时间长河馆看古代商人](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🎨 [去艺术古典乐馆看巴赫的赋格](https://zyaochen.github.io/xiangxiang-art-music/)
 - **🛡️ 古今文明**：算盘小珠子需在家长看护下使用，孩子请勿放入口中。
 </div>
 
@@ -325,9 +325,9 @@
 
 ## T12 · 古代警报 vs 防火警铃（🚩 vs 🚨）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>🚩</span>
+  <span class="enc-pill">🚩</span>
   <span class="enc-pill enc-pill-warm">🚨</span>
 </div>
 
@@ -354,9 +354,9 @@
 
 ## T13 · 指南针 vs GPS（🧭 vs 🛰️）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>🧭</span>
+  <span class="enc-pill">🧭</span>
   <span class="enc-pill enc-pill-warm">🛰️</span>
 </div>
 
@@ -372,7 +372,7 @@
 - **🎵 诗与古今**：「沉舟侧畔千帆过，病树前头万木春」—— 刘禹锡《酬乐天扬州初逢席上见赠》· 唐诗
 - **🎨 亲子手工**：「小指南针」：用一根缝衣针在磁铁上摩擦 20 次，再放在一片小叶片上，让孩子看「针尖指向哪里」。
 - **👀 同款对照**：《horse-vs-high-speed》、《flag-vs-siren》
-- **📚 姐妹馆互链**：🏮 [去犬戎文化长河馆看四大发明](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国海域](https://zyaochen.github.io/xiangxiang-atlas/)
+- **📚 姐妹馆互链**：🏮 [去中国文化与时间长河馆看四大发明](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国海域](https://zyaochen.github.io/xiangxiang-atlas/)
 - **🛡️ 古今文明**：缝衣针需在家长看护下使用；教育孩子「手机定位是工具，与爸爸妈妈一起出行才是最重要的安全」。
 </div>
 
@@ -383,9 +383,9 @@
 
 ## T14 · 烽火台 vs 卫星（🔥 vs 📡）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>🔥</span>
+  <span class="enc-pill">🔥</span>
   <span class="enc-pill enc-pill-warm">📡</span>
 </div>
 
@@ -410,18 +410,18 @@
 
     **答案**：**B. 贝尔** — 答对啦！贝尔发明了电话，从此沟通只需「1 秒」。
 
-## T15 · 古代祭祀 vs 现代计算（📜 vs 💻）
+## T15 · 石板刻字 vs 平板电脑（🪨 vs 💻）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>📜</span>
+  <span class="enc-pill">🪨</span>
   <span class="enc-pill enc-pill-warm">💻</span>
 </div>
 
 > **🌏 时间氛围**：古代皇帝用「祭天大典」祈求一年风调雨顺；今天，孩子通过「计算机科学」与「天气预报」知道明天是否需要带伞。
 > **📜 时代背景**：古代：天坛/地坛是中国皇帝祭祀天地的重要场所，古人认为天气变化由天神掌控；16 世纪末伽利略发明天文望远镜；20 世纪计算机科学诞生；今天，气象卫星与超级计算机可以计算出「未来 14 天天气准确率 90%」。
 
-古时候用石板写字，现在用平板电脑
+古时候把重要文字刻在石头或铜器上保存，现在轻巧的平板电脑能装下一整座图书馆。
 
 - **🔍 放大镜 3 个特征**：
   - 古代：皇帝在天坛祈求一年丰收
@@ -430,7 +430,7 @@
 - **🎵 诗与古今**：「天人合一」—— 中国哲学最高境界
 - **🎨 亲子手工**：「小气象员」：让孩子在一张画纸上画「明天的天气」，妈妈写上日期，一周后看看「我画对了吗」。
 - **👀 同款对照**：《compass-vs-gps》、《fire-vs-gas》
-- **📚 姐妹馆互链**：🏮 [去犬戎文化长河馆看天坛](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看天气](https://zyaochen.github.io/xiangxiang-encyclopedia/)
+- **📚 姐妹馆互链**：🏮 [去中国文化与时间长河馆看天坛](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看天气](https://zyaochen.github.io/xiangxiang-encyclopedia/)
 - **🛡️ 古今文明**：教育孩子：「科学可以让我们更温柔地预测未来」，不迷信。
 </div>
 
@@ -441,9 +441,9 @@
 
 ## T16 · 竹简 vs 纸书（🎋 vs 📖）
 
-<div class="enc-card">
+<div class="enc-card" markdown="1">
 <div class="enc-meta">
-  <span class="enc-pill>🎋</span>
+  <span class="enc-pill">🎋</span>
   <span class="enc-pill enc-pill-warm">📖</span>
 </div>
 
@@ -459,7 +459,7 @@
 - **🎵 诗与古今**：「读书破万卷，下笔如有神」—— 杜甫· 唐诗
 - **🎨 亲子手工**：「我心中的小书」：用 8 张 A4 纸整齐对折，孩子画上 8 幅「我最喜欢的画」，家长钉成一本小小「手作书」。
 - **👀 同款对照**：《paper-vs-screen》、《inkkey-vs-keyboard》
-- **📚 姐妹馆互链**：🏮 [去犬戎文化长河馆看蔡伦](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国](https://zyaochen.github.io/xiangxiang-atlas/)
+- **📚 姐妹馆互链**：🏮 [去中国文化与时间长河馆看蔡伦](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国](https://zyaochen.github.io/xiangxiang-atlas/)
 - **🛡️ 古今文明**：请家长告诉孩子：纸质书 Pixel 比屏幕更友善孩子的眼睛。
 </div>
 

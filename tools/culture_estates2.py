@@ -239,7 +239,7 @@ def time_cards_gold() -> dict:
                 "explain": "答对啦！蔡伦是东汉的造纸术改进者，让纸 cheaper 走进普通家庭。",
             },
             "lookalikes": ["inkkey-vs-keyboard", "bamboo-vs-book"],
-            "sister_link": "🏮 [去犬戎文化长河馆看竹简](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国](https://zyaochen.github.io/xiangxiang-atlas/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看竹简](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国](https://zyaochen.github.io/xiangxiang-atlas/)",
         },
         "pin-vs-tty": {
             "habitat": "2,000 年前，妈妈用手中的银针一针一线缝补一家人的衣服；今天，孩子把小耳朵放进「小耳塞」，听妈妈从远方发来的晚安故事。",
@@ -259,7 +259,7 @@ def time_cards_gold() -> dict:
                 "explain": "答对啦！爱迪生在 1877 年发明了留声机，人类第一次可以保存声音。",
             },
             "lookalikes": ["paper-vs-screen", "candle-vs-light"],
-            "sister_link": "🏮 [去犬戎文化长河馆看服饰](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🎨 [去艺术古典乐馆看留声机画](https://zyaochen.github.io/xiangxiang-art-music/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看服饰](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🎨 [去艺术古典乐馆看留声机画](https://zyaochen.github.io/xiangxiang-art-music/)",
         },
         "inkkey-vs-keyboard": {
             "habitat": "大约 900 年前，宋代的学子用一支毛笔蘸着云头艳墨在宣纸上练习书写汉字；今天，孩子的小手在平板电脑上轻轻一滑，就会出现 5,000 多个汉字。",
@@ -279,7 +279,7 @@ def time_cards_gold() -> dict:
                 "explain": "答对啦！毛笔是中国传统的书写工具，已有 2,200 多年历史。",
             },
             "lookalikes": ["paper-vs-screen", "abacus-vs-calc"],
-            "sister_link": "🏮 [去犬戎文化长河馆看兰亭](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国](https://zyaochen.github.io/xiangxiang-atlas/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看兰亭](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国](https://zyaochen.github.io/xiangxiang-atlas/)",
         },
         "candle-vs-light": {
             "habitat": "200 年前，乡村的夜晚靠一盏油灯才能照亮小小的书桌；今天，孩子只要轻轻一按小夜灯，整个房间就充满了柔柔的月光。",
@@ -299,7 +299,7 @@ def time_cards_gold() -> dict:
                 "explain": "答对啦！1879 年爱迪生发明了电灯，从此人类的夜晚不再黑暗。",
             },
             "lookalikes": ["fire-vs-gas", "pin-vs-tty"],
-            "sister_link": "🏮 [去犬戎文化长河馆看古代油灯](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看美国](https://zyaochen.github.io/xiangxiang-atlas/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看古代油灯](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看美国](https://zyaochen.github.io/xiangxiang-atlas/)",
         },
         "walk-vs-car": {
             "habitat": "古代最远的距离，是「从家门口走到邻村」；今天，孩子坐进汽车 1 小时就能到达外婆家。",
@@ -379,7 +379,7 @@ def time_cards_gold() -> dict:
                 "explain": "答对啦！现代人用煤气、天然气或电做饭，比古人更安全、更方便。",
             },
             "lookalikes": ["candle-vs-light", "wash-vs-machine"],
-            "sister_link": "🏮 [去犬戎文化长河馆看古人的餐桌](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看火](https://zyaochen.github.io/xiangxiang-encyclopedia/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看古人的餐桌](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看火](https://zyaochen.github.io/xiangxiang-encyclopedia/)",
         },
         "letter-vs-msg": {
             "habitat": "古代一封「鸡毛信」要跑 10 天才能从北京送到江南；今天，孩子只需点一下小小的「发送」图标，「小飞信」1 秒就到了爸爸的办公室。",
@@ -419,7 +419,7 @@ def time_cards_gold() -> dict:
                 "explain": "答对啦！宋代的「突火枪」是世界最早的管形火枪。",
             },
             "lookalikes": ["horse-vs-high-speed", "fire-vs-gas"],
-            "sister_link": "🏮 [去犬戎文化长河馆看古代武士](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国边防](https://zyaochen.github.io/xiangxiang-atlas/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看古代武士](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国边防](https://zyaochen.github.io/xiangxiang-atlas/)",
         },
         "abacus-vs-calc": {
             "habitat": "600 年前，中国商人用一把小小的木头算盘「噼啪噼啪」算清一天买卖；今天，孩子的小计算器「嘀嘀嘀」一秒内可完成万次运算。",
@@ -439,7 +439,7 @@ def time_cards_gold() -> dict:
                 "explain": "答对啦！帕斯卡在 1642 年发明了世界上第一台机械计算器。",
             },
             "lookalikes": ["paper-vs-screen", "inkkey-vs-keyboard"],
-            "sister_link": "🏮 [去犬戎文化长河馆看古代商人](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🎨 [去艺术古典乐馆看巴赫的赋格](https://zyaochen.github.io/xiangxiang-art-music/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看古代商人](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🎨 [去艺术古典乐馆看巴赫的赋格](https://zyaochen.github.io/xiangxiang-art-music/)",
         },
         "flag-vs-siren": {
             "habitat": "古代中国边防一旦起火，士兵点燃「烽火台」，远方的战友就能马上看到「敌军来了！」；今天，小区发生一起小火，消防警铃就会立刻通知消防叔叔。",
@@ -479,7 +479,7 @@ def time_cards_gold() -> dict:
                 "explain": "答对啦！宋代的航海家开始用指南针穿越南海。",
             },
             "lookalikes": ["horse-vs-high-speed", "flag-vs-siren"],
-            "sister_link": "🏮 [去犬戎文化长河馆看四大发明](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国海域](https://zyaochen.github.io/xiangxiang-atlas/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看四大发明](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国海域](https://zyaochen.github.io/xiangxiang-atlas/)",
         },
         "pengling-vs-phone": {
             "habitat": "古代北方边防一旦冒烟，烽火台点燃，靠「狼烟 1 飞」3 小时传遍京城；今天，消防叔叔的电话 1 秒就能接到孩子的求救信号。",
@@ -519,7 +519,7 @@ def time_cards_gold() -> dict:
                 "explain": "答对啦！天坛是古代皇帝祭天、祈求风调雨顺的地方。",
             },
             "lookalikes": ["compass-vs-gps", "fire-vs-gas"],
-            "sister_link": "🏮 [去犬戎文化长河馆看天坛](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看天气](https://zyaochen.github.io/xiangxiang-encyclopedia/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看天坛](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🌿 [去自然大百科看天气](https://zyaochen.github.io/xiangxiang-encyclopedia/)",
         },
         "bamboo-vs-book": {
             "habitat": "古代的一「本」书，是用 100 枚竹简串成的，需要一头牛来拉；今天，孩子坐在妈妈的腿上，就能在网络上读到全世界的好书。",
@@ -539,6 +539,6 @@ def time_cards_gold() -> dict:
                 "explain": "答对啦！蔡伦改进造纸术，让一本书只需几张纸即可完成。",
             },
             "lookalikes": ["paper-vs-screen", "inkkey-vs-keyboard"],
-            "sister_link": "🏮 [去犬戎文化长河馆看蔡伦](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国](https://zyaochen.github.io/xiangxiang-atlas/)",
+            "sister_link": "🏮 [去中国文化与时间长河馆看蔡伦](https://zyaochen.github.io/xiangxiang-culture-time/) ｜ 🏛️ [去世界地图馆看中国](https://zyaochen.github.io/xiangxiang-atlas/)",
         },
     }
