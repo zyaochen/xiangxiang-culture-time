@@ -479,9 +479,37 @@ def render_outputs() -> dict[Path, str]:
     )
 
     # 07-09 idiom chapters: 25 idioms grouped accurately by theme (8 / 9 / 8)
-    persist_ids = {"yugong", "jingwei", "nuxia", "kuafu", "chishui", "caimeng", "wanjx", "yuechuddn"}
-    wisdom_ids = {"sleon", "nanji", "jingdiwa", "lougenpi", "zhangonglong", "huaibi", "dengdryan", "beizhou", "aici"}
-    family_ids = {"rangli", "shulujx", "quanludi", "shenjdeng", "banjhan", "gourohudan", "muhuan", "houshi"}
+    persist_ids = {
+        "yugong",
+        "jingwei",
+        "nuxia",
+        "kuafu",
+        "chishui",
+        "caimeng",
+        "wanjx",
+        "yuechuddn",
+    }
+    wisdom_ids = {
+        "sleon",
+        "nanji",
+        "jingdiwa",
+        "lougenpi",
+        "zhangonglong",
+        "huaibi",
+        "dengdryan",
+        "beizhou",
+        "aici",
+    }
+    family_ids = {
+        "rangli",
+        "shulujx",
+        "quanludi",
+        "shenjdeng",
+        "banjhan",
+        "gourohudan",
+        "muhuan",
+        "houshi",
+    }
     idioms_1 = [s for s in idioms if s["id"] in persist_ids]
     idioms_2 = [s for s in idioms if s["id"] in wisdom_ids]
     idioms_3 = [s for s in idioms if s["id"] in family_ids]
