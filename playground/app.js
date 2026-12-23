@@ -8,19 +8,23 @@
   const FESTIVALS = DATA.festivals;
   const ZODIAC = DATA.zodiac;
   const IDIOMS = DATA.idioms;
+  const MYTHS = DATA.myths || [];
+  const HISTORY = DATA.history || [];
+  const IDIOM_GROUPS = DATA.idiom_groups || [];
+  const MYTH_GROUPS = DATA.myth_groups || [];
+  const HISTORY_GROUPS = DATA.history_groups || [];
   const TIME_CARDS = DATA.time_cards;
   const SOLAR_TERMS = DATA.solar_terms || [];
   const SVG_ASSETS = DATA.svgAssets || [];
   const F_BY_ID = Object.fromEntries(FESTIVALS.map((f) => [f.id, f]));
   const Z_BY_ID = Object.fromEntries(ZODIAC.map((z) => [z.id, z]));
   const I_BY_ID = Object.fromEntries(IDIOMS.map((s) => [s.id, s]));
+  const M_BY_ID = Object.fromEntries(MYTHS.map((m) => [m.id, m]));
+  const H_BY_ID = Object.fromEntries(HISTORY.map((h) => [h.id, h]));
+  const GROUP_IDS = Object.fromEntries(IDIOM_GROUPS.map((g) => [g.key, g.ids]));
 
-  const CACHE_NAME = "xiangxiang-culture-time-v3";
+  const CACHE_NAME = "xiangxiang-culture-time-v4";
   const PROFILE_KEY = "xiangxiang_culture_time_profile_v1";
-
-  const QUIZ_PERSISTENCE = ["yugong", "jingwei", "nuxia", "kuafu", "chishui", "caimeng", "wanjx", "yuechuddn"];
-  const QUIZ_WISDOM = ["sleon", "nanji", "jingdiwa", "lougenpi", "zhangonglong", "huaibi", "dengdryan", "beizhou", "aici"];
-  const QUIZ_FAMILY = ["rangli", "shulujx", "quanludi", "shenjdeng", "banjhan", "gourohudan", "muhuan", "houshi"];
 
   function loadProfile() {
     const base = {
@@ -33,6 +37,8 @@
       festival_fav: {},
       zodiac_fav: {},
       idiom_fav: {},
+      myth_fav: {},
+      history_fav: {},
       quiz_score: { correct: 0, total: 0 },
     };
     try {
@@ -45,6 +51,8 @@
         festival_fav: saved.festival_fav && typeof saved.festival_fav === "object" ? saved.festival_fav : {},
         zodiac_fav: saved.zodiac_fav && typeof saved.zodiac_fav === "object" ? saved.zodiac_fav : {},
         idiom_fav: saved.idiom_fav && typeof saved.idiom_fav === "object" ? saved.idiom_fav : {},
+        myth_fav: saved.myth_fav && typeof saved.myth_fav === "object" ? saved.myth_fav : {},
+        history_fav: saved.history_fav && typeof saved.history_fav === "object" ? saved.history_fav : {},
         quiz_score: saved.quiz_score && typeof saved.quiz_score === "object" ? saved.quiz_score : base.quiz_score,
       };
     } catch (_) {
@@ -323,14 +331,9 @@
   function renderIdiomChips() {
     const box = document.getElementById("idiom-chips");
     if (!box) return;
-    const firstBatch = IDIOMS.filter((s) => QUIZ_PERSISTENCE.includes(s.id));
-    const secondBatch = IDIOMS.filter((s) => QUIZ_WISDOM.includes(s.id));
-    const thirdBatch = IDIOMS.filter((s) => QUIZ_FAMILY.includes(s.id));
     const cats = [
       ["all", `全部 ${IDIOMS.length}`],
-      ["persistence", `坚持篇 ${firstBatch.length}`],
-      ["wisdom", `智慧篇 ${secondBatch.length}`],
-      ["family", `家庭与礼让 ${thirdBatch.length}`],
+      ...IDIOM_GROUPS.map((g) => [g.key, `${g.label} ${g.ids.length}`]),
     ];
     box.innerHTML = cats
       .map(([c, label]) => `<button class="chip" data-idiom-stage="${c}" type="button">${label}</button>`)
@@ -347,9 +350,10 @@
 
   function idiomsFiltered() {
     let list = IDIOMS.slice();
-    if (idiomFilter.stage === "persistence") list = list.filter((s) => QUIZ_PERSISTENCE.includes(s.id));
-    if (idiomFilter.stage === "wisdom") list = list.filter((s) => QUIZ_WISDOM.includes(s.id));
-    if (idiomFilter.stage === "family") list = list.filter((s) => QUIZ_FAMILY.includes(s.id));
+    if (idiomFilter.stage !== "all") {
+      const ids = GROUP_IDS[idiomFilter.stage] || [];
+      list = list.filter((s) => ids.includes(s.id));
+    }
     if (idiomFilter.q) {
       const q = idiomFilter.q.toLowerCase();
       list = list.filter((s) => (s.idiom + s.moral_lesson + s.fable_story).toLowerCase().includes(q));
@@ -386,6 +390,136 @@
     });
     document.getElementById("idiom-count").textContent = `共 ${list.length} 句成语`;
     document.getElementById("idiom-fav-stat").textContent = `已收藏 ${Object.keys(profile.idiom_fav).length} 句`;
+  }
+
+  // ---------- TAB 3.2: Myths ----------
+  let mythFilter = { q: "", group: "all" };
+  function renderMythChips() {
+    const box = document.getElementById("myth-chips");
+    if (!box) return;
+    const cats = [
+      ["all", `全部 ${MYTHS.length}`],
+      ...MYTH_GROUPS.map((g) => [g.key, `${g.label} ${g.ids.length}`]),
+    ];
+    box.innerHTML = cats
+      .map(([c, label]) => `<button class="chip" data-myth-group="${c}" type="button">${label}</button>`)
+      .join("");
+    box.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        mythFilter.group = chip.dataset.mythGroup;
+        box.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+        renderMyths();
+      });
+    });
+    box.querySelector(".chip[data-myth-group='all']")?.classList.add("active");
+  }
+  function mythsFiltered() {
+    let list = MYTHS.slice();
+    if (mythFilter.group !== "all") {
+      const g = MYTH_GROUPS.find((x) => x.key === mythFilter.group);
+      const ids = g ? g.ids : [];
+      list = list.filter((m) => ids.includes(m.id));
+    }
+    if (mythFilter.q) {
+      const q = mythFilter.q.toLowerCase();
+      list = list.filter((m) => (m.name + m.moral_lesson + m.story).toLowerCase().includes(q));
+    }
+    return list;
+  }
+  function renderMyths() {
+    const grid = document.getElementById("myth-grid");
+    if (!grid) return;
+    const list = mythsFiltered();
+    grid.innerHTML = list
+      .map((m) => `
+      <button class="entry-card" data-mid="${m.id}" type="button">
+        <div class="entry-thumb-wrap" style="padding:0;overflow:hidden;background:var(--surface-soft);">
+          ${m.card_svg ? `<img src="${m.card_svg}" alt="${m.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.2rem;">${m.emoji}</span>`}
+          ${profile.myth_fav[m.id] ? '<span class="stamp-badge">⭐ 收藏</span>' : ""}
+          <span class="code-badge">${m.code}</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row">
+            <div class="entry-name">${m.name}</div>
+          </div>
+          <div class="entry-en">${m.source}</div>
+          <div class="entry-snippet">${m.age3}</div>
+          <div class="entry-tags">
+            <span class="mini-tag">${m.moral_lesson}</span>
+          </div>
+        </div>
+      </button>`)
+      .join("");
+    grid.querySelectorAll(".entry-card").forEach((card) => {
+      card.addEventListener("click", () => openDetail({ kind: "myth", item: M_BY_ID[card.dataset.mid] }));
+    });
+    document.getElementById("myth-count").textContent = `共 ${list.length} 个神话`;
+    document.getElementById("myth-fav-stat").textContent = `已收藏 ${Object.keys(profile.myth_fav).length} 个`;
+  }
+
+  // ---------- TAB 3.25: History ----------
+  let historyFilter = { q: "", group: "all" };
+  function renderHistoryChips() {
+    const box = document.getElementById("history-chips");
+    if (!box) return;
+    const cats = [
+      ["all", `全部 ${HISTORY.length}`],
+      ...HISTORY_GROUPS.map((g) => [g.key, `${g.label} ${g.ids.length}`]),
+    ];
+    box.innerHTML = cats
+      .map(([c, label]) => `<button class="chip" data-history-group="${c}" type="button">${label}</button>`)
+      .join("");
+    box.querySelectorAll(".chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        historyFilter.group = chip.dataset.historyGroup;
+        box.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+        renderHistory();
+      });
+    });
+    box.querySelector(".chip[data-history-group='all']")?.classList.add("active");
+  }
+  function historyFiltered() {
+    let list = HISTORY.slice();
+    if (historyFilter.group !== "all") {
+      const g = HISTORY_GROUPS.find((x) => x.key === historyFilter.group);
+      const ids = g ? g.ids : [];
+      list = list.filter((h) => ids.includes(h.id));
+    }
+    if (historyFilter.q) {
+      const q = historyFilter.q.toLowerCase();
+      list = list.filter((h) => (h.title + h.moral_lesson + h.story).toLowerCase().includes(q));
+    }
+    return list;
+  }
+  function renderHistory() {
+    const grid = document.getElementById("history-grid");
+    if (!grid) return;
+    const list = historyFiltered();
+    grid.innerHTML = list
+      .map((h) => `
+      <button class="entry-card" data-hid="${h.id}" type="button">
+        <div class="entry-thumb-wrap" style="padding:0;overflow:hidden;background:var(--surface-soft);">
+          ${h.card_svg ? `<img src="${h.card_svg}" alt="${h.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.2rem;">${h.emoji}</span>`}
+          ${profile.history_fav[h.id] ? '<span class="stamp-badge">⭐ 收藏</span>' : ""}
+          <span class="code-badge">${h.code}</span>
+        </div>
+        <div class="entry-body">
+          <div class="entry-title-row">
+            <div class="entry-name">${h.title}</div>
+          </div>
+          <div class="entry-en">${h.era}</div>
+          <div class="entry-snippet">${h.age3}</div>
+          <div class="entry-tags">
+            <span class="mini-tag">${h.moral_lesson}</span>
+          </div>
+        </div>
+      </button>`)
+      .join("");
+    grid.querySelectorAll(".entry-card").forEach((card) => {
+      card.addEventListener("click", () => openDetail({ kind: "history", item: H_BY_ID[card.dataset.hid] }));
+    });
+    document.getElementById("history-count").textContent = `共 ${list.length} 个历史故事`;
+    document.getElementById("history-fav-stat").textContent = `已收藏 ${Object.keys(profile.history_fav).length} 个`;
   }
 
   // ---------- TAB 3.5: 24 Solar Terms ----------
@@ -479,11 +613,15 @@
       kind === "festival" ? item.name :
       kind === "zodiac" ? `${item.emoji} ${item.name}` :
       kind === "idiom" ? item.idiom :
+      kind === "myth" ? `${item.emoji} ${item.name}` :
+      kind === "history" ? `${item.emoji} ${item.title}` :
       item.title;
     const sub =
       kind === "festival" ? item.lunar_date :
       kind === "zodiac" ? `${item.year_cycle}` :
       kind === "idiom" ? `出自 ${item.source_dynasty}` :
+      kind === "myth" ? `神话 · ${item.source}` :
+      kind === "history" ? `历史 · ${item.era}` :
       `古今对比 · ${item.flip_label}`;
     document.getElementById("modal-title").textContent = title;
     document.getElementById("modal-sub").textContent = sub;
@@ -533,6 +671,16 @@
           <div class="info-tile"><strong>🧠 道德启示</strong><br>${item.moral_lesson}</div>
           <div class="info-tile"><strong>📜 出自</strong><br>${item.source_dynasty}</div>
         </div>`;
+    } else if (kind === "myth" || kind === "history") {
+      bodyHtml = `
+        ${cardArtHtml}
+        <div class="age-box highlight"><strong>📖 ${kind === "myth" ? "神话小故事" : "历史小故事"}</strong><br>${item.story}</div>
+        <div class="info-grid">
+          <div class="info-tile"><strong>👶 孩子的画面</strong><br>${item.age3}</div>
+          <div class="info-tile"><strong>🧠 道德启示</strong><br>${item.moral_lesson}</div>
+          <div class="info-tile"><strong>📜 出自</strong><br>${kind === "myth" ? item.source : item.era}</div>
+          <div class="info-tile"><strong>🌈 专属色彩</strong><br>${item.color_word}</div>
+        </div>`;
     } else {
       const [ancient, modern] = item.flip_label.split(" vs ");
       bodyHtml = `
@@ -580,6 +728,10 @@
             ? (profile.zodiac_fav[item.id] ? "💔 不是我的属相" : "❤️ 这是我的属相")
             : kind === "idiom"
             ? (profile.idiom_fav[item.id] ? "💔 取消收藏" : "⭐ 收藏这个成语")
+            : kind === "myth"
+            ? (profile.myth_fav[item.id] ? "💔 取消收藏" : "⭐ 收藏这个神话")
+            : kind === "history"
+            ? (profile.history_fav[item.id] ? "💔 取消收藏" : "⭐ 收藏这个故事")
             : "🎨 加入手工制作清单"
         }</button>
       </div>`;
@@ -618,6 +770,18 @@
         saveProfile();
         document.getElementById("btn-toggle-fav").textContent = profile.idiom_fav[item.id] ? "💔 取消收藏" : "⭐ 收藏这个成语";
         renderIdioms();
+      } else if (kind === "myth") {
+        if (profile.myth_fav[item.id]) delete profile.myth_fav[item.id];
+        else profile.myth_fav[item.id] = 1;
+        saveProfile();
+        document.getElementById("btn-toggle-fav").textContent = profile.myth_fav[item.id] ? "💔 取消收藏" : "⭐ 收藏这个神话";
+        renderMyths();
+      } else if (kind === "history") {
+        if (profile.history_fav[item.id]) delete profile.history_fav[item.id];
+        else profile.history_fav[item.id] = 1;
+        saveProfile();
+        document.getElementById("btn-toggle-fav").textContent = profile.history_fav[item.id] ? "💔 取消收藏" : "⭐ 收藏这个故事";
+        renderHistory();
       }
       playChime("ok");
     });
@@ -627,6 +791,8 @@
       speakBtn.onclick = () => {
         const text = kind === "idiom"
           ? `${item.idiom}。${item.fable_story}。${item.moral_lesson}`
+          : kind === "myth" || kind === "history"
+          ? `${title}。${item.story}。${item.moral_lesson}`
           : kind === "time_card"
           ? `${item.title}。${item.description}`
           : `${title}。${item[profile.age_band] || item.age3}。${item.fun_fact || ""}`;
@@ -687,9 +853,9 @@
   function newQuizRound() {
     const scope = document.getElementById("quiz-scope").value;
     let pool = IDIOMS.slice();
-    if (scope === "persistence") pool = pool.filter((s) => QUIZ_PERSISTENCE.includes(s.id));
-    if (scope === "wisdom") pool = pool.filter((s) => QUIZ_WISDOM.includes(s.id));
-    if (scope === "family") pool = pool.filter((s) => QUIZ_FAMILY.includes(s.id));
+    if (scope !== "all" && GROUP_IDS[scope]) {
+      pool = pool.filter((s) => GROUP_IDS[scope].includes(s.id));
+    }
     const idx = Math.floor(Math.random() * pool.length);
     quizState.current = pool[idx];
     profile.quiz_score.total++;
@@ -751,6 +917,30 @@
           <div style="background:var(--accent);color:#fff;padding:0.45rem;border-radius:8px;font-weight:800;text-align:center;margin-bottom:0.4rem;font-size:0.9rem;">${z.emoji} ${z.name}</div>
           <div style="text-align:center;font-size:0.72rem;color:var(--muted);padding-bottom:0.2rem;">${z.year_cycle}</div>
           <div style="text-align:center;font-size:0.76rem;color:var(--muted);">${z.moral_lesson}</div>
+        </div>`;
+      });
+      html += `</div>`;
+    } else if (printMode === "myths") {
+      html += `<div class="print-title">12 个中华神话闪卡</div>`;
+      html += `<div class="print-sub">每天抽出 1 张，用温柔的想象讲述一个古老神话。</div>`;
+      html += `<div class="flash-grid">`;
+      MYTHS.slice(0, 12).forEach((m) => {
+        html += `<div class="flash-card">
+          <div style="background:#6D28D9;color:#fff;padding:0.45rem;border-radius:8px;font-weight:800;text-align:center;margin-bottom:0.4rem;font-size:0.9rem;">${m.emoji} ${m.name}</div>
+          <div style="text-align:center;font-size:0.72rem;color:var(--muted);padding-bottom:0.2rem;">${m.source}</div>
+          <div style="text-align:center;font-size:0.74rem;color:var(--muted);">${m.moral_lesson}</div>
+        </div>`;
+      });
+      html += `</div>`;
+    } else if (printMode === "history") {
+      html += `<div class="print-title">12 个历史趣味故事闪卡</div>`;
+      html += `<div class="print-sub">每天抽出 1 张，听一个真实历史里的聪明小故事。</div>`;
+      html += `<div class="flash-grid">`;
+      HISTORY.slice(0, 12).forEach((h) => {
+        html += `<div class="flash-card">
+          <div style="background:#B45309;color:#fff;padding:0.45rem;border-radius:8px;font-weight:800;text-align:center;margin-bottom:0.4rem;font-size:0.9rem;">${h.emoji} ${h.title}</div>
+          <div style="text-align:center;font-size:0.72rem;color:var(--muted);padding-bottom:0.2rem;">${h.era}</div>
+          <div style="text-align:center;font-size:0.74rem;color:var(--muted);">${h.moral_lesson}</div>
         </div>`;
       });
       html += `</div>`;
@@ -848,6 +1038,26 @@
     idiomFilter.q = e.target.value;
     renderIdioms();
   });
+  document.getElementById("btn-reset-myth")?.addEventListener("click", () => {
+    mythFilter = { q: "", group: "all" };
+    document.getElementById("myth-search").value = "";
+    renderMythChips();
+    renderMyths();
+  });
+  document.getElementById("myth-search")?.addEventListener("input", (e) => {
+    mythFilter.q = e.target.value;
+    renderMyths();
+  });
+  document.getElementById("btn-reset-history")?.addEventListener("click", () => {
+    historyFilter = { q: "", group: "all" };
+    document.getElementById("history-search").value = "";
+    renderHistoryChips();
+    renderHistory();
+  });
+  document.getElementById("history-search")?.addEventListener("input", (e) => {
+    historyFilter.q = e.target.value;
+    renderHistory();
+  });
   document.querySelectorAll(".age-pill").forEach((btn) => {
     btn.addEventListener("click", () => {
       profile.age_band = btn.dataset.age;
@@ -878,6 +1088,10 @@
   renderZodiac();
   renderIdiomChips();
   renderIdioms();
+  renderMythChips();
+  renderMyths();
+  renderHistoryChips();
+  renderHistory();
   renderSolarTerms();
   renderTimeCards();
   renderZodiacShop();

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic storybook card SVG illustrator for all 65 culture-time entries."""
+"""Deterministic storybook card SVG illustrator for all 140 culture-time entries."""
 
 from __future__ import annotations
 
@@ -12,6 +12,11 @@ DATA_PATH = ROOT / "data" / "culture.json"
 CARDS_DIR = ROOT / "book" / "assets" / "cards"
 
 FONT = "'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+
+
+def _clip(text: str, n: int) -> str:
+    return text if len(text) <= n else text[: n - 1] + "…"
+
 
 FESTIVAL_THEMES: dict[str, tuple[str, str, str, str]] = {
     "chinese-new-year": ("#FFF0EB", "#FCD9CC", "#C23616", "lantern"),
@@ -189,7 +194,7 @@ def render_idiom_svg(s: dict) -> str:
     idiom = escape(s["idiom"])
     emoji = escape(s["emoji"])
     src = escape(s["source_dynasty"][:24])
-    moral = escape(s["age3_meaning"][:26])
+    moral = escape(_clip(s["age3_meaning"], 26))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="{idiom}">
   <rect x="3" y="3" width="434" height="244" rx="20" fill="#FAF3E3" stroke="#C8A97E" stroke-width="2"/>
   <!-- Scroll rollers -->
@@ -238,6 +243,77 @@ def render_time_card_svg(t: dict) -> str:
 '''
 
 
+def render_myth_svg(m: dict) -> str:
+    name = escape(m["name"])
+    emoji = escape(m["emoji"])
+    src = escape("✨ 神话 · " + _clip(m["source"], 15))
+    moral = escape(_clip(m["moral_lesson"], 26))
+    age3 = escape(_clip(m["age3"], 20))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="{name}">
+  <defs>
+    <linearGradient id="mythSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEF2FF"/>
+      <stop offset="100%" stop-color="#FDF4FF"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#mythSky)" stroke="#7C5DBA" stroke-width="2" stroke-opacity="0.55"/>
+  <!-- Cloud sea -->
+  <path d="M20,168 Q90,140 160,164 T300,158 T420,166 L420,210 L20,210 Z" fill="#C7D2FE" opacity="0.5"/>
+  <circle cx="352" cy="58" r="26" fill="#FDE68A" opacity="0.9"/>
+  <circle cx="352" cy="58" r="36" fill="#FDE68A" opacity="0.2"/>
+  <circle cx="84" cy="54" r="4" fill="#A78BFA"/>
+  <circle cx="118" cy="40" r="3" fill="#A78BFA"/>
+  <circle cx="62" cy="88" r="3" fill="#A78BFA"/>
+  <!-- Center emblem & title -->
+  <circle cx="112" cy="112" r="42" fill="#FFFDF8" stroke="#7C5DBA" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="112" y="128" text-anchor="middle" font-size="42" font-family={FONT!r}>{emoji}</text>
+  <text x="172" y="98" font-size="24" font-weight="800" fill="#2B2D3C" font-family={FONT!r}>{name}</text>
+  <text x="172" y="126" font-size="11.5" font-weight="700" fill="#5B21B6" font-family={FONT!r}>{src}</text>
+  <text x="172" y="148" font-size="10.5" font-weight="600" fill="#6B7280" font-family={FONT!r}>{age3}</text>
+  <rect x="18" y="184" width="404" height="48" rx="12" fill="#FFFDF8" fill-opacity="0.94" stroke="#7C5DBA" stroke-width="1.2" stroke-opacity="0.35"/>
+  <text x="220" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4B5563" font-family={FONT!r}>💡 {moral}</text>
+</svg>
+'''
+
+
+def render_history_svg(h: dict) -> str:
+    title = escape(h["title"])
+    emoji = escape(h["emoji"])
+    era = escape("📜 历史 · " + _clip(h["era"], 15))
+    moral = escape(_clip(h["moral_lesson"], 26))
+    age3 = escape(_clip(h["age3"], 20))
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="{title}">
+  <defs>
+    <linearGradient id="histPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF8E7"/>
+      <stop offset="100%" stop-color="#FDE8C8"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#histPaper)" stroke="#B45309" stroke-width="2" stroke-opacity="0.55"/>
+  <!-- Bamboo slips & ink hill -->
+  <path d="M24,168 Q110,136 196,160 T416,150 L416,210 L24,210 Z" fill="#FDE68A" opacity="0.45"/>
+  <g stroke="#B45309" stroke-width="1.4" opacity="0.45">
+    <line x1="46" y1="44" x2="46" y2="70"/>
+    <line x1="58" y1="44" x2="58" y2="70"/>
+    <line x1="70" y1="44" x2="70" y2="70"/>
+    <line x1="40" y1="50" x2="76" y2="50"/>
+    <line x1="40" y1="64" x2="76" y2="64"/>
+  </g>
+  <!-- Red seal stamp -->
+  <rect x="378" y="42" width="30" height="30" rx="6" fill="#C23616"/>
+  <text x="393" y="63" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFDF8" font-family={FONT!r}>史</text>
+  <!-- Center emblem & title -->
+  <circle cx="112" cy="112" r="42" fill="#FFFDF8" stroke="#B45309" stroke-width="2"/>
+  <text x="112" y="128" text-anchor="middle" font-size="42" font-family={FONT!r}>{emoji}</text>
+  <text x="172" y="98" font-size="25" font-weight="800" fill="#2B2D3C" font-family={FONT!r}>{title}</text>
+  <text x="172" y="126" font-size="11.5" font-weight="700" fill="#92400E" font-family={FONT!r}>{era}</text>
+  <text x="172" y="148" font-size="10.5" font-weight="600" fill="#6B7280" font-family={FONT!r}>{age3}</text>
+  <rect x="18" y="184" width="404" height="48" rx="12" fill="#FFFDF8" fill-opacity="0.94" stroke="#B45309" stroke-width="1.2" stroke-opacity="0.35"/>
+  <text x="220" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4B5563" font-family={FONT!r}>💡 {moral}</text>
+</svg>
+'''
+
+
 def build_all_cards(check: bool = False) -> list[str]:
     culture = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     CARDS_DIR.mkdir(parents=True, exist_ok=True)
@@ -248,6 +324,10 @@ def build_all_cards(check: bool = False) -> list[str]:
         jobs.append((f"zodiac-{z['id']}.svg", render_zodiac_svg(z)))
     for s in culture["idioms"]:
         jobs.append((f"idiom-{s['id']}.svg", render_idiom_svg(s)))
+    for m in culture["myths"]:
+        jobs.append((f"myth-{m['id']}.svg", render_myth_svg(m)))
+    for h in culture["history"]:
+        jobs.append((f"history-{h['id']}.svg", render_history_svg(h)))
     for t in culture["time_cards"]:
         jobs.append((f"time-{t['id']}.svg", render_time_card_svg(t)))
 
@@ -259,7 +339,7 @@ def build_all_cards(check: bool = False) -> list[str]:
                 stale.append(fname)
         else:
             dest.write_text(svg, encoding="utf-8")
-    return stale
+    return stale, len(jobs)
 
 
 if __name__ == "__main__":
@@ -269,8 +349,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
-    bad = build_all_cards(check=args.check)
+    bad, total = build_all_cards(check=args.check)
     if bad:
         print("CARD SVG STALE:", ", ".join(bad[:10]), file=sys.stderr)
         sys.exit(1)
-    print("OK: 65 culture-time card SVGs verified.")
+    print(f"OK: {total} culture-time card SVGs verified.")

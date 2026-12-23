@@ -114,7 +114,7 @@ def idioms_gold() -> dict:
                 "answer": 1,
                 "explain": "答对啦！叶公爱的是龙的画像，一看到真正的龙就吓跑了。",
             },
-            "lookalikes": ["muhuan", "jingdi"],
+            "lookalikes": ["muhuan", "lanyu"],
             "sister_link": "🌿 [去自然大百科看恐龙](https://zyaochen.github.io/xiangxiang-encyclopedia/) ｜ 🏛️ [去世界地图馆看楚国](https://zyaochen.github.io/xiangxiang-atlas/)",
         },
         "huaibi": {
@@ -134,7 +134,7 @@ def idioms_gold() -> dict:
                 "answer": 1,
                 "explain": "答对啦！「画蛇添足」意思是多此一举反而把好事办坏。",
             },
-            "lookalikes": ["gourohudan", "jingdi"],
+            "lookalikes": ["gourohudan", "zixiangmaodun"],
             "sister_link": "🏛️ [去世界地图馆看楚国](https://zyaochen.github.io/xiangxiang-atlas/) ｜ 🎨 [去艺术古典乐馆看齐白石虾](https://zyaochen.github.io/xiangxiang-art-music/)",
         },
         "wanjx": {
@@ -254,7 +254,7 @@ def idioms_gold() -> dict:
                 "answer": 1,
                 "explain": "答对啦！「望梅止渴」是魏武帝曹操，让口渴的士兵想象梅子。",
             },
-            "lookalikes": ["caimeng", "chishui"],
+            "lookalikes": ["zhaosansi", "chishui"],
             "sister_link": "🌿 [去自然大百科看梅树](https://zyaochen.github.io/xiangxiang-encyclopedia/) ｜ 🏛️ [去世界地图馆看魏国](https://zyaochen.github.io/xiangxiang-atlas/)",
         },
         "kuafu": {

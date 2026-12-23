@@ -31,14 +31,18 @@ def main() -> int:
         errs.append(f"Expected 12 festivals, got {len(culture['festivals'])}")
     if len(culture["zodiac"]) != 12:
         errs.append(f"Expected 12 zodiac stories, got {len(culture['zodiac'])}")
-    if len(culture["idioms"]) != 25:
-        errs.append(f"Expected 25 idioms, got {len(culture['idioms'])}")
+    if len(culture["idioms"]) != 60:
+        errs.append(f"Expected 60 idioms, got {len(culture['idioms'])}")
+    if len(culture["myths"]) != 20:
+        errs.append(f"Expected 20 myths, got {len(culture['myths'])}")
+    if len(culture["history"]) != 20:
+        errs.append(f"Expected 20 history stories, got {len(culture['history'])}")
     if len(culture["time_cards"]) != 16:
         errs.append(f"Expected 16 time cards, got {len(culture['time_cards'])}")
 
     md_files = sorted(BOOK_DIR.glob("*.md"))
-    if len(md_files) != 13:
-        errs.append(f"Expected 13 markdown files in book/, got {len(md_files)}")
+    if len(md_files) != 19:
+        errs.append(f"Expected 19 markdown files in book/, got {len(md_files)}")
 
     for md in md_files:
         txt = md.read_text(encoding="utf-8")
@@ -59,6 +63,7 @@ def main() -> int:
     print(
         f"OK: all {len(md_files)} chapters, {len(culture['festivals'])} festivals, "
         f"{len(culture['zodiac'])} zodiac stories, {len(culture['idioms'])} idioms, "
+        f"{len(culture['myths'])} myths, {len(culture['history'])} history stories, "
         f"{len(culture['time_cards'])} time cards, images, and privacy checks passed."
     )
     return 0

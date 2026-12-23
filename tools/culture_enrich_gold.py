@@ -22,7 +22,7 @@ def gold_enrichment() -> dict:
                 "answer": 0,
                 "explain": "答对啦！年糕谐音「年高」，寓意「年年高升」「一年更比一年好」。",
             },
-            "lookalikes": ["除夕", "小年"],
+            "lookalikes": ["new-year-eve", "xiaonian"],
             "sister_link": "🏮 [去《城市生活社会馆》看春节街道](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🎨 [去《名画馆》看徐悲鸿黑马迎新春](https://zyaochen.github.io/xiangxiang-art-music/)",
         },
         "mid-autumn": {
@@ -42,7 +42,7 @@ def gold_enrichment() -> dict:
                 "answer": 2,
                 "explain": "答对啦！月饼是中秋节的专属美食，象征家人团聚。",
             },
-            "lookalikes": ["感恩节", "赏月节"],
+            "lookalikes": ["chongyang", "lantern-festival"],
             "sister_link": "🌿 [去自然大百科看月亮](https://zyaochen.github.io/xiangxiang-encyclopedia/) ｜ 🎨 [去《名画馆》看莫奈月色](https://zyaochen.github.io/xiangxiang-art-music/)",
         },
         "yugong": {
@@ -66,7 +66,7 @@ def gold_enrichment() -> dict:
                 "answer": 1,
                 "explain": "答对啦！愚公用「子子孙孙无穷尽」的坚持感动了天神，这就是「坚持」最温柔的力量。",
             },
-            "lookalikes": ["水滴石穿", "精卫填海"],
+            "lookalikes": ["dishichuan", "jingwei"],
             "sister_link": "🏮 [去《中国城市生活社会馆》看工人叔叔阿姨](https://zyaochen.github.io/xiangxiang-city-life/) ｜ 🌿 [去自然大百科看「石头」](https://zyaochen.github.io/xiangxiang-encyclopedia/)",
         },
         "rat": {
@@ -86,7 +86,7 @@ def gold_enrichment() -> dict:
                 "answer": 1,
                 "explain": "答对啦！属鼠的孩子天生机敏细心，善于发现生活中的小细节。",
             },
-            "lookalikes": ["龙", "牛"],
+            "lookalikes": ["dragon", "ox"],
             "sister_link": "🐮 [对比属牛孩子的稳重踏实](https://zyaochen.github.io/xiangxiang-culture-time/05-zodiac-stories/) ｜ 🎨 [去看齐白石画的鼠](https://zyaochen.github.io/xiangxiang-art-music/)",
         },
         "lunar-vs-solar": {
