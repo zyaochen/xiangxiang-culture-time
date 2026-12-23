@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="岳飞精忠报国">
+  <defs>
+    <linearGradient id="histPaper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF8E7"/>
+      <stop offset="100%" stop-color="#FDE8C8"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#histPaper)" stroke="#B45309" stroke-width="2" stroke-opacity="0.55"/>
+  <!-- Bamboo slips & ink hill -->
+  <path d="M24,168 Q110,136 196,160 T416,150 L416,210 L24,210 Z" fill="#FDE68A" opacity="0.45"/>
+  <g stroke="#B45309" stroke-width="1.4" opacity="0.45">
+    <line x1="46" y1="44" x2="46" y2="70"/>
+    <line x1="58" y1="44" x2="58" y2="70"/>
+    <line x1="70" y1="44" x2="70" y2="70"/>
+    <line x1="40" y1="50" x2="76" y2="50"/>
+    <line x1="40" y1="64" x2="76" y2="64"/>
+  </g>
+  <!-- Red seal stamp -->
+  <rect x="378" y="42" width="30" height="30" rx="6" fill="#C23616"/>
+  <text x="393" y="63" text-anchor="middle" font-size="15" font-weight="800" fill="#FFFDF8" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">史</text>
+  <!-- Center emblem & title -->
+  <circle cx="112" cy="112" r="42" fill="#FFFDF8" stroke="#B45309" stroke-width="2"/>
+  <text x="112" y="128" text-anchor="middle" font-size="42" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">🛡️</text>
+  <text x="172" y="98" font-size="25" font-weight="800" fill="#2B2D3C" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">岳飞精忠报国</text>
+  <text x="172" y="126" font-size="11.5" font-weight="700" fill="#92400E" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">📜 历史 · 南宋 · 《宋史·岳飞传》</text>
+  <text x="172" y="148" font-size="10.5" font-weight="600" fill="#6B7280" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">岳飞的妈妈在他背上刺下「精忠报国」四个…</text>
+  <rect x="18" y="184" width="404" height="48" rx="12" fill="#FFFDF8" fill-opacity="0.94" stroke="#B45309" stroke-width="1.2" stroke-opacity="0.35"/>
+  <text x="220" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#4B5563" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">💡 爱自己的国家和身边的家人，还要遵守规矩、不欺负别人。</text>
+</svg>

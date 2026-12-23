@@ -59,7 +59,7 @@ class TestCultureData(unittest.TestCase):
             (ROOT / "data" / "culture.json").read_text(encoding="utf-8")
         )
         idioms = culture["idioms"]
-        self.assertEqual(len(idioms), 25)
+        self.assertEqual(len(idioms), 60)
         for s in idioms:
             for k in (
                 "id",
@@ -86,6 +86,64 @@ class TestCultureData(unittest.TestCase):
                 self.assertTrue(t.get(k), f"Missing {k} in {t.get('id')}")
             self.assertTrue(t["code"].startswith("T"), f"Bad code {t['code']}")
             self.assertIn(" vs ", t["flip_label"])
+
+    def test_myths_schema(self) -> None:
+        culture = json.loads(
+            (ROOT / "data" / "culture.json").read_text(encoding="utf-8")
+        )
+        myths = culture["myths"]
+        self.assertEqual(len(myths), 20)
+        for m in myths:
+            for k in (
+                "id",
+                "code",
+                "source",
+                "emoji",
+                "name",
+                "age3",
+                "story",
+                "moral_lesson",
+                "color_word",
+            ):
+                self.assertTrue(m.get(k), f"Missing {k} in {m.get('id')}")
+            self.assertTrue(m["code"].startswith("M"), f"Bad code {m['code']}")
+
+    def test_history_schema(self) -> None:
+        culture = json.loads(
+            (ROOT / "data" / "culture.json").read_text(encoding="utf-8")
+        )
+        history = culture["history"]
+        self.assertEqual(len(history), 20)
+        for h in history:
+            for k in (
+                "id",
+                "code",
+                "era",
+                "emoji",
+                "title",
+                "age3",
+                "story",
+                "moral_lesson",
+                "color_word",
+            ):
+                self.assertTrue(h.get(k), f"Missing {k} in {h.get('id')}")
+            self.assertTrue(h["code"].startswith("H"), f"Bad code {h['code']}")
+
+    def test_idiom_myth_history_codes_unique(self) -> None:
+        culture = json.loads(
+            (ROOT / "data" / "culture.json").read_text(encoding="utf-8")
+        )
+        for key, prefix, n in (
+            ("idioms", "I", 60),
+            ("myths", "M", 20),
+            ("history", "H", 20),
+        ):
+            items = culture[key]
+            self.assertEqual(
+                [x["code"] for x in items],
+                [f"{prefix}{i:02d}" for i in range(1, n + 1)],
+            )
+            self.assertEqual(len({x["id"] for x in items}), n)
 
 
 if __name__ == "__main__":

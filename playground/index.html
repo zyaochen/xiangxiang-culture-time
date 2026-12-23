@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>想想的中国文化与时间长河馆 · 3–6 岁</title>
-  <meta name="description" content="献给想想妈妈和想想的零广告离线中国文化馆：12 个中华传统节日 · 12 只生肖双面故事 · 25 句经典成语寓言 · 16 张古今对比翻翻卡 · 纯本机零上传隐私存储。">
+  <meta name="description" content="献给想想妈妈和想想的零广告离线中国文化馆：12 个中华传统节日 · 12 只生肖双面故事 · 60 句经典成语寓言 · 20 个中华神话故事 · 20 个真实历史趣事 · 16 张古今对比翻翻卡 · 纯本机零上传隐私存储。">
   <meta name="theme-color" content="#C23616">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -29,7 +29,7 @@
           <a class="back-link" href="https://zyaochen.github.io/xiangxiang-city-life/playground/">🏙️ 城市生活</a>
         </div>
         <h1>🏮 想想的中国文化与时间长河馆</h1>
-        <p class="subtitle">12 个中华传统节日 · 12 只生肖双面故事 · 25 句经典成语寓言 · 16 张古今对比翻翻卡 · 零广告纯本机隐私存储</p>
+        <p class="subtitle">12 个中华传统节日 · 12 只生肖双面故事 · 60 句经典成语寓言 · 20 个中华神话故事 · 20 个真实历史趣事 · 16 张古今对比翻翻卡 · 零广告纯本机隐私存储</p>
       </div>
       <div class="topbar-actions">
         <button id="btn-offline-pack" class="primary-btn" type="button">📥 离线包（&lt;1MB）</button>
@@ -43,7 +43,9 @@
     <nav class="tab-bar" role="tablist" aria-label="文化乐园功能切换">
       <button class="tab-btn active" data-tab="festivals" type="button">🏮 12 个节日</button>
       <button class="tab-btn" data-tab="zodiac" type="button">🐭 12 生肖</button>
-      <button class="tab-btn" data-tab="idioms" type="button">📜 25 句成语</button>
+      <button class="tab-btn" data-tab="idioms" type="button">📜 60 句成语</button>
+      <button class="tab-btn" data-tab="myths" type="button">✨ 20 神话</button>
+      <button class="tab-btn" data-tab="history" type="button">📖 20 历史</button>
       <button class="tab-btn" data-tab="solar" type="button">🌸 24 节气</button>
       <button class="tab-btn" data-tab="river" type="button">⏳ 时间长河</button>
       <button class="tab-btn" data-tab="shop" type="button">🛒 生肖年份店</button>
@@ -116,6 +118,42 @@
       <div id="idiom-grid" class="card-grid"></div>
     </section>
 
+    <!-- TAB 3.2: MYTHS -->
+    <section id="panel-myths" class="panel">
+      <div class="filter-box">
+        <div class="filter-row">
+          <input id="myth-search" class="search-input" type="search" placeholder="搜神话名字或关键词（如：盘古 · 女娲 · 后羿）">
+          <button id="btn-reset-myth" class="pill-btn" type="button">重置</button>
+        </div>
+        <div class="filter-row" style="margin-bottom:0;">
+          <div id="myth-chips" class="h-chips"></div>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <span id="myth-count"></span>
+        <span id="myth-fav-stat"></span>
+      </div>
+      <div id="myth-grid" class="card-grid"></div>
+    </section>
+
+    <!-- TAB 3.25: HISTORY -->
+    <section id="panel-history" class="panel">
+      <div class="filter-box">
+        <div class="filter-row">
+          <input id="history-search" class="search-input" type="search" placeholder="搜历史故事或关键词（如：曹冲 · 司马光 · 张骞）">
+          <button id="btn-reset-history" class="pill-btn" type="button">重置</button>
+        </div>
+        <div class="filter-row" style="margin-bottom:0;">
+          <div id="history-chips" class="h-chips"></div>
+        </div>
+      </div>
+      <div class="stats-bar">
+        <span id="history-count"></span>
+        <span id="history-fav-stat"></span>
+      </div>
+      <div id="history-grid" class="card-grid"></div>
+    </section>
+
     <!-- TAB 3.5: 24 SOLAR TERMS -->
     <section id="panel-solar" class="panel">
       <div class="filter-box">
@@ -186,10 +224,12 @@
           <h2 style="margin:0;font-size:1.2rem;">🤔 中华成语小问答</h2>
           <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
             <select id="quiz-scope" class="pill-btn">
-              <option value="all">全部 25 句成语</option>
+              <option value="all">全部 60 句成语</option>
               <option value="persistence">坚持与志向篇</option>
               <option value="wisdom">思辨与智慧篇</option>
-              <option value="family">诚实与礼让篇</option>
+              <option value="character">品格与礼让篇</option>
+              <option value="learning">勤学与好习惯篇</option>
+              <option value="nature">自然与动物篇</option>
             </select>
             <button id="btn-quiz-next" class="primary-btn" type="button">下一题 →</button>
           </div>
@@ -208,6 +248,8 @@
           <span class="filter-label">打印样式：</span>
           <button class="pill-btn active" data-print-mode="zodiac" type="button">🐭 12 生肖闪卡</button>
           <button class="pill-btn" data-print-mode="idioms" type="button">📜 12 句成语闪卡</button>
+          <button class="pill-btn" data-print-mode="myths" type="button">✨ 12 个神话闪卡</button>
+          <button class="pill-btn" data-print-mode="history" type="button">📖 12 个历史故事闪卡</button>
           <button class="pill-btn" data-print-mode="festivals" type="button">🏮 12 节日闪卡</button>
         </div>
         <div class="filter-row">

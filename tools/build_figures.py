@@ -145,46 +145,57 @@ def fig_00_overview() -> CultureCanvas:
     c = CultureCanvas(
         "00-culture-time-overview",
         860,
-        480,
+        516,
         "想想的中国文化与时间长河馆全景路线",
-        "12 中华传统节日 · 12 生肖双面故事 · 30 句常用成语 · 16 张古今对比翻翻卡",
+        "12 节日 · 12 生肖 · 60 成语 · 20 神话 · 20 历史 · 16 古今对比",
     )
     rows = [
         (
             "🏮 中华节日馆",
             "12 个传统大节",
-            "春节 · 元宵 · 清明 · 端午 · 七夕 · 中秋 · 重阳 · 腊八 · 小年 · 除夕 · 立春 · 冬至",
+            "春节 · 元宵 · 清明 · 端午 · 中秋...",
             "coral",
         ),
         (
             "🐭 中国生肖馆",
             "12 个生肖小故事",
-            "鼠 · 牛 · 虎 · 兔 · 龙 · 蛇 · 马 · 羊 · 猴 · 鸡 · 狗 · 猪",
+            "鼠 · 牛 · 虎 · 兔 · 龙 · 蛇 · 马 · 羊...",
             "amber",
         ),
         (
             "📜 中华成语馆",
-            "30 句智慧小故事",
-            "愚公移山 · 塞翁失马 · 叶公好龙 · 亡羊补牢...",
+            "60 句成语小故事",
+            "愚公移山 · 塞翁失马 · 叶公好龙...",
             "purple",
+        ),
+        (
+            "✨ 中华神话馆",
+            "20 个神话小故事",
+            "盘古 · 女娲 · 后羿 · 嫦娥 · 大禹...",
+            "blue",
+        ),
+        (
+            "📖 中华历史故事馆",
+            "20 个真实历史趣事",
+            "曹冲称象 · 司马光砸缸 · 张衡...",
+            "green",
         ),
         (
             "⏳ 古今对比长廊",
             "16 张时间长河翻翻卡",
-            "纸 vs 屏 · 针线 vs 耳机 · 毛笔 vs 键盘 · 书信 vs 短信...",
+            "纸 vs 屏 · 毛笔 vs 键盘 · 书信...",
             "teal",
         ),
     ]
     for idx, (t, cap, desc, tone) in enumerate(rows):
         x = 36 + (idx % 2) * 400
-        y = 96 + (idx // 2) * 150
-        c.card(x, y, 384, 138, tone=tone)
-        c.text(x + 18, y + 36, t, size=16, weight="800", fill=TONES[tone][2])
-        c.text(x + 18, y + 62, cap, size=12, weight="600", fill=MUTED)
-        c.text(x + 18, y + 92, desc[:24], size=11.5, fill=INK)
-        c.text(x + 18, y + 112, desc[24:], size=11.5, fill=INK)
+        y = 84 + (idx // 2) * 136
+        c.card(x, y, 384, 120, tone=tone)
+        c.text(x + 18, y + 32, t, size=16, weight="800", fill=TONES[tone][2])
+        c.text(x + 18, y + 56, cap, size=12, weight="600", fill=MUTED)
+        c.text(x + 18, y + 82, desc, size=11.5, fill=INK)
     c.footer(
-        "妈妈和孩子一起看 1 个节日、读 1 个生肖、讲 1 个成语，就是与中华文化温柔相遇"
+        "妈妈和孩子一起看 1 个节日、读 1 个生肖、讲 1 个故事，就是与中华文化温柔相遇"
     )
     return c
 
@@ -279,15 +290,15 @@ def fig_03_idiom_line() -> CultureCanvas:
         "03-idiom-board",
         860,
         470,
-        "30 句常用成语的智慧故事面板",
-        "由愚公移山到叶公好龙，每一句都教给孩子人生的秘诀！",
+        "60 句经典成语的智慧故事面板",
+        "由愚公移山到叶公好龙，每一句典籍成语都教给孩子人生的秘诀！",
     )
     idioms = [
         ("锲而不舍", "⛰️", "挖山不止"),
         ("塞翁失马", "🐴", "坏事潜藏好事"),
         ("南辕北辙", "🦊", "方向错误路没有"),
         ("井底之蛙", "🐸", "骄傲与渺小"),
-        ("一蹴而就", "🦶", "没有准备好反而不优雅"),
+        ("守株待兔", "🐰", "好运不会天天来"),
         ("亡羊补牢", "🚪", "及时阻止出错"),
         ("画龙点睛", "🐉", "重要的小事让生命生动"),
         ("掩耳盗铃", "👂", "欺骗自己的内心无效"),
@@ -587,7 +598,8 @@ def main() -> int:
             dest.write_text(svg, encoding="utf-8")
     from build_card_art import build_all_cards
 
-    stale.extend(build_all_cards(check=args.check))
+    card_stale, card_total = build_all_cards(check=args.check)
+    stale.extend(card_stale)
     if all_errs:
         for e in all_errs:
             print("SVG LINT FAIL:", e, file=sys.stderr)
@@ -596,7 +608,7 @@ def main() -> int:
         print("SVG STALE:", ", ".join(stale), file=sys.stderr)
         return 1
     print(
-        f"OK: {len(BUILDERS)} culture-time storybook SVGs + 65 card SVGs verified with 0 lint issues."
+        f"OK: {len(BUILDERS)} culture-time storybook SVGs + {card_total} card SVGs verified with 0 lint issues."
     )
     return 0
 

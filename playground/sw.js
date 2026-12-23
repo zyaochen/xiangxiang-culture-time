@@ -1,5 +1,5 @@
-/* Offline-first Service Worker v3 for 想想的中国文化与时间长河馆 */
-const CACHE_NAME = "xiangxiang-culture-time-v3";
+/* Offline-first Service Worker v4 for 想想的中国文化与时间长河馆 */
+const CACHE_NAME = "xiangxiang-culture-time-v4";
 const CORE_ASSETS = [
   "./",
   "./index.html",

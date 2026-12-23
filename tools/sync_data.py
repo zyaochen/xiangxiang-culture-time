@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync data/culture.json into 13 book/*.md chapters + playground/data.js."""
+"""Sync data/culture.json into 18 book/*.md chapters + playground/data.js."""
 
 from __future__ import annotations
 
@@ -12,115 +12,84 @@ from culture_depth import (
     SOLAR_TERMS_24,
     render_ch01_guide,
     render_ch04_foods,
-    render_ch11_solar_terms,
-    render_ch12_rituals,
+    render_ch17_solar_terms,
+    render_ch18_rituals,
 )
 from culture_enrich import template_enrichment
+from culture_groups import HISTORY_GROUPS, IDIOM_GROUPS, MYTH_GROUPS
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
 BOOK_DIR = ROOT / "book"
 PG_DIR = ROOT / "playground"
 
-CHAPTER_SPEC = [
-    (
-        "02-festivals-spring.md",
-        "CULT-02",
-        "中华节日馆·春夏篇",
-        "春节 · 元宵 · 清明 · 端午 · 立春",
-        ["春", "夏"],
-    ),
-    (
-        "03-festivals-autumn-winter.md",
-        "CULT-03",
-        "中华节日馆·秋冬篇",
-        "七夕 · 中秋 · 重阳 · 腊八 · 小年 · 除夕 · 冬至",
-        ["秋", "冬"],
-    ),
-    ("04-festival-foods.md", "CULT-04", "中华美食馆", "12 个节日的中华美食故事", []),
-    (
-        "05-zodiac-stories.md",
-        "CULT-05",
-        "中国生肖馆 I",
-        "生肖小动物鼠牛虎兔龙蛇的双面故事",
-        ["鼠", "牛", "虎", "兔", "龙", "蛇"],
-    ),
-    (
-        "06-zodiac-stories-2.md",
-        "CULT-06",
-        "中国生肖馆 II",
-        "生肖小动物马羊猴鸡狗猪的双面故事",
-        ["马", "羊", "猴", "鸡", "狗", "猪"],
-    ),
-    (
-        "07-idioms-persistence.md",
-        "CULT-07",
-        "中华成语馆·坚持篇",
-        "愚公移山 · 精卫填海 · 女娲补天 · 夸父追日...",
-        ["锲而不舍", "精卫填海", "女娲补天", "夸父追日", "画龙点睛"],
-    ),
-    (
-        "08-idioms-wisdom.md",
-        "CULT-08",
-        "中华成语馆·智慧篇",
-        "塞翁失马 · 南辕北辙 · 叶公好龙 · 画蛇添足...",
-        ["塞翁失马", "南辕北辙", "叶公好龙", "画蛇添足", "亡羊补牢"],
-    ),
-    (
-        "09-idioms-family.md",
-        "CULT-09",
-        "中华成语馆·家庭篇",
-        "孔融让梨 · 指鹿为马 · 掩耳盗铃 · 三人成虎 · 班门弄斧...",
-        ["孔融让梨", "指鹿为马", "掩耳盗铃", "三人成虎", "班门弄斧"],
-    ),
-    (
-        "10-time-long-river.md",
-        "CULT-10",
-        "古今对比长廊",
-        "纸 vs 屏 · 书信 vs 短信 · 毛笔 vs 键盘...",
-        [],
-    ),
-    (
-        "11-year-cycle.md",
-        "CULT-11",
-        "岁月轮回馆",
-        "24 节气的小小年华 · 354 天春节和 365 天公历",
-        [],
-    ),
-    (
-        "12-today-cut.md",
-        "CULT-12",
-        "中华文化小仪式",
-        "每月小种植：节日纪念 · 生肖追踪 · 早安成语",
-        [],
-    ),
-]
+IDIOM_GROUP_BLURB = {
+    "persistence": "陪孩子感受恒心、担当与勇气。",
+    "wisdom": "教孩子看清方向、开阔眼界与换位思考。",
+    "character": "教孩子真诚友善、实事求是与谦虚待人。",
+    "learning": "陪孩子体会读书的乐趣与勤学的好习惯。",
+    "nature": "陪孩子在动物与自然的小故事里学会看世界。",
+}
+
+MYTH_GROUP_BLURB = {
+    "creation": "从开天辟地到日月星辰，听古人用想象解释世界从哪里来。",
+    "heroes": "从治水英雄到八仙过海，听古人把勇气、善良与智慧讲成传说。",
+}
+
+HISTORY_GROUP_BLURB = {
+    "wisdom": "从曹冲称象到蔡伦造纸，看真实历史里的聪明脑袋怎样解决问题。",
+    "courage": "从张骞出使到玄奘西行，看真实历史里的人们怎样勇敢走向远方。",
+}
 
 
-def render_festival(f: dict, items_by_id: dict | None = None) -> str:
+def _display_names(culture: dict) -> dict[str, str]:
+    names: dict[str, str] = {}
+    for key, field in (
+        ("festivals", "name"),
+        ("zodiac", "name"),
+        ("idioms", "idiom"),
+        ("myths", "name"),
+        ("history", "title"),
+        ("time_cards", "title"),
+    ):
+        for it in culture[key]:
+            names[it["id"]] = it[field]
+    return names
+
+
+def _looks_str(en: dict, names: dict[str, str] | None) -> str:
+    looks = en.get("lookalikes") or []
+    if not looks:
+        return "（本卷内对照待补全）"
+    lookup = names or {}
+    return "、".join(f"《{lookup.get(x, x)}》" for x in looks)
+
+
+def _qa_html(en: dict) -> str:
+    qa = en.get("parent_qa", {})
+    if not (isinstance(qa, dict) and qa.get("options") and len(qa["options"]) == 3):
+        return ""
+    letters = ["A", "B", "C"]
+    ans_idx = qa.get("answer", 0)
+    return (
+        chr(10)
+        + '??? tip "亲子小问答：'
+        + qa["q"]
+        + '"'
+        + chr(10)
+        + "    选项："
+        + " ｜ ".join(f"{letters[i]}. {o}" for i, o in enumerate(qa["options"]))
+        + chr(10)
+        + chr(10)
+        + f"    **答案**：**{letters[ans_idx]}. {qa['options'][ans_idx]}** — {qa.get('explain', '')}"
+    )
+
+
+def render_festival(f: dict, names: dict[str, str] | None = None) -> str:
     en = template_enrichment(f, "festival")
     mag_lines = chr(10).join(f"  - {x}" for x in en.get("magnifier_3", []))
-    looks = en.get("lookalikes") or []
-    looks_str = (
-        "（本卷内对照待补全）" if not looks else "、".join(f"《{x}》" for x in looks)
-    )
-    qa = en.get("parent_qa", {})
-    qa_html = ""
-    if isinstance(qa, dict) and qa.get("options") and len(qa["options"]) == 3:
-        letters = ["A", "B", "C"]
-        ans_idx = qa.get("answer", 0)
-        qa_html = (
-            chr(10)
-            + '??? tip "亲子小问答：'
-            + qa["q"]
-            + '"'
-            + chr(10)
-            + "    选项："
-            + " ｜ ".join(f"{letters[i]}. {o}" for i, o in enumerate(qa["options"]))
-            + chr(10)
-            + chr(10)
-            + f"    **答案**：**{letters[ans_idx]}. {qa['options'][ans_idx]}** — {qa.get('explain', '')}"
-        )
+    looks_str = _looks_str(en, names)
+    qa_html = _qa_html(en)
     return f"""## {f["code"]} · {f["name"]}（{f["lunar_date"]}）
 
 <div class="enc-card" markdown="1">
@@ -152,30 +121,11 @@ def render_festival(f: dict, items_by_id: dict | None = None) -> str:
 """
 
 
-def render_zodiac(z: dict, items_by_id: dict | None = None) -> str:
+def render_zodiac(z: dict, names: dict[str, str] | None = None) -> str:
     en = template_enrichment(z, "zodiac")
     mag_lines = chr(10).join(f"  - {x}" for x in en.get("magnifier_3", []))
-    looks = en.get("lookalikes") or []
-    looks_str = (
-        "（本卷内对照待补全）" if not looks else "、".join(f"《{x}》" for x in looks)
-    )
-    qa = en.get("parent_qa", {})
-    qa_html = ""
-    if isinstance(qa, dict) and qa.get("options") and len(qa["options"]) == 3:
-        letters = ["A", "B", "C"]
-        ans_idx = qa.get("answer", 0)
-        qa_html = (
-            chr(10)
-            + '??? tip "亲子小问答：'
-            + qa["q"]
-            + '"'
-            + chr(10)
-            + "    选项："
-            + " ｜ ".join(f"{letters[i]}. {o}" for i, o in enumerate(qa["options"]))
-            + chr(10)
-            + chr(10)
-            + f"    **答案**：**{letters[ans_idx]}. {qa['options'][ans_idx]}** — {qa.get('explain', '')}"
-        )
+    looks_str = _looks_str(en, names)
+    qa_html = _qa_html(en)
     return f"""## {z["code"]} · {z["name"]}（{z["emoji"]}）
 
 <div class="enc-card" markdown="1">
@@ -207,30 +157,11 @@ def render_zodiac(z: dict, items_by_id: dict | None = None) -> str:
 """
 
 
-def render_idiom(s: dict, items_by_id: dict | None = None) -> str:
+def render_idiom(s: dict, names: dict[str, str] | None = None) -> str:
     en = template_enrichment(s, "idiom")
     mag_lines = chr(10).join(f"  - {x}" for x in en.get("magnifier_3", []))
-    looks = en.get("lookalikes") or []
-    looks_str = (
-        "（本卷内对照待补全）" if not looks else "、".join(f"《{x}》" for x in looks)
-    )
-    qa = en.get("parent_qa", {})
-    qa_html = ""
-    if isinstance(qa, dict) and qa.get("options") and len(qa["options"]) == 3:
-        letters = ["A", "B", "C"]
-        ans_idx = qa.get("answer", 0)
-        qa_html = (
-            chr(10)
-            + '??? tip "亲子小问答：'
-            + qa["q"]
-            + '"'
-            + chr(10)
-            + "    选项："
-            + " ｜ ".join(f"{letters[i]}. {o}" for i, o in enumerate(qa["options"]))
-            + chr(10)
-            + chr(10)
-            + f"    **答案**：**{letters[ans_idx]}. {qa['options'][ans_idx]}** — {qa.get('explain', '')}"
-        )
+    looks_str = _looks_str(en, names)
+    qa_html = _qa_html(en)
     return f"""## {s["code"]} · {s["idiom"]}（{s["source_dynasty"]}）
 
 <div class="enc-card" markdown="1">
@@ -259,30 +190,79 @@ def render_idiom(s: dict, items_by_id: dict | None = None) -> str:
 """
 
 
-def render_time_card(t: dict, items_by_id: dict | None = None) -> str:
+def render_myth(m: dict, names: dict[str, str] | None = None) -> str:
+    en = template_enrichment(m, "myth")
+    mag_lines = chr(10).join(f"  - {x}" for x in en.get("magnifier_3", []))
+    looks_str = _looks_str(en, names)
+    qa_html = _qa_html(en)
+    return f"""## {m["code"]} · {m["name"]}（{m["source"]}）
+
+<div class="enc-card" markdown="1">
+![{m["name"]}](assets/cards/myth-{m["id"]}.svg)
+
+<div class="enc-meta">
+  <span class="enc-pill">{m["emoji"]}</span>
+  <span class="enc-pill enc-pill-warm">📖 出自{m["source"]}</span>
+  <span class="enc-pill">🌈 {m["color_word"]}</span>
+</div>
+
+> **🌏 神话氛围**：{en["habitat"]}
+> **📜 时代背景**：{en["era_background"]}
+
+- **👶 孩子的画面**：{m["age3"]}
+- **📖 神话小故事**：{m["story"]}
+- **🧠 道德启示**：{m["moral_lesson"]}
+- **🔍 放大镜 3 个特征**：
+{mag_lines}
+- **🎵 诗与神话**：{en["poem_or_song"]}
+- **🎨 亲子游戏**：{en["hands_on"]}
+- **👀 同款对照**：{looks_str}
+- **📚 姐妹馆互链**：{en["sister_link"]}
+- **🛡️ 神话讲述礼仪**：{en["safety_tip"]}
+</div>
+{qa_html}
+"""
+
+
+def render_history(h: dict, names: dict[str, str] | None = None) -> str:
+    en = template_enrichment(h, "history")
+    mag_lines = chr(10).join(f"  - {x}" for x in en.get("magnifier_3", []))
+    looks_str = _looks_str(en, names)
+    qa_html = _qa_html(en)
+    return f"""## {h["code"]} · {h["title"]}（{h["era"]}）
+
+<div class="enc-card" markdown="1">
+![{h["title"]}](assets/cards/history-{h["id"]}.svg)
+
+<div class="enc-meta">
+  <span class="enc-pill">{h["emoji"]}</span>
+  <span class="enc-pill enc-pill-warm">🏯 {h["era"]}</span>
+  <span class="enc-pill">🌈 {h["color_word"]}</span>
+</div>
+
+> **🌏 历史氛围**：{en["habitat"]}
+> **📜 时代背景**：{en["era_background"]}
+
+- **👶 孩子的画面**：{h["age3"]}
+- **📖 历史小故事**：{h["story"]}
+- **🧠 道德启示**：{h["moral_lesson"]}
+- **🔍 放大镜 3 个特征**：
+{mag_lines}
+- **🎵 诗与历史**：{en["poem_or_song"]}
+- **🎨 亲子游戏**：{en["hands_on"]}
+- **👀 同款对照**：{looks_str}
+- **📚 姐妹馆互链**：{en["sister_link"]}
+- **🛡️ 历史讲述礼仪**：{en["safety_tip"]}
+</div>
+{qa_html}
+"""
+
+
+def render_time_card(t: dict, names: dict[str, str] | None = None) -> str:
     en = template_enrichment(t, "time_card")
     mag_lines = chr(10).join(f"  - {x}" for x in en.get("magnifier_3", []))
-    looks = en.get("lookalikes") or []
-    looks_str = (
-        "（本卷内对照待补全）" if not looks else "、".join(f"《{x}》" for x in looks)
-    )
-    qa = en.get("parent_qa", {})
-    qa_html = ""
-    if isinstance(qa, dict) and qa.get("options") and len(qa["options"]) == 3:
-        letters = ["A", "B", "C"]
-        ans_idx = qa.get("answer", 0)
-        qa_html = (
-            chr(10)
-            + '??? tip "亲子小问答：'
-            + qa["q"]
-            + '"'
-            + chr(10)
-            + "    选项："
-            + " ｜ ".join(f"{letters[i]}. {o}" for i, o in enumerate(qa["options"]))
-            + chr(10)
-            + chr(10)
-            + f"    **答案**：**{letters[ans_idx]}. {qa['options'][ans_idx]}** — {qa.get('explain', '')}"
-        )
+    looks_str = _looks_str(en, names)
+    qa_html = _qa_html(en)
     return f"""## {t["code"]} · {t["title"]}（{t["flip_label"]}）
 
 <div class="enc-card" markdown="1">
@@ -310,52 +290,122 @@ def render_time_card(t: dict, items_by_id: dict | None = None) -> str:
 """
 
 
-def render_readme(culture: dict) -> str:
+def _chapter_toc(culture: dict) -> list[tuple[str, str, str, str, int]]:
     festivals = culture["festivals"]
+    spring_summer = [
+        f
+        for f in festivals
+        if f["name"].startswith(("春节", "元宵", "清明", "端午", "立春"))
+    ]
+    rows: list[tuple[str, str, str, str, int]] = [
+        (
+            "02-festivals-spring.md",
+            "CULT-02",
+            "中华节日馆·春夏篇",
+            "春夏天节日：春节 · 元宵 · 清明 · 端午 · 立春",
+            len(spring_summer),
+        ),
+        (
+            "03-festivals-autumn-winter.md",
+            "CULT-03",
+            "中华节日馆·秋冬篇",
+            "秋冬天节日：七夕 · 中秋 · 重阳 · 腊八 · 小年 · 除夕 · 冬至",
+            len(festivals) - len(spring_summer),
+        ),
+        (
+            "04-festival-foods.md",
+            "CULT-04",
+            "中华美食馆",
+            "12 个节日的中华美食故事",
+            len(festivals),
+        ),
+        (
+            "05-zodiac-stories.md",
+            "CULT-05",
+            "中国生肖馆 I",
+            "生肖小动物鼠牛虎兔龙蛇的双面故事",
+            6,
+        ),
+        (
+            "06-zodiac-stories-2.md",
+            "CULT-06",
+            "中国生肖馆 II",
+            "生肖小动物马羊猴鸡狗猪的双面故事",
+            6,
+        ),
+    ]
+    for g in IDIOM_GROUPS:
+        rows.append(
+            (
+                g["file"],
+                g["code"],
+                g["stage"],
+                f"{g['title']}（{len(g['ids'])} 句成语）",
+                len(g["ids"]),
+            )
+        )
+    for g in MYTH_GROUPS:
+        rows.append(
+            (
+                g["file"],
+                g["code"],
+                g["stage"],
+                f"{g['title']}（{len(g['ids'])} 个神话）",
+                len(g["ids"]),
+            )
+        )
+    for g in HISTORY_GROUPS:
+        rows.append(
+            (
+                g["file"],
+                g["code"],
+                g["stage"],
+                f"{g['title']}（{len(g['ids'])} 个历史故事）",
+                len(g["ids"]),
+            )
+        )
+    rows.extend(
+        [
+            (
+                "16-time-long-river.md",
+                "CULT-16",
+                "古今对比长廊",
+                "16 张时间长河翻翻卡",
+                len(culture["time_cards"]),
+            ),
+            ("17-year-cycle.md", "CULT-17", "岁月轮回馆", "24 节气的小小年华", 24),
+            (
+                "18-today-cut.md",
+                "CULT-18",
+                "中华文化小仪式",
+                "每月小种植：节日纪念 · 生肖追踪 · 早安成语",
+                12,
+            ),
+        ]
+    )
+    return rows
+
+
+def render_readme(culture: dict) -> str:
     idioms = culture["idioms"]
+    myths = culture["myths"]
+    history = culture["history"]
     time_cards = culture["time_cards"]
     rows = [
         "| CULT-01 | 指南 | [3–6 岁认识中华文化是「传承，更是爱的样子」](01-how-to-chinese-culture.md) | 方法论 |",
     ]
-    for fname, code, stage, title, _ in CHAPTER_SPEC:
-        if fname == "02-festivals-spring.md":
-            cnt = sum(
-                1
-                for f in festivals
-                if f["name"].startswith(("春节", "元宵", "清明", "端午", "立春"))
-            )
-        elif fname == "03-festivals-autumn-winter.md":
-            cnt = len(festivals) - sum(
-                1
-                for f in festivals
-                if f["name"].startswith(("春节", "元宵", "清明", "端午", "立春"))
-            )
-        elif fname in ("05-zodiac-stories.md", "06-zodiac-stories-2.md"):
-            cnt = 6
-        elif fname == "07-idioms-persistence.md":
-            cnt = 8
-        elif fname == "08-idioms-wisdom.md":
-            cnt = 9
-        elif fname == "09-idioms-family.md":
-            cnt = 8
-        elif fname == "10-time-long-river.md":
-            cnt = len(time_cards)
-        elif fname == "04-festival-foods.md":
-            cnt = len(festivals)
-        elif fname == "11-year-cycle.md":
-            cnt = 24
-        else:
-            cnt = 12
+    for fname, code, stage, title, cnt in _chapter_toc(culture):
         rows.append(f"| {code} | {stage} | [{title}]({fname}) | {cnt} 件 |")
+    total_chapters = 1 + len(_chapter_toc(culture))
     return "\n".join(
         [
             f"""# CULT-00｜想想的中国文化与时间长河馆
 
-> 献给**想想妈妈**和**想想**的 3–6 岁中华文化启蒙绘本馆：**12 个传统节日** + **12 只生肖双面故事** + **{len(idioms)} 句经典成语寓言** + **{len(time_cards)} 张古今对比翻翻卡**，配备护眼零广告的 **[想想的中国传统小宇宙游乐场](playground/)**（节日速览 · 生肖年份店 · 横向时间长河轴 · 成语故事抢答 · A4 打印中心）。
+> 献给**想想妈妈**和**想想**的 3–6 岁中华文化启蒙绘本馆：**12 个传统节日** + **12 只生肖双面故事** + **{len(idioms)} 句经典成语寓言** + **{len(myths)} 个中华神话故事** + **{len(history)} 个真实历史趣味故事** + **{len(time_cards)} 张古今对比翻翻卡**，配备护眼零广告的 **[想想的中国传统小宇宙游乐场](playground/)**（节日速览 · 生肖年份店 · 横向时间长河轴 · 成语故事抢答 · A4 打印中心）。
 
 ![想想的中国文化与时间长河馆全景路线](assets/svg/00-culture-time-overview.svg)
 
-## 全书目录（12 篇 · 12 节日 + 12 生肖 + {len(idioms)} 成语 + {len(time_cards)} 古今对比）
+## 全书目录（{total_chapters} 篇 · 12 节日 + 12 生肖 + {len(idioms)} 成语 + {len(myths)} 神话 + {len(history)} 历史 + {len(time_cards)} 古今对比）
 
 | 编号 | 分卷 | 章节标题 | 收录 |
 |---|---|---|---|""",
@@ -363,8 +413,8 @@ def render_readme(culture: dict) -> str:
             "",
             "## 方法、传承与隐私底线",
             "",
-            "- **寓教于乐与温柔传承**：本馆从典籍原典、民间传说与日常节俗三重视角出发，陪孩子熟悉传统节日、生肖故事与经典成语，在陪伴里体会中华文化的温度。",
-            "- **尊重想象与科学边界**：神话与传说作为先民对自然与世界的美好想象来讲述，既保护孩子的想象力，也分清故事与科学常识。",
+            "- **寓教于乐与温柔传承**：本馆从典籍原典、民间传说与历史故事三重视角出发，陪孩子熟悉传统节日、生肖故事、经典成语、中华神话与历史趣事，在陪伴里体会中华文化的温度。",
+            "- **尊重想象与科学边界**：神话与传说作为先民对自然与世界的美好想象来讲述，既保护孩子的想象力，也分清故事与科学常识；历史故事则来自真实典籍与人物。",
             "- **尊重多元生活习惯**：本馆聚焦传统岁时节令与典籍寓言，不强加特定观念，温柔尊重每个家庭的过节习惯。",
             "- **零上传家庭隐私**：想想和爸爸妈妈的属相与收藏记录全部只存自家本机（`localStorage`），支持随时离线打开。",
             "- **护眼舒适阅读**：支持无波点暖纸 / 暖杏护眼 / 柔和暗夜三色温、三档字号、专注阅读模式与 15 分钟温柔护眼提醒。",
@@ -372,10 +422,10 @@ def render_readme(culture: dict) -> str:
             "## 每日小仪式（睡前 3 分钟）",
             "",
             "1. **看**：这个月最接近哪个传统节日或节气？一起看看它的节令美食与手工。",
-            "2. **读**：从中华成语馆选 1 句经典成语，讲完 1 分钟寓言小故事再答 1 道亲子小问答。",
+            "2. **读**：从中华成语馆、中华神话馆或中华历史故事馆选 1 个故事，讲完 1 分钟小故事再答 1 道亲子小问答。",
             "3. **演**：请孩子表演一个小动物生肖动作（小老鼠的机灵、小老虎的勇敢、小兔子的温柔……）。",
             "",
-            "坚持 21 天，孩子会记住全家人的属相与几十个经典成语故事，还能用自己的话复述给爷爷奶奶听！",
+            "坚持 21 天，孩子会记住全家人的属相与几十个经典成语、神话和历史故事，还能用自己的话复述给爷爷奶奶听！",
         ]
     )
 
@@ -413,11 +463,32 @@ def render_ch01() -> str:
 """
 
 
+def _group_chapter(
+    group: dict,
+    items: list[dict],
+    renderer,
+    names: dict[str, str],
+    blurb: str,
+    title_field: str,
+    image: str,
+) -> str:
+    lead = " · ".join(x[title_field] for x in items[:4])
+    return (
+        f"# {group['code']}｜{group['stage']}｜{group['title']}：{lead}\n\n"
+        f"![{group['title']}]({image})\n\n"
+        f"> 本章收录 **{len(items)} 个{group['title']}故事**（{lead} 等），{blurb}\n\n"
+        + "\n".join(renderer(x, names) for x in items)
+    )
+
+
 def render_outputs() -> dict[Path, str]:
     culture = json.loads((DATA_DIR / "culture.json").read_text(encoding="utf-8"))
+    names = _display_names(culture)
     festivals = culture["festivals"]
     zodiac = culture["zodiac"]
     idioms = culture["idioms"]
+    myths = culture["myths"]
+    history = culture["history"]
     time_cards = culture["time_cards"]
 
     outputs: dict[Path, str] = {
@@ -440,13 +511,13 @@ def render_outputs() -> dict[Path, str]:
         "# CULT-02｜中华节日馆·春夏篇｜春节 · 元宵 · 清明 · 端午 · 立春\n\n"
         f"![中华节日](assets/svg/01-festival-calendar.svg)\n\n"
         f"> 本章收录 **{len(spring_summer)} 个春夏天节日**，与孩子一起：贴对联、看灯笼、缅怀祖先、赛龙舟、吃春卷！\n\n"
-        + "\n".join(render_festival(f) for f in spring_summer)
+        + "\n".join(render_festival(f, names) for f in spring_summer)
     )
     outputs[BOOK_DIR / "03-festivals-autumn-winter.md"] = (
         "# CULT-03｜中华节日馆·秋冬篇｜七夕 · 中秋 · 重阳 · 腊八 · 小年 · 除夕 · 冬至\n\n"
         f"![中华节日](assets/svg/01-festival-calendar.svg)\n\n"
         f"> 本章收录 **{len(autumn_winter)} 个秋冬天节日**，秋：星月相会、重阳爬山；冬：腊月熬粥、冬至饺子、除夕守岁！\n\n"
-        + "\n".join(render_festival(f) for f in autumn_winter)
+        + "\n".join(render_festival(f, names) for f in autumn_winter)
     )
     outputs[BOOK_DIR / "04-festival-foods.md"] = render_ch04_foods(festivals)
 
@@ -457,84 +528,70 @@ def render_outputs() -> dict[Path, str]:
         "# CULT-05｜中国生肖馆 I｜小动物鼠牛虎兔龙蛇的双面故事\n\n"
         "![12 生肖每一面智慧](assets/svg/02-zodiac-morals.svg)\n\n"
         "> 本章收录 **6 只小动物**（鼠、牛、虎、兔、龙、蛇）的今代双面故事：告诉孩子：「十二生肖教会我们一起成为一个更好的人！」\n\n"
-        + "\n".join(render_zodiac(z) for z in z_first)
+        + "\n".join(render_zodiac(z, names) for z in z_first)
     )
     outputs[BOOK_DIR / "06-zodiac-stories-2.md"] = (
         "# CULT-06｜中国生肖馆 II｜小动物马羊猴鸡狗猪的双面故事\n\n"
         "![12 生肖每一面智慧](assets/svg/02-zodiac-morals.svg)\n\n"
         "> 本章收录 **6 只小动物**（马、羊、猴、鸡、狗、猪）的今代双面故事：每 12 年，12 个小动物会再次相遇！\n\n"
-        + "\n".join(render_zodiac(z) for z in z_second)
+        + "\n".join(render_zodiac(z, names) for z in z_second)
     )
 
-    # 07-09 idiom chapters: 25 idioms grouped accurately by theme (8 / 9 / 8)
-    persist_ids = {
-        "yugong",
-        "jingwei",
-        "nuxia",
-        "kuafu",
-        "chishui",
-        "caimeng",
-        "wanjx",
-        "yuechuddn",
-    }
-    wisdom_ids = {
-        "sleon",
-        "nanji",
-        "jingdiwa",
-        "lougenpi",
-        "zhangonglong",
-        "huaibi",
-        "dengdryan",
-        "beizhou",
-        "aici",
-    }
-    family_ids = {
-        "rangli",
-        "shulujx",
-        "quanludi",
-        "shenjdeng",
-        "banjhan",
-        "gourohudan",
-        "muhuan",
-        "houshi",
-    }
-    idioms_1 = [s for s in idioms if s["id"] in persist_ids]
-    idioms_2 = [s for s in idioms if s["id"] in wisdom_ids]
-    idioms_3 = [s for s in idioms if s["id"] in family_ids]
-    outputs[BOOK_DIR / "07-idioms-persistence.md"] = (
-        "# CULT-07｜中华成语馆·坚持篇｜愚公移山、精卫填海、女娲补天、夸父追日\n\n"
-        "![25 句智慧故事](assets/svg/03-idiom-board.svg)\n\n"
-        f"> 本章收录 **{len(idioms_1)} 句坚持与志向成语**（愚公移山 · 精卫填海 · 女娲补天 · 夸父追日 · 背水一战 · 望梅止渴 · 亡羊补牢 · 画龙点睛），陪孩子感受恒心、担当与勇气。\n\n"
-        + "\n".join(render_idiom(s) for s in idioms_1)
-    )
-    outputs[BOOK_DIR / "08-idioms-wisdom.md"] = (
-        "# CULT-08｜中华成语馆·智慧篇｜塞翁失马、南辕北辙、井底之蛙、盲人摸象\n\n"
-        "![25 句智慧故事](assets/svg/03-idiom-board.svg)\n\n"
-        f"> 本章收录 **{len(idioms_2)} 句思辨与智慧成语**（塞翁失马 · 南辕北辙 · 井底之蛙 · 盲人摸象 · 叶公好龙 · 画蛇添足 · 打草惊蛇 · 杯水车薪 · 对牛弹琴），教孩子看清方向、开阔眼界与换位思考。\n\n"
-        + "\n".join(render_idiom(s) for s in idioms_2)
-    )
-    outputs[BOOK_DIR / "09-idioms-family.md"] = (
-        "# CULT-09｜中华成语馆·家庭篇｜孔融让梨、指鹿为马、掩耳盗铃、三人成虎\n\n"
-        "![25 句智慧故事](assets/svg/03-idiom-board.svg)\n\n"
-        f"> 本章收录 **{len(idioms_3)} 句诚实、谦虚与礼让成语**（孔融让梨 · 指鹿为马 · 掩耳盗铃 · 三人成虎 · 班门弄斧 · 狗尾续貂 · 沐猴而冠 · 厚此薄彼），教孩子真诚友善、实事求是与谦虚待人。\n\n"
-        + "\n".join(render_idiom(s) for s in idioms_3)
-    )
+    # 07-11 idiom chapters, 12-13 myth chapters, 14-15 history chapters
+    idiom_by_id = {s["id"]: s for s in idioms}
+    myth_by_id = {m["id"]: m for m in myths}
+    history_by_id = {h["id"]: h for h in history}
+    for g in IDIOM_GROUPS:
+        items = [idiom_by_id[i] for i in g["ids"]]
+        outputs[BOOK_DIR / g["file"]] = _group_chapter(
+            g,
+            items,
+            render_idiom,
+            names,
+            IDIOM_GROUP_BLURB[g["key"]],
+            "idiom",
+            "assets/svg/03-idiom-board.svg",
+        )
+    for g in MYTH_GROUPS:
+        items = [myth_by_id[i] for i in g["ids"]]
+        outputs[BOOK_DIR / g["file"]] = _group_chapter(
+            g,
+            items,
+            render_myth,
+            names,
+            MYTH_GROUP_BLURB[g["key"]],
+            "name",
+            "assets/svg/00-culture-time-overview.svg",
+        )
+    for g in HISTORY_GROUPS:
+        items = [history_by_id[i] for i in g["ids"]]
+        outputs[BOOK_DIR / g["file"]] = _group_chapter(
+            g,
+            items,
+            render_history,
+            names,
+            HISTORY_GROUP_BLURB[g["key"]],
+            "title",
+            "assets/svg/00-culture-time-overview.svg",
+        )
 
-    # 10-11-12 time chapters
-    outputs[BOOK_DIR / "10-time-long-river.md"] = (
-        "# CULT-10｜古今对比长廊｜16 张时间长河翻翻卡\n\n"
+    # 16-17-18 time chapters
+    outputs[BOOK_DIR / "16-time-long-river.md"] = (
+        "# CULT-16｜古今对比长廊｜16 张时间长河翻翻卡\n\n"
         "![古今对比长廊](assets/svg/06-time-long-river.svg)\n\n"
         "> 本章收录 **16 张古今对比翻翻卡**（纸 vs 屏、书信 vs 短信、毛笔 vs 键盘），让孩子在手掌上比较古今！\n\n"
-        + "\n".join(render_time_card(t) for t in time_cards)
+        + "\n".join(render_time_card(t, names) for t in time_cards)
     )
-    outputs[BOOK_DIR / "11-year-cycle.md"] = render_ch11_solar_terms()
-    outputs[BOOK_DIR / "12-today-cut.md"] = render_ch12_rituals()
+    outputs[BOOK_DIR / "17-year-cycle.md"] = render_ch17_solar_terms()
+    outputs[BOOK_DIR / "18-today-cut.md"] = render_ch18_rituals()
 
-    # playground/data.js (embed all 9 depth enrichment fields + card_svg + 24 solar terms!)
+    # playground/data.js (embed all depth enrichment fields + card_svg + 24 solar terms!)
     prefix_map = {
         "festival": "festival",
         "zodiac": "zodiac",
         "idiom": "idiom",
+        "myth": "myth",
+        "history": "history",
         "time_card": "time",
     }
 
@@ -567,11 +624,24 @@ def render_outputs() -> dict[Path, str]:
         for p in sorted((BOOK_DIR / "assets" / "cards").glob("*.svg"))
     ]
     payload = {
-        "version": "3.0",
+        "version": "4.0",
         "festivals": _attach(festivals, "festival"),
         "zodiac": _attach(zodiac, "zodiac"),
         "idioms": _attach(idioms, "idiom"),
+        "myths": _attach(myths, "myth"),
+        "history": _attach(history, "history"),
         "time_cards": _attach(time_cards, "time_card"),
+        "idiom_groups": [
+            {"key": g["key"], "label": g["label"], "ids": g["ids"]}
+            for g in IDIOM_GROUPS
+        ],
+        "myth_groups": [
+            {"key": g["key"], "label": g["title"], "ids": g["ids"]} for g in MYTH_GROUPS
+        ],
+        "history_groups": [
+            {"key": g["key"], "label": g["title"], "ids": g["ids"]}
+            for g in HISTORY_GROUPS
+        ],
         "solar_terms": SOLAR_TERMS_24,
         "svgAssets": svg_assets,
     }
