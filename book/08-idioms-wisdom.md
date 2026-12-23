@@ -7,6 +7,8 @@
 ## I02 · 塞翁失马（西汉 · 《淮南子·人间训》）
 
 <div class="enc-card" markdown="1">
+![塞翁失马](assets/cards/idiom-sleon.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐴</span>
   <span class="enc-pill enc-pill-warm">📜 出自西汉 · 《淮南子·人间训》</span>
@@ -37,6 +39,8 @@
 ## I03 · 南辕北辙（战国 · 《战国策·魏策》）
 
 <div class="enc-card" markdown="1">
+![南辕北辙](assets/cards/idiom-nanji.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🦊</span>
   <span class="enc-pill enc-pill-warm">📜 出自战国 · 《战国策·魏策》</span>
@@ -67,6 +71,8 @@
 ## I04 · 井底之蛙（战国 · 《庄子·秋水》）
 
 <div class="enc-card" markdown="1">
+![井底之蛙](assets/cards/idiom-jingdiwa.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐸</span>
   <span class="enc-pill enc-pill-warm">📜 出自战国 · 《庄子·秋水》</span>
@@ -97,6 +103,8 @@
 ## I05 · 叶公好龙（西汉 · 《新序·杂事》）
 
 <div class="enc-card" markdown="1">
+![叶公好龙](assets/cards/idiom-zhangonglong.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐉</span>
   <span class="enc-pill enc-pill-warm">📜 出自西汉 · 《新序·杂事》</span>
@@ -127,6 +135,8 @@
 ## I06 · 画蛇添足（战国 · 《战国策·齐策》）
 
 <div class="enc-card" markdown="1">
+![画蛇添足](assets/cards/idiom-huaibi.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐍</span>
   <span class="enc-pill enc-pill-warm">📜 出自战国 · 《战国策·齐策》</span>
@@ -157,6 +167,8 @@
 ## I10 · 打草惊蛇（宋代 · 《南唐近事》）
 
 <div class="enc-card" markdown="1">
+![打草惊蛇](assets/cards/idiom-dengdryan.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">😊</span>
   <span class="enc-pill enc-pill-warm">📜 出自宋代 · 《南唐近事》</span>
@@ -187,6 +199,8 @@
 ## I16 · 对牛弹琴（东汉 · 《理惑论》）
 
 <div class="enc-card" markdown="1">
+![对牛弹琴](assets/cards/idiom-aici.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐯</span>
   <span class="enc-pill enc-pill-warm">📜 出自东汉 · 《理惑论》</span>
@@ -217,6 +231,8 @@
 ## I20 · 盲人摸象（南北朝 · 《大般涅槃经》）
 
 <div class="enc-card" markdown="1">
+![盲人摸象](assets/cards/idiom-lougenpi.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🍈</span>
   <span class="enc-pill enc-pill-warm">📜 出自南北朝 · 《大般涅槃经》</span>
@@ -247,6 +263,8 @@
 ## I24 · 杯水车薪（战国 · 《孟子·告子上》）
 
 <div class="enc-card" markdown="1">
+![杯水车薪](assets/cards/idiom-beizhou.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🌊</span>
   <span class="enc-pill enc-pill-warm">📜 出自战国 · 《孟子·告子上》</span>

@@ -366,14 +366,14 @@ def fig_05_celebration_time() -> CultureCanvas:
         "每一个节日都有一样美食，把中国祖先的味道传给下一代！",
     )
     pairs = [
-        ("饺子", "肉馅", "朱红白", "除立"),
-        ("汤圆", "豆沙", "紫白", "元春"),
-        ("青团", "糯米艾", "青绿", "清明"),
-        ("粽子", "肉苇", "樱粉", "端午"),
-        ("月饼", "豆沙", "月白", "中秋"),
-        ("菊花糕", "玫瑰", "紫色", "重阳"),
-        ("腊八粥", "豆果", "米白", "腊八"),
-        ("糖瓜粘", "蜜枣", "品蓝", "小年"),
+        ("饺子", "鲜肉白菜", "暖白", "春节"),
+        ("汤圆", "黑芝麻馅", "雪白", "元宵"),
+        ("青团", "艾草豆沙", "青绿", "清明"),
+        ("粽子", "糯米红枣", "竹青", "端午"),
+        ("月饼", "莲蓉豆沙", "金黄", "中秋"),
+        ("重阳糕", "红枣核桃", "暖棕", "重阳"),
+        ("腊八粥", "八宝谷物", "红润", "腊八"),
+        ("糖瓜粘", "麦芽芝麻", "琥珀", "小年"),
     ]
     for idx, (name, ingredients, color, festival) in enumerate(pairs):
         col = idx % 4
@@ -393,7 +393,7 @@ def fig_05_celebration_time() -> CultureCanvas:
         c.text(x + 89, y + 70, ingredients[:10], size=11, fill=INK, anchor="middle")
         c.text(x + 89, y + 90, ingredients[10:20], size=11, fill=INK, anchor="middle")
         c.text(x + 89, y + 122, f"🏮 {festival}", size=11, fill=MUTED, anchor="middle")
-    c.footer("让孩子试吃 4-6 种节日美食，他/她会终身为中华胃流水赞美过！")
+    c.footer("让孩子一起闻香、揉面、品尝节日味道，味蕾记住的温暖会陪伴她一生！")
     return c
 
 
@@ -585,6 +585,9 @@ def main() -> int:
                 stale.append(fname)
         else:
             dest.write_text(svg, encoding="utf-8")
+    from build_card_art import build_all_cards
+
+    stale.extend(build_all_cards(check=args.check))
     if all_errs:
         for e in all_errs:
             print("SVG LINT FAIL:", e, file=sys.stderr)
@@ -593,7 +596,7 @@ def main() -> int:
         print("SVG STALE:", ", ".join(stale), file=sys.stderr)
         return 1
     print(
-        f"OK: {len(BUILDERS)} culture-time storybook SVGs verified with 0 lint issues."
+        f"OK: {len(BUILDERS)} culture-time storybook SVGs + 65 card SVGs verified with 0 lint issues."
     )
     return 0
 

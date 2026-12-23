@@ -44,6 +44,7 @@
       <button class="tab-btn active" data-tab="festivals" type="button">🏮 12 个节日</button>
       <button class="tab-btn" data-tab="zodiac" type="button">🐭 12 生肖</button>
       <button class="tab-btn" data-tab="idioms" type="button">📜 25 句成语</button>
+      <button class="tab-btn" data-tab="solar" type="button">🌸 24 节气</button>
       <button class="tab-btn" data-tab="river" type="button">⏳ 时间长河</button>
       <button class="tab-btn" data-tab="shop" type="button">🛒 生肖年份店</button>
       <button class="tab-btn" data-tab="quiz" type="button">🤔 文化小问答</button>
@@ -113,6 +114,29 @@
         <span id="idiom-fav-stat"></span>
       </div>
       <div id="idiom-grid" class="card-grid"></div>
+    </section>
+
+    <!-- TAB 3.5: 24 SOLAR TERMS -->
+    <section id="panel-solar" class="panel">
+      <div class="filter-box">
+        <div class="filter-row" style="justify-content:space-between;align-items:center;">
+          <div>
+            <strong>🌸 二十四节气物候轮盘</strong>
+            <span id="solar-now-hint" style="margin-left:0.5rem;font-size:0.84rem;color:var(--accent);font-weight:700;"></span>
+          </div>
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <button class="pill-btn active" data-solar-season="all" type="button">全部 24</button>
+            <button class="pill-btn" data-solar-season="春" type="button">🌸 春 6</button>
+            <button class="pill-btn" data-solar-season="夏" type="button">☀️ 夏 6</button>
+            <button class="pill-btn" data-solar-season="秋" type="button">🍂 秋 6</button>
+            <button class="pill-btn" data-solar-season="冬" type="button">❄️ 冬 6</button>
+          </div>
+        </div>
+        <div style="font-size:0.84rem;color:var(--muted);margin-top:0.35rem;">
+          🎵 节气歌：「春雨惊春清谷天，夏满芒夏暑相连。秋处露秋寒霜降，冬雪雪冬小大寒。」点击任意节气卡可朗读三候自然观察与 5 分钟亲子小实验！
+        </div>
+      </div>
+      <div id="solar-grid" class="card-grid"></div>
     </section>
 
     <!-- TAB 4: TIME LONG RIVER -->

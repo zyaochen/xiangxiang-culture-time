@@ -7,6 +7,8 @@
 ## I01 · 愚公移山（战国 · 《列子·汤问》）
 
 <div class="enc-card" markdown="1">
+![愚公移山](assets/cards/idiom-yugong.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">⛰️</span>
   <span class="enc-pill enc-pill-warm">📜 出自战国 · 《列子·汤问》</span>
@@ -37,6 +39,8 @@
 ## I07 · 亡羊补牢（战国 · 《战国策·楚策》）
 
 <div class="enc-card" markdown="1">
+![亡羊补牢](assets/cards/idiom-wanjx.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐰</span>
   <span class="enc-pill enc-pill-warm">📜 出自战国 · 《战国策·楚策》</span>
@@ -67,6 +71,8 @@
 ## I11 · 背水一战（西汉 · 《史记·淮阴侯列传》）
 
 <div class="enc-card" markdown="1">
+![背水一战](assets/cards/idiom-chishui.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">💧</span>
   <span class="enc-pill enc-pill-warm">📜 出自西汉 · 《史记·淮阴侯列传》</span>
@@ -97,6 +103,8 @@
 ## I12 · 望梅止渴（南朝宋 · 《世说新语·假谲》）
 
 <div class="enc-card" markdown="1">
+![望梅止渴](assets/cards/idiom-caimeng.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🍊</span>
   <span class="enc-pill enc-pill-warm">📜 出自南朝宋 · 《世说新语·假谲》</span>
@@ -127,6 +135,8 @@
 ## I13 · 夸父追日（先秦 · 《山海经·海外北经》）
 
 <div class="enc-card" markdown="1">
+![夸父追日](assets/cards/idiom-kuafu.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🌞</span>
   <span class="enc-pill enc-pill-warm">📜 出自先秦 · 《山海经·海外北经》</span>
@@ -157,6 +167,8 @@
 ## I14 · 精卫填海（先秦 · 《山海经·北山经》）
 
 <div class="enc-card" markdown="1">
+![精卫填海](assets/cards/idiom-jingwei.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐦</span>
   <span class="enc-pill enc-pill-warm">📜 出自先秦 · 《山海经·北山经》</span>
@@ -187,6 +199,8 @@
 ## I15 · 女娲补天（西汉 · 《淮南子·览冥训》）
 
 <div class="enc-card" markdown="1">
+![女娲补天](assets/cards/idiom-nuxia.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐌</span>
   <span class="enc-pill enc-pill-warm">📜 出自西汉 · 《淮南子·览冥训》</span>
@@ -217,6 +231,8 @@
 ## I22 · 画龙点睛（唐代 · 《历代名画记》）
 
 <div class="enc-card" markdown="1">
+![画龙点睛](assets/cards/idiom-yuechuddn.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🎨</span>
   <span class="enc-pill enc-pill-warm">📜 出自唐代 · 《历代名画记》</span>

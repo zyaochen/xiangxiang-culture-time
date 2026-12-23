@@ -4,12 +4,17 @@
 from __future__ import annotations
 
 import argparse
-import functools
 import json
-import operator
 import sys
 from pathlib import Path
 
+from culture_depth import (
+    SOLAR_TERMS_24,
+    render_ch01_guide,
+    render_ch04_foods,
+    render_ch11_solar_terms,
+    render_ch12_rituals,
+)
 from culture_enrich import template_enrichment
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -119,6 +124,8 @@ def render_festival(f: dict, items_by_id: dict | None = None) -> str:
     return f"""## {f["code"]} · {f["name"]}（{f["lunar_date"]}）
 
 <div class="enc-card" markdown="1">
+![{f["name"]}](assets/cards/festival-{f["id"]}.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 {f["emoji"]}</span>
   <span class="enc-pill enc-pill-warm">📅 {f["lunar_date"]}</span>
@@ -172,6 +179,8 @@ def render_zodiac(z: dict, items_by_id: dict | None = None) -> str:
     return f"""## {z["code"]} · {z["name"]}（{z["emoji"]}）
 
 <div class="enc-card" markdown="1">
+![{z["name"]}](assets/cards/zodiac-{z["id"]}.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">{z["emoji"]}</span>
   <span class="enc-pill enc-pill-warm">🌈 {z["color_word"]}</span>
@@ -225,6 +234,8 @@ def render_idiom(s: dict, items_by_id: dict | None = None) -> str:
     return f"""## {s["code"]} · {s["idiom"]}（{s["source_dynasty"]}）
 
 <div class="enc-card" markdown="1">
+![{s["idiom"]}](assets/cards/idiom-{s["id"]}.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">{s["emoji"]}</span>
   <span class="enc-pill enc-pill-warm">📜 出自{s["source_dynasty"]}</span>
@@ -275,6 +286,8 @@ def render_time_card(t: dict, items_by_id: dict | None = None) -> str:
     return f"""## {t["code"]} · {t["title"]}（{t["flip_label"]}）
 
 <div class="enc-card" markdown="1">
+![{t["title"]}](assets/cards/time-{t["id"]}.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">{t["flip_label"].split(" vs ")[0]}</span>
   <span class="enc-pill enc-pill-warm">{t["flip_label"].split(" vs ")[1]}</span>
@@ -409,7 +422,7 @@ def render_outputs() -> dict[Path, str]:
 
     outputs: dict[Path, str] = {
         BOOK_DIR / "README.md": render_readme(culture),
-        BOOK_DIR / "01-how-to-chinese-culture.md": render_ch01(),
+        BOOK_DIR / "01-how-to-chinese-culture.md": render_ch01_guide(),
     }
 
     # 02-03 festival chapters
@@ -435,32 +448,7 @@ def render_outputs() -> dict[Path, str]:
         f"> 本章收录 **{len(autumn_winter)} 个秋冬天节日**，秋：星月相会、重阳爬山；冬：腊月熬粥、冬至饺子、除夕守岁！\n\n"
         + "\n".join(render_festival(f) for f in autumn_winter)
     )
-    outputs[BOOK_DIR / "04-festival-foods.md"] = (
-        "# CULT-04｜中华美食馆｜每一个节日都从味道传承甜心\n\n"
-        "![中华美食故事](assets/svg/05-chinese-food-story.svg)\n\n"
-        "> 本章收录 **12 个中华传统节日的代表美食**。每一道菜都有自己的故事：饺子的元宝形、粽子的竹香、汤圆的团圆、月饼的思念。\n\n"
-        "## 12 节日美食速查表\n\n"
-        "| 节日 | 农历日期 | 代表美食 | 美食故事 |\n"
-        "|---|---|---|---|\n"
-        + "\n".join(
-            f"| **{f['name']}** | {f['lunar_date']} | **{f['food']}** | 团圆与祝福 |"
-            for f in festivals
-        )
-        + "\n\n---\n\n"
-        + "\n\n".join(
-            f"### {f['name']} · {f['food']}\n\n"
-            f"> **👶 3 岁指着看**：{f['age3']}\n\n"
-            f"> **🎨 亲子手工**：和爸爸妈妈一起做一枚「{f['food']} 手工模型」—— 用黏土 / 橡皮泥捏出，画上表情，并在旁边写下「今年送给爷爷奶奶」的祝福。\n\n"
-            f"> **✨ 冷知识**：{f['fun_fact']}"
-            for f in festivals[:6]
-        )
-        + "\n\n---\n\n"
-        "## 12 节日美食「孩子能帮忙的 3 步」\n\n"
-        "- **👶 3 岁**：洗、撕、摆盘（绝不碰刀不开火）\n"
-        "- **🤔 4 岁**：在爸爸妈妈陪同下捏一颗汤圆 / 包一枚小饺子\n"
-        "- **🔬 5–6 岁**：跟爸爸妈妈一起购买食材并讲出整道菜的故事\n\n"
-        "> 「吃饭慢下来，美味才会更久」—— 每一个节日的团圆味道，都是中华文化最温柔的拥抱！"
-    )
+    outputs[BOOK_DIR / "04-festival-foods.md"] = render_ch04_foods(festivals)
 
     # 05-06 zodiac chapters
     z_first = zodiac[:6]
@@ -539,102 +527,24 @@ def render_outputs() -> dict[Path, str]:
         "> 本章收录 **16 张古今对比翻翻卡**（纸 vs 屏、书信 vs 短信、毛笔 vs 键盘），让孩子在手掌上比较古今！\n\n"
         + "\n".join(render_time_card(t) for t in time_cards)
     )
-    outputs[BOOK_DIR / "11-year-cycle.md"] = "\n".join(
-        [
-            "# CULT-11｜岁月轮回馆｜24 节气的小小年华",
-            "",
-            "![中国式的一年](assets/svg/04-chinese-year-circle.svg)",
-            "",
-            "> 二十四节气是中华民族 2,000 多年农业文明的科学证明。它不仅是中国古人「跟着太阳计时」的智慧，也是孩子理解「春夏秋冬」的最佳启蒙。",
-            "",
-            "## 二十四节气 4 季速查卡",
-            "",
-        ]
-        + functools.reduce(
-            operator.iadd,
-            [
-                [f"### {season_name}", ""]
-                + ["| 节气 | 公历日期 | 给孩子的一句话 |", "|---|---|---|"]
-                + [f"| **{t[0]}** | {t[1]} | {t[2]} |" for t in terms]
-                + [""]
-                for season_name, terms in [
-                    (
-                        "🌸 春季（立春 - 谷雨）",
-                        [
-                            ("立春", "2.3 或 2.4", "春天开始，小草发芽"),
-                            ("雨水", "2.18 或 2.19", "春雨增多，大地湿润"),
-                            ("惊蛰", "3.5 或 3.6", "春雷惊醒冬眠的小动物"),
-                            ("春分", "3.20 或 3.21", "白天和黑夜一样长"),
-                            ("清明", "4.4 或 4.5", "扫墓祭祖 + 春游踏青"),
-                            ("谷雨", "4.19 或 4.20", "春雨滋润谷物生长"),
-                        ],
-                    ),
-                    (
-                        "☀️ 夏季（立夏 - 大暑）",
-                        [
-                            ("立夏", "5.5 或 5.6", "夏天开始，万物生长"),
-                            ("小满", "5.20 或 5.21", "麦类颗粒饱满但未成熟"),
-                            ("芒种", "6.5 或 6.6", "有芒作物快速生长"),
-                            ("夏至", "6.21 或 6.22", "白天最长，夜晚最短"),
-                            ("小暑", "7.6 或 7.7", "天气变得越来越热"),
-                            ("大暑", "7.22 或 7.23", "一年中最热的时节"),
-                        ],
-                    ),
-                    (
-                        "🍂 秋季（立秋 - 霜降）",
-                        [
-                            ("立秋", "8.7 或 8.8", "秋天开始，暑热将尽"),
-                            ("处暑", "8.22 或 8.23", "暑气完全消除"),
-                            ("白露", "9.7 或 9.8", "夜晚出现白色露珠"),
-                            ("秋分", "9.22 或 9.23", "白天和黑夜再次一样长"),
-                            ("寒露", "10.8 或 10.9", "露水更冷更凉"),
-                            ("霜降", "10.23 或 10.24", "大地开始出现霜"),
-                        ],
-                    ),
-                    (
-                        "❄️ 冬季（立冬 - 大寒）",
-                        [
-                            ("立冬", "11.7 或 11.8", "冬天开始，万物闭藏"),
-                            ("小雪", "11.22 或 11.23", "第一场雪轻轻落下"),
-                            ("大雪", "12.6 或 12.7", "下起厚厚的白雪"),
-                            ("冬至", "12.21 或 12.22", "白天最短，夜晚最长"),
-                            ("小寒", "1.5 或 1.6", "天更冷但未到最冷"),
-                            ("大寒", "1.20 或 1.21", "一年中最冷的时候"),
-                        ],
-                    ),
-                ]
-            ],
-            [],
-        )
-        + [
-            "---",
-            "",
-            "## 🌱 24 节气亲子种植小仪式（妈妈 / 爸爸的双手）",
-            "",
-            "每月选 2 个节气，全家一起完成 1 个小仪式：",
-            "",
-            "1. **春分前后**：和孩子一起种下小青菜（绿豆或向日葵）。",
-            "2. **夏至前后**：观测太阳在中午的位置，理解「太阳不走，影子在变」。",
-            "3. **秋分前后**：和孩子出门捡一片颜色最美的落叶，压在书页里。",
-            "4. **冬至前后**：做一顿水饺 + 一碗热汤，寓意「冬天回家」。",
-            "",
-            "## 🎵 节气歌谣",
-            "",
-            "> 「春雨惊春清谷天，夏满芒夏暑相连。秋处露秋寒霜降，冬雪雪冬小大寒。」",
-            "",
-            "> 这 24 个字，让孩子念一念，就能记住一年的轮回。",
-        ]
-    )
-    outputs[BOOK_DIR / "12-today-cut.md"] = (
-        "# CULT-12｜中华文化小仪式｜每月 1 个小小的「家庭种植」\n\n> 本章每月 1 个 5 分钟小仪式：从节气小种植、写春联、生肖追踪到成语小剧场，让平凡的日子充满中华文化的温柔体温。\n\n## 🗓️ 12 个月的小仪式\n\n| 月份 | 节气 / 节日 | 家庭小仪式 |\n|---|---|---|\n| 1 月 | 大寒 · 腊八 | 熬一碗热腾腾的腊八粥，数一数锅里放了几种谷物和果干 |\n| 2 月 | 立春 · 春节 | 一起贴春联、剪小窗花，向爷爷奶奶说一句吉祥拜年话 |\n| 3 月 | 惊蛰 · 清明 | 窗台种下一盆小绿豆或向日葵；清明时踏青缅怀先人 |\n| 4 月 | 谷雨 · 立夏 | 泡一杯清香春茶闻一闻茶香；画一幅「春末夏初的花园」 |\n| 5 月 | 小满 · 端午 | 一起闻艾草香、系五彩绳、动手包一只迷你小粽子 |\n| 6 月 | 夏至 · 小暑 | 傍晚去公园河畔赏夕阳，观察一年里白昼最长的天色 |\n| 7 月 | 大暑 · 立秋 | 自制一杯冰镇酸梅汤或西瓜汁，感受盛夏里的清凉 |\n| 8 月 | 处暑 · 白露 | 挑一颗饱满红番茄，和孩子聊聊农民伯伯丰收的故事 |\n| 9 月 | 秋分 · 中秋 | 陪爷爷奶奶一起赏圆月、吃月饼，讲玉兔捣药与嫦娥奔月 |\n| 10 月 | 寒露 · 重阳 | 登高看漫山秋叶；给爷爷奶奶和外公外婆画一张祝福贺卡 |\n| 11 月 | 立冬 · 小雪 | 煮一顿热腾腾的水饺，在窗台挂一盏暖黄小纸灯 |\n| 12 月 | 大雪 · 冬至 | 一起包饺子或搓汤圆，看冬日里最短的白天和窗上的雾花 |\n\n---\n\n## 💌 中华父母小诗句（每晚 1 分钟）\n\n睡前 1 分钟，与爸爸妈妈一起轻声念：\n\n> 「春眠不觉晓，处处闻啼鸟。」\n> 「海上生明月，天涯共此时。」\n> 「锄禾日当午，汗滴禾下土。」\n\n> 念诗不在于死记硬背，而在于让优美的韵律温柔地陪伴孩子的童年。\n\n## 🎁 生肖小追踪（用 12 年来观察）\n\n把全家人的生肖标在家庭小日历上，每 12 年正好走完一个大循环：\n\n1. 春节时在家里摆一个小摆件或挂一盏当年值班生肖的小灯笼。\n2. 每年年末给孩子讲一个生肖故事，看看新的一年轮到哪只小动物来值班。\n3. 告诉孩子：「每过 12 年，十二生肖就再次团圆，你也又长大了一整轮！」\n\n---\n\n## 21 天中华文化小收成（每月底）\n\n每月最后一天的晚上，全家围坐在一起，互相分享：\n\n- 我这个月完成了哪个小仪式？\n- 我最喜欢的一句成语故事或节气歌谣是什么？\n- 下个月我想和爸爸妈妈一起做哪件文化小手工？\n\n> 这就是传承——不严肃、不枯燥，而是每晚 3 分钟温柔陪伴里的文化根脉。"
-    )
+    outputs[BOOK_DIR / "11-year-cycle.md"] = render_ch11_solar_terms()
+    outputs[BOOK_DIR / "12-today-cut.md"] = render_ch12_rituals()
 
-    # playground/data.js (embed all 9 depth enrichment fields!)
+    # playground/data.js (embed all 9 depth enrichment fields + card_svg + 24 solar terms!)
+    prefix_map = {
+        "festival": "festival",
+        "zodiac": "zodiac",
+        "idiom": "idiom",
+        "time_card": "time",
+    }
+
     def _attach(items: list[dict], kind: str) -> list[dict]:
         out = []
+        pfx = prefix_map[kind]
         for it in items:
             en = template_enrichment(it, kind)
             merged = dict(it)
+            merged["card_svg"] = f"../assets/cards/{pfx}-{it['id']}.svg"
             for ek in (
                 "habitat",
                 "era_background",
@@ -652,13 +562,17 @@ def render_outputs() -> dict[Path, str]:
     svg_assets = [
         f"../assets/svg/{p.name}"
         for p in sorted((BOOK_DIR / "assets" / "svg").glob("*.svg"))
+    ] + [
+        f"../assets/cards/{p.name}"
+        for p in sorted((BOOK_DIR / "assets" / "cards").glob("*.svg"))
     ]
     payload = {
-        "version": "2.0",
+        "version": "3.0",
         "festivals": _attach(festivals, "festival"),
         "zodiac": _attach(zodiac, "zodiac"),
         "idioms": _attach(idioms, "idiom"),
         "time_cards": _attach(time_cards, "time_card"),
+        "solar_terms": SOLAR_TERMS_24,
         "svgAssets": svg_assets,
     }
     outputs[PG_DIR / "data.js"] = (

@@ -7,6 +7,8 @@
 ## T01 · 纸 vs 屏（📜 vs 📱）
 
 <div class="enc-card" markdown="1">
+![纸 vs 屏](assets/cards/time-paper-vs-screen.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">📜</span>
   <span class="enc-pill enc-pill-warm">📱</span>
@@ -36,6 +38,8 @@
 ## T02 · 手工针线 vs 缝纫机（🧵 vs 🪡）
 
 <div class="enc-card" markdown="1">
+![手工针线 vs 缝纫机](assets/cards/time-pin-vs-tty.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🧵</span>
   <span class="enc-pill enc-pill-warm">🪡</span>
@@ -65,6 +69,8 @@
 ## T03 · 毛笔 vs 键盘（🖊️ vs ⌨️）
 
 <div class="enc-card" markdown="1">
+![毛笔 vs 键盘](assets/cards/time-inkkey-vs-keyboard.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🖊️</span>
   <span class="enc-pill enc-pill-warm">⌨️</span>
@@ -94,6 +100,8 @@
 ## T04 · 油灯 vs 电灯（ 🕯️ vs 💡）
 
 <div class="enc-card" markdown="1">
+![油灯 vs 电灯](assets/cards/time-candle-vs-light.svg)
+
 <div class="enc-meta">
   <span class="enc-pill"> 🕯️</span>
   <span class="enc-pill enc-pill-warm">💡</span>
@@ -123,6 +131,8 @@
 ## T05 · 走路 vs 汽车（🚶 vs 🚗）
 
 <div class="enc-card" markdown="1">
+![走路 vs 汽车](assets/cards/time-walk-vs-car.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🚶</span>
   <span class="enc-pill enc-pill-warm">🚗</span>
@@ -152,6 +162,8 @@
 ## T06 · 马车 vs 高铁（🐎 vs 🚄）
 
 <div class="enc-card" markdown="1">
+![马车 vs 高铁](assets/cards/time-horse-vs-high-speed.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐎</span>
   <span class="enc-pill enc-pill-warm">🚄</span>
@@ -181,6 +193,8 @@
 ## T07 · 手洗 vs 洗衣机（🧺 vs 🌀）
 
 <div class="enc-card" markdown="1">
+![手洗 vs 洗衣机](assets/cards/time-wash-vs-machine.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🧺</span>
   <span class="enc-pill enc-pill-warm">🌀</span>
@@ -210,6 +224,8 @@
 ## T08 · 柴火 vs 煤气（🔥 vs 💨）
 
 <div class="enc-card" markdown="1">
+![柴火 vs 煤气](assets/cards/time-fire-vs-gas.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🔥</span>
   <span class="enc-pill enc-pill-warm">💨</span>
@@ -239,6 +255,8 @@
 ## T09 · 书信 vs 短信（📜 vs 💬）
 
 <div class="enc-card" markdown="1">
+![书信 vs 短信](assets/cards/time-letter-vs-msg.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">📜</span>
   <span class="enc-pill enc-pill-warm">💬</span>
@@ -268,6 +286,8 @@
 ## T10 · 木帆船 vs 现代大轮船（⛵ vs 🚢）
 
 <div class="enc-card" markdown="1">
+![木帆船 vs 现代大轮船](assets/cards/time-arrow-vs-gun.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">⛵</span>
   <span class="enc-pill enc-pill-warm">🚢</span>
@@ -297,6 +317,8 @@
 ## T11 · 算盘 vs 计算器（🧮 vs 📱）
 
 <div class="enc-card" markdown="1">
+![算盘 vs 计算器](assets/cards/time-abacus-vs-calc.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🧮</span>
   <span class="enc-pill enc-pill-warm">📱</span>
@@ -326,6 +348,8 @@
 ## T12 · 古代警报 vs 防火警铃（🚩 vs 🚨）
 
 <div class="enc-card" markdown="1">
+![古代警报 vs 防火警铃](assets/cards/time-flag-vs-siren.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🚩</span>
   <span class="enc-pill enc-pill-warm">🚨</span>
@@ -355,6 +379,8 @@
 ## T13 · 指南针 vs GPS（🧭 vs 🛰️）
 
 <div class="enc-card" markdown="1">
+![指南针 vs GPS](assets/cards/time-compass-vs-gps.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🧭</span>
   <span class="enc-pill enc-pill-warm">🛰️</span>
@@ -384,6 +410,8 @@
 ## T14 · 烽火台 vs 卫星（🔥 vs 📡）
 
 <div class="enc-card" markdown="1">
+![烽火台 vs 卫星](assets/cards/time-pengling-vs-phone.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🔥</span>
   <span class="enc-pill enc-pill-warm">📡</span>
@@ -413,6 +441,8 @@
 ## T15 · 石板刻字 vs 平板电脑（🪨 vs 💻）
 
 <div class="enc-card" markdown="1">
+![石板刻字 vs 平板电脑](assets/cards/time-guju-vs-laple.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🪨</span>
   <span class="enc-pill enc-pill-warm">💻</span>
@@ -442,6 +472,8 @@
 ## T16 · 竹简 vs 纸书（🎋 vs 📖）
 
 <div class="enc-card" markdown="1">
+![竹简 vs 纸书](assets/cards/time-bamboo-vs-book.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🎋</span>
   <span class="enc-pill enc-pill-warm">📖</span>

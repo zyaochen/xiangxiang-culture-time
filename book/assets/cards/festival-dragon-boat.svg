@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="端午节">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#EBF8F4"/>
+      <stop offset="100%" stop-color="#BDEADF"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="#0F766E" stroke-width="2" stroke-opacity="0.45"/>
+  <path d="M34,174 Q95,160 155,174 T280,174 T406,174 L406,208 L34,208 Z" fill="#5EEAD4" opacity="0.55"/><path d="M76,168 Q220,192 364,168 L348,154 Q220,172 92,154 Z" fill="#0F766E"/><polygon points="338,108 370,126 338,142" fill="#22C55E" stroke="#15803D" stroke-width="2"/><circle cx="220" cy="112" r="44" fill="#FFFDF8" stroke="#0F766E" stroke-width="2.5"/>
+  <text x="220" y="131" text-anchor="middle" font-size="44" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">🐉</text>
+  <rect x="18" y="16" width="128" height="26" rx="13" fill="#FFFDF8" stroke="#0F766E" stroke-width="1.3"/>
+  <text x="82" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0F766E" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">📅 农历五月初五</text>
+  <rect x="16" y="182" width="408" height="52" rx="12" fill="#FFFDF8" fill-opacity="0.92" stroke="#0F766E" stroke-width="1.2" stroke-opacity="0.35"/>
+  <text x="220" y="204" text-anchor="middle" font-size="16" font-weight="800" fill="#2B2D3C" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">端午节</text>
+  <text x="220" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5D6475" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">🍽️ 节令味：粽子（甜的豆沙三角粽 / 咸的肉粽）</text>
+</svg>

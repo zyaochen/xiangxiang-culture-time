@@ -7,6 +7,8 @@
 ## I08 · 指鹿为马（西汉 · 《史记·秦始皇本纪》）
 
 <div class="enc-card" markdown="1">
+![指鹿为马](assets/cards/idiom-shulujx.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🦌</span>
   <span class="enc-pill enc-pill-warm">📜 出自西汉 · 《史记·秦始皇本纪》</span>
@@ -37,6 +39,8 @@
 ## I09 · 掩耳盗铃（战国 · 《吕氏春秋·自知》）
 
 <div class="enc-card" markdown="1">
+![掩耳盗铃](assets/cards/idiom-quanludi.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">👂</span>
   <span class="enc-pill enc-pill-warm">📜 出自战国 · 《吕氏春秋·自知》</span>
@@ -67,6 +71,8 @@
 ## I17 · 班门弄斧（明代 · 《梅之焕题李白墓诗》等典籍）
 
 <div class="enc-card" markdown="1">
+![班门弄斧](assets/cards/idiom-banjhan.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">👟</span>
   <span class="enc-pill enc-pill-warm">📜 出自明代 · 《梅之焕题李白墓诗》等典籍</span>
@@ -97,6 +103,8 @@
 ## I18 · 三人成虎（战国 · 《战国策·魏策》）
 
 <div class="enc-card" markdown="1">
+![三人成虎](assets/cards/idiom-shenjdeng.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">👂</span>
   <span class="enc-pill enc-pill-warm">📜 出自战国 · 《战国策·魏策》</span>
@@ -127,6 +135,8 @@
 ## I25 · 狗尾续貂（唐代 · 《晋书·赵王伦传》）
 
 <div class="enc-card" markdown="1">
+![狗尾续貂](assets/cards/idiom-gourohudan.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐶</span>
   <span class="enc-pill enc-pill-warm">📜 出自唐代 · 《晋书·赵王伦传》</span>
@@ -157,6 +167,8 @@
 ## I27 · 沐猴而冠（西汉 · 《史记·项羽本纪》）
 
 <div class="enc-card" markdown="1">
+![沐猴而冠](assets/cards/idiom-muhuan.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐵</span>
   <span class="enc-pill enc-pill-warm">📜 出自西汉 · 《史记·项羽本纪》</span>
@@ -187,6 +199,8 @@
 ## I28 · 厚此薄彼（战国 · 《墨子·兼爱》等典籍）
 
 <div class="enc-card" markdown="1">
+![厚此薄彼](assets/cards/idiom-houshi.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏔️</span>
   <span class="enc-pill enc-pill-warm">📜 出自战国 · 《墨子·兼爱》等典籍</span>
@@ -217,6 +231,8 @@
 ## I30 · 孔融让梨（南朝宋 · 《后汉书·孔融传》注）
 
 <div class="enc-card" markdown="1">
+![孔融让梨](assets/cards/idiom-rangli.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🍐</span>
   <span class="enc-pill enc-pill-warm">📜 出自南朝宋 · 《后汉书·孔融传》注</span>

@@ -7,6 +7,8 @@
 ## Z01 · 鼠（聪明机灵的小第一名）（🐭）
 
 <div class="enc-card" markdown="1">
+![鼠（聪明机灵的小第一名）](assets/cards/zodiac-rat.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐭</span>
   <span class="enc-pill enc-pill-warm">🌈 老鼠（水源·黑）</span>
@@ -40,6 +42,8 @@
 ## Z02 · 牛（诚实勤劳的小力王）（🐮）
 
 <div class="enc-card" markdown="1">
+![牛（诚实勤劳的小力王）](assets/cards/zodiac-ox.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐮</span>
   <span class="enc-pill enc-pill-warm">🌈 牛（大地·棕）</span>
@@ -73,6 +77,8 @@
 ## Z03 · 虎（威严勇敢的小龙王）（🐯）
 
 <div class="enc-card" markdown="1">
+![虎（威严勇敢的小龙王）](assets/cards/zodiac-tiger.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐯</span>
   <span class="enc-pill enc-pill-warm">🌈 虎（森林·朱红）</span>
@@ -106,6 +112,8 @@
 ## Z04 · 兔（温柔优雅的小月亮）（🐰）
 
 <div class="enc-card" markdown="1">
+![兔（温柔优雅的小月亮）](assets/cards/zodiac-rabbit.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐰</span>
   <span class="enc-pill enc-pill-warm">🌈 兔（月光·白）</span>
@@ -139,6 +147,8 @@
 ## Z05 · 龙（壮观的中华文化灵兽）（🐉）
 
 <div class="enc-card" markdown="1">
+![龙（壮观的中华文化灵兽）](assets/cards/zodiac-dragon.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐉</span>
   <span class="enc-pill enc-pill-warm">🌈 龙（东方·金黄）</span>
@@ -172,6 +182,8 @@
 ## Z06 · 蛇（细腻神秘的小玉仙）（🐍）
 
 <div class="enc-card" markdown="1">
+![蛇（细腻神秘的小玉仙）](assets/cards/zodiac-snake.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🐍</span>
   <span class="enc-pill enc-pill-warm">🌈 蛇（水·青）</span>

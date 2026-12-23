@@ -1,5 +1,5 @@
-/* Offline-first Service Worker v2 for 想想的中国文化与时间长河馆 */
-const CACHE_NAME = "xiangxiang-culture-time-v2";
+/* Offline-first Service Worker v3 for 想想的中国文化与时间长河馆 */
+const CACHE_NAME = "xiangxiang-culture-time-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -33,6 +33,7 @@ self.addEventListener("fetch", (event) => {
 
   const isMedia =
     url.pathname.includes("/assets/svg/") ||
+    url.pathname.includes("/assets/cards/") ||
     url.pathname.includes("/assets/photos/") ||
     url.pathname.includes("/assets/icons/");
 

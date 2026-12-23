@@ -9,12 +9,13 @@
   const ZODIAC = DATA.zodiac;
   const IDIOMS = DATA.idioms;
   const TIME_CARDS = DATA.time_cards;
+  const SOLAR_TERMS = DATA.solar_terms || [];
   const SVG_ASSETS = DATA.svgAssets || [];
   const F_BY_ID = Object.fromEntries(FESTIVALS.map((f) => [f.id, f]));
   const Z_BY_ID = Object.fromEntries(ZODIAC.map((z) => [z.id, z]));
   const I_BY_ID = Object.fromEntries(IDIOMS.map((s) => [s.id, s]));
 
-  const CACHE_NAME = "xiangxiang-culture-time-v2";
+  const CACHE_NAME = "xiangxiang-culture-time-v3";
   const PROFILE_KEY = "xiangxiang_culture_time_profile_v1";
 
   const QUIZ_PERSISTENCE = ["yugong", "jingwei", "nuxia", "kuafu", "chishui", "caimeng", "wanjx", "yuechuddn"];
@@ -251,8 +252,8 @@
     grid.innerHTML = list
       .map((f) => `
       <button class="entry-card" data-fid="${f.id}" type="button">
-        <div class="entry-thumb-wrap" style="background:linear-gradient(135deg, var(--coral-soft), var(--amber-soft));font-size:3.4rem;display:flex;align-items:center;justify-content:center;">
-          ${f.emoji}
+        <div class="entry-thumb-wrap" style="padding:0;overflow:hidden;background:var(--surface-soft);">
+          ${f.card_svg ? `<img src="${f.card_svg}" alt="${f.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.2rem;">${f.emoji}</span>`}
           ${profile.festival_fav[f.id] ? '<span class="stamp-badge">⭐ 收藏</span>' : ""}
           <span class="code-badge">${f.code}</span>
         </div>
@@ -292,8 +293,8 @@
     grid.innerHTML = list
       .map((z) => `
       <button class="entry-card" data-zid="${z.id}" type="button">
-        <div class="entry-thumb-wrap" style="background:linear-gradient(135deg, var(--accent-soft), var(--blue-soft));font-size:3.4rem;display:flex;align-items:center;justify-content:center;">
-          ${z.emoji}
+        <div class="entry-thumb-wrap" style="padding:0;overflow:hidden;background:var(--surface-soft);">
+          ${z.card_svg ? `<img src="${z.card_svg}" alt="${z.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.2rem;">${z.emoji}</span>`}
           ${profile.zodiac_fav[z.id] ? '<span class="stamp-badge">💖 我的属相</span>' : ""}
           <span class="code-badge">${z.code}</span>
         </div>
@@ -363,8 +364,8 @@
     grid.innerHTML = list
       .map((s) => `
       <button class="entry-card" data-iid="${s.id}" type="button">
-        <div class="entry-thumb-wrap" style="background:linear-gradient(135deg, var(--coral-soft), var(--amber-soft));font-size:3.4rem;display:flex;align-items:center;justify-content:center;">
-          ${s.emoji}
+        <div class="entry-thumb-wrap" style="padding:0;overflow:hidden;background:var(--surface-soft);">
+          ${s.card_svg ? `<img src="${s.card_svg}" alt="${s.idiom}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.2rem;">${s.emoji}</span>`}
           ${profile.idiom_fav[s.id] ? '<span class="stamp-badge">⭐ 收藏</span>' : ""}
           <span class="code-badge">${s.code}</span>
         </div>
@@ -387,6 +388,62 @@
     document.getElementById("idiom-fav-stat").textContent = `已收藏 ${Object.keys(profile.idiom_fav).length} 句`;
   }
 
+  // ---------- TAB 3.5: 24 Solar Terms ----------
+  let solarSeason = "all";
+  function currentSolarIndex() {
+    const now = new Date();
+    const m = now.getMonth() + 1;
+    const d = now.getDate();
+    // Rough mapping: Jan(23,24), Feb(1,2), Mar(3,4), ..., Dec(21,22)
+    const pairStart = ((m + 10) % 12) * 2;
+    return (pairStart + (d >= 16 ? 1 : 0)) % Math.max(1, SOLAR_TERMS.length);
+  }
+  function renderSolarTerms() {
+    const grid = document.getElementById("solar-grid");
+    if (!grid || !SOLAR_TERMS.length) return;
+    const curIdx = currentSolarIndex();
+    const curTerm = SOLAR_TERMS[curIdx];
+    const hint = document.getElementById("solar-now-hint");
+    if (hint && curTerm) {
+      hint.textContent = `当前时节附近：${curTerm.emoji} ${curTerm.name}（${curTerm.date}）`;
+    }
+    const list = solarSeason === "all" ? SOLAR_TERMS : SOLAR_TERMS.filter((t) => t.season === solarSeason);
+    grid.innerHTML = list
+      .map((t) => {
+        const isNow = curTerm && t.id === curTerm.id;
+        return `<article class="entry-card" data-solar-id="${t.id}" style="text-align:left;cursor:pointer;${isNow ? "border:2px solid var(--accent);" : ""}">
+          <div class="entry-body">
+            <div class="entry-title-row">
+              <div class="entry-name">${t.emoji} ${t.index} · ${t.name} <span style="font-size:0.78rem;color:var(--muted);font-weight:600;">${t.pinyin}</span></div>
+              ${isNow ? '<span class="mini-tag" style="background:var(--accent);color:#fff;">🌟 当前时节</span>' : `<span class="mini-tag">${t.season}季</span>`}
+            </div>
+            <div class="entry-en">📅 公历 ${t.date}</div>
+            <div class="entry-snippet" style="margin-top:0.35rem;"><strong>👶 一句话：</strong>${t.one_line}</div>
+            <div style="font-size:0.8rem;color:var(--muted);margin-top:0.35rem;line-height:1.55;">
+              <div><strong>🌿 三候：</strong>${t.phenology}</div>
+              <div style="margin-top:0.2rem;"><strong>🍽️ 应季味：</strong>${t.food}</div>
+              <div style="margin-top:0.2rem;"><strong>🔬 小实验：</strong>${t.activity}</div>
+              <div style="margin-top:0.2rem;"><strong>🎵 诗词：</strong>${t.poem}</div>
+            </div>
+          </div>
+        </article>`;
+      })
+      .join("");
+    grid.querySelectorAll("[data-solar-id]").forEach((el) => {
+      el.addEventListener("click", () => {
+        const t = SOLAR_TERMS.find((x) => x.id === el.dataset.solarId);
+        if (t) speak(`${t.name}，${t.one_line} ${t.phenology} 亲子小实验：${t.activity}`);
+      });
+    });
+  }
+  document.querySelectorAll("[data-solar-season]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      solarSeason = btn.dataset.solarSeason;
+      document.querySelectorAll("[data-solar-season]").forEach((b) => b.classList.toggle("active", b === btn));
+      renderSolarTerms();
+    });
+  });
+
   // ---------- TAB 4: Time long river ----------
   function renderTimeCards() {
     const track = document.getElementById("time-track");
@@ -394,6 +451,7 @@
     track.innerHTML = TIME_CARDS.map((t) => {
       const [ancient, modern] = t.flip_label.split(" vs ");
       return `<div class="time-card" data-tid="${t.id}">
+        ${t.card_svg ? `<img src="${t.card_svg}" alt="${t.title}" loading="lazy" style="width:100%;border-radius:10px;margin-bottom:0.45rem;display:block;">` : ""}
         <div class="lbl">${t.code} · ${t.title}</div>
         <div class="pair">
           <div class="cell">${ancient}</div>
@@ -441,10 +499,13 @@
           .join("")
       : "";
 
+    const cardArtHtml = item.card_svg
+      ? `<img src="${item.card_svg}" alt="${title}" style="width:100%;max-height:240px;object-fit:contain;border-radius:14px;margin-bottom:0.65rem;display:block;">`
+      : `<div style="font-size:4.4rem;text-align:center;margin-bottom:0.45rem;">${item.emoji || "🏮"}</div>`;
     let bodyHtml = "";
     if (kind === "festival") {
       bodyHtml = `
-        <div style="font-size:4.4rem;text-align:center;margin-bottom:0.45rem;">${item.emoji}</div>
+        ${cardArtHtml}
         <div class="age-box highlight"><strong>${age === "age3" ? "👶 3 岁" : age === "age4" ? "🤔 4 岁" : "🔬 5-6 岁"}</strong> ${item[age]}</div>
         ${otherHtml}
         <div class="info-grid">
@@ -455,7 +516,7 @@
         </div>`;
     } else if (kind === "zodiac") {
       bodyHtml = `
-        <div style="font-size:4.4rem;text-align:center;margin-bottom:0.45rem;">${item.emoji}</div>
+        ${cardArtHtml}
         <div class="age-box highlight"><strong>${age === "age3" ? "👶 3 岁" : age === "age4" ? "🤔 4 岁" : "🔬 5-6 岁"}</strong> ${item[age]}</div>
         ${otherHtml}
         <div class="info-grid">
@@ -465,7 +526,7 @@
         </div>`;
     } else if (kind === "idiom") {
       bodyHtml = `
-        <div style="font-size:4.4rem;text-align:center;margin-bottom:0.45rem;">${item.emoji}</div>
+        ${cardArtHtml}
         <div class="age-box highlight"><strong>📖 寓言小故事</strong><br>${item.fable_story}</div>
         <div class="info-grid">
           <div class="info-tile"><strong>👶 孩子的画面</strong><br>${item.age3_meaning}</div>
@@ -475,6 +536,7 @@
     } else {
       const [ancient, modern] = item.flip_label.split(" vs ");
       bodyHtml = `
+        ${cardArtHtml}
         <div class="info-grid">
           <div class="info-tile"><strong>${ancient}</strong><br>古代中华民族的智慧</div>
           <div class="info-tile"><strong>${modern}</strong><br>现代科技新时代</div>
@@ -816,6 +878,7 @@
   renderZodiac();
   renderIdiomChips();
   renderIdioms();
+  renderSolarTerms();
   renderTimeCards();
   renderZodiacShop();
   newQuizRound();

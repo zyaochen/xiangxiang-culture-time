@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="小年">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF1F2"/>
+      <stop offset="100%" stop-color="#FECDD3"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="#BE123C" stroke-width="2" stroke-opacity="0.45"/>
+  <path d="M32,186 Q150,150 265,178 T408,166 L408,208 L32,208 Z" fill="#BE123C" opacity="0.16"/><circle cx="102" cy="82" r="20" fill="#BE123C" opacity="0.15"/><circle cx="340" cy="82" r="24" fill="#BE123C" opacity="0.15"/><circle cx="220" cy="116" r="44" fill="#FFFDF8" stroke="#BE123C" stroke-width="2.5"/>
+  <text x="220" y="131" text-anchor="middle" font-size="44" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">🎉</text>
+  <rect x="18" y="16" width="128" height="26" rx="13" fill="#FFFDF8" stroke="#BE123C" stroke-width="1.3"/>
+  <text x="82" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#BE123C" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">📅 农历腊月二十三或二十四</text>
+  <rect x="16" y="182" width="408" height="52" rx="12" fill="#FFFDF8" fill-opacity="0.92" stroke="#BE123C" stroke-width="1.2" stroke-opacity="0.35"/>
+  <text x="220" y="204" text-anchor="middle" font-size="16" font-weight="800" fill="#2B2D3C" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">小年</text>
+  <text x="220" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5D6475" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">🍽️ 节令味：糖瓜粘（香甜滚圆、蜂蜜胚子）</text>
+</svg>

@@ -7,6 +7,8 @@
 ## F01 · 春节（中国新年）（农历正月初一）
 
 <div class="enc-card" markdown="1">
+![春节（中国新年）](assets/cards/festival-chinese-new-year.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 🧧</span>
   <span class="enc-pill enc-pill-warm">📅 农历正月初一</span>
@@ -40,6 +42,8 @@
 ## F02 · 元宵节（灯节）（农历正月十五）
 
 <div class="enc-card" markdown="1">
+![元宵节（灯节）](assets/cards/festival-lantern-festival.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 🏮</span>
   <span class="enc-pill enc-pill-warm">📅 农历正月十五</span>
@@ -73,6 +77,8 @@
 ## F03 · 清明节（思念祖先的日子）（公历 4 月 4 日或 5 日）
 
 <div class="enc-card" markdown="1">
+![清明节（思念祖先的日子）](assets/cards/festival-qingming.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 🌸</span>
   <span class="enc-pill enc-pill-warm">📅 公历 4 月 4 日或 5 日</span>
@@ -106,6 +112,8 @@
 ## F04 · 端午节（纪念屈原的龙舟节）（农历五月初五）
 
 <div class="enc-card" markdown="1">
+![端午节（纪念屈原的龙舟节）](assets/cards/festival-dragon-boat.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 🐉</span>
   <span class="enc-pill enc-pill-warm">📅 农历五月初五</span>
@@ -139,6 +147,8 @@
 ## F11 · 立春（大地响起春天的铃声）（公历 2 月 3 日或 4 日）
 
 <div class="enc-card" markdown="1">
+![立春（大地响起春天的铃声）](assets/cards/festival-lichun.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 🌸</span>
   <span class="enc-pill enc-pill-warm">📅 公历 2 月 3 日或 4 日</span>

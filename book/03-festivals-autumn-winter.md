@@ -7,6 +7,8 @@
 ## F05 · 七夕节（牛郎织女的星河相会）（农历七月初七）
 
 <div class="enc-card" markdown="1">
+![七夕节（牛郎织女的星河相会）](assets/cards/festival-qixi.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 🌌</span>
   <span class="enc-pill enc-pill-warm">📅 农历七月初七</span>
@@ -40,6 +42,8 @@
 ## F06 · 中秋节（月亮最圆的思念）（农历八月十五）
 
 <div class="enc-card" markdown="1">
+![中秋节（月亮最圆的思念）](assets/cards/festival-mid-autumn.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 🥮</span>
   <span class="enc-pill enc-pill-warm">📅 农历八月十五</span>
@@ -73,6 +77,8 @@
 ## F07 · 重阳节（尊老敬老的节）（农历九月九日）
 
 <div class="enc-card" markdown="1">
+![重阳节（尊老敬老的节）](assets/cards/festival-chongyang.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 🏔️</span>
   <span class="enc-pill enc-pill-warm">📅 农历九月九日</span>
@@ -106,6 +112,8 @@
 ## F08 · 腊八节（新一年的开始）（农历腊月初八）
 
 <div class="enc-card" markdown="1">
+![腊八节（新一年的开始）](assets/cards/festival-laba.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 🍚</span>
   <span class="enc-pill enc-pill-warm">📅 农历腊月初八</span>
@@ -139,6 +147,8 @@
 ## F09 · 小年（春节的哨兵）（农历腊月二十三或二十四）
 
 <div class="enc-card" markdown="1">
+![小年（春节的哨兵）](assets/cards/festival-xiaonian.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 🎉</span>
   <span class="enc-pill enc-pill-warm">📅 农历腊月二十三或二十四</span>
@@ -172,6 +182,8 @@
 ## F10 · 除夕（一年最后的温柔）（农历十二月三十日（或二十九））
 
 <div class="enc-card" markdown="1">
+![除夕（一年最后的温柔）](assets/cards/festival-new-year-eve.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 🎊</span>
   <span class="enc-pill enc-pill-warm">📅 农历十二月三十日（或二十九）</span>
@@ -205,6 +217,8 @@
 ## F12 · 冬至（一年最冷最香的饺子）（公历 12 月 21 日或 22 日）
 
 <div class="enc-card" markdown="1">
+![冬至（一年最冷最香的饺子）](assets/cards/festival-dongzhi.svg)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 ❄️</span>
   <span class="enc-pill enc-pill-warm">📅 公历 12 月 21 日或 22 日</span>
