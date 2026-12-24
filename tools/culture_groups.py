@@ -10,7 +10,7 @@ IDIOM_GROUPS = [
     {
         "key": "persistence",
         "label": "坚持与志向篇",
-        "stage": "中华成语馆·坚持篇",
+        "stage": "中华成语馆",
         "title": "坚持与志向",
         "file": "07-idioms-persistence.md",
         "code": "CULT-07",
@@ -32,7 +32,7 @@ IDIOM_GROUPS = [
     {
         "key": "wisdom",
         "label": "思辨与智慧篇",
-        "stage": "中华成语馆·智慧篇",
+        "stage": "中华成语馆",
         "title": "思辨与智慧",
         "file": "08-idioms-wisdom.md",
         "code": "CULT-08",
@@ -54,7 +54,7 @@ IDIOM_GROUPS = [
     {
         "key": "character",
         "label": "品格与礼让篇",
-        "stage": "中华成语馆·品格篇",
+        "stage": "中华成语馆",
         "title": "品格与礼让",
         "file": "09-idioms-character.md",
         "code": "CULT-09",
@@ -76,7 +76,7 @@ IDIOM_GROUPS = [
     {
         "key": "learning",
         "label": "勤学与好习惯篇",
-        "stage": "中华成语馆·勤学篇",
+        "stage": "中华成语馆",
         "title": "勤学与好习惯",
         "file": "10-idioms-learning.md",
         "code": "CULT-10",
@@ -98,7 +98,7 @@ IDIOM_GROUPS = [
     {
         "key": "nature",
         "label": "自然与动物篇",
-        "stage": "中华成语馆·自然篇",
+        "stage": "中华成语馆",
         "title": "自然与动物",
         "file": "11-idioms-nature.md",
         "code": "CULT-11",
@@ -122,7 +122,7 @@ IDIOM_GROUPS = [
 MYTH_GROUPS = [
     {
         "key": "creation",
-        "stage": "中华神话馆 I",
+        "stage": "中华神话馆",
         "title": "创世与天地",
         "file": "12-myths-creation.md",
         "code": "CULT-12",
@@ -141,7 +141,7 @@ MYTH_GROUPS = [
     },
     {
         "key": "heroes",
-        "stage": "中华神话馆 II",
+        "stage": "中华神话馆",
         "title": "英雄与传说",
         "file": "13-myths-heroes.md",
         "code": "CULT-13",
@@ -163,7 +163,7 @@ MYTH_GROUPS = [
 HISTORY_GROUPS = [
     {
         "key": "wisdom",
-        "stage": "中华历史故事馆 I",
+        "stage": "中华历史故事馆",
         "title": "智慧与创造",
         "file": "14-history-wisdom.md",
         "code": "CULT-14",
@@ -182,7 +182,7 @@ HISTORY_GROUPS = [
     },
     {
         "key": "courage",
-        "stage": "中华历史故事馆 II",
+        "stage": "中华历史故事馆",
         "title": "勇气与远方",
         "file": "15-history-courage.md",
         "code": "CULT-15",

@@ -1,4 +1,4 @@
-# CULT-17｜岁月轮回馆｜24 节气完整物候卡与农历奥秘
+# CULT-17｜时间长河与节气｜24 节气完整物候卡与农历奥秘
 
 ![中国式的一年](assets/svg/04-chinese-year-circle.svg)
 

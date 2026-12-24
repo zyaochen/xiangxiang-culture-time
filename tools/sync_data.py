@@ -65,6 +65,23 @@ def _looks_str(en: dict, names: dict[str, str] | None) -> str:
     return "、".join(f"《{lookup.get(x, x)}》" for x in looks)
 
 
+def _clean_sister_link(raw: str, self_repo: str = "xiangxiang-culture-time") -> str:
+    """Drop self-referential links back to this pavilion."""
+    if not raw:
+        return ""
+    kept = [
+        part.strip()
+        for part in raw.split("｜")
+        if part.strip() and f"/{self_repo}/" not in part
+    ]
+    return " ｜ ".join(kept)
+
+
+def _ext_note(title: str, lines: list[str]) -> str:
+    body = "\n".join(f"    {line}" for line in lines)
+    return f'\n??? note "{title}"\n\n{body}'
+
+
 def _qa_html(en: dict) -> str:
     qa = en.get("parent_qa", {})
     if not (isinstance(qa, dict) and qa.get("options") and len(qa["options"]) == 3):
@@ -73,7 +90,7 @@ def _qa_html(en: dict) -> str:
     ans_idx = qa.get("answer", 0)
     return (
         chr(10)
-        + '??? tip "亲子小问答：'
+        + '??? tip "🎯 亲子小问答：'
         + qa["q"]
         + '"'
         + chr(10)
@@ -87,9 +104,22 @@ def _qa_html(en: dict) -> str:
 
 def render_festival(f: dict, names: dict[str, str] | None = None) -> str:
     en = template_enrichment(f, "festival")
-    mag_lines = chr(10).join(f"  - {x}" for x in en.get("magnifier_3", []))
     looks_str = _looks_str(en, names)
     qa_html = _qa_html(en)
+    ext_lines = [
+        f"- **🌏 节日氛围**：{en['habitat']}",
+        f"- **📜 时代背景**：{en['era_background']}",
+        f"- **✨ 哇！冷知识**：{f['fun_fact']}",
+        "- **🔍 放大镜 3 个特征**：",
+        *[f"    - {x}" for x in en.get("magnifier_3", [])],
+        f"- **🎵 诗与节日**：{en['poem_or_song']}",
+        f"- **🛡️ 节日礼仪**：{en['safety_tip']}",
+        f"- **👀 同款对照**：{looks_str}",
+    ]
+    sister = _clean_sister_link(en.get("sister_link", ""))
+    if sister:
+        ext_lines.append(f"- **📚 姐妹馆互链**：{sister}")
+    ext_html = _ext_note("📖 给妈妈的延伸 · 节日典故、古诗与礼仪", ext_lines)
     return f"""## {f["code"]} · {f["name"]}（{f["lunar_date"]}）
 
 <div class="enc-card" markdown="1">
@@ -98,34 +128,38 @@ def render_festival(f: dict, names: dict[str, str] | None = None) -> str:
 <div class="enc-meta">
   <span class="enc-pill">🏮 {f["emoji"]}</span>
   <span class="enc-pill enc-pill-warm">📅 {f["lunar_date"]}</span>
-  <span class="enc-pill">🌈 {f["color_word"]}</span>
+  <span class="enc-pill">🍽️ {f["food"]}</span>
 </div>
-
-> **🌏 节日氛围**：{en["habitat"]}
-> **📜 时代背景**：{en["era_background"]}
 
 - **👶 3 岁指着看**：{f["age3"]}
 - **🤔 4 岁为什么**：{f["age4"]}
 - **🔬 5–6 岁小科学家**：{f["age5"]}
-- **🍽️ 这天该吃**：{f["food"]}
-- **✨ 哇！冷知识**：{f["fun_fact"]}
-- **🔍 放大镜 3 个特征**：
-{mag_lines}
-- **🎵 诗与节日**：{en["poem_or_song"]}
 - **🎨 亲子手工**：{en["hands_on"]}
-- **👀 同款对照**：{looks_str}
-- **📚 姐妹馆互链**：{en["sister_link"]}
-- **🛡️ 节日礼仪**：{en["safety_tip"]}
 </div>
+{ext_html}
 {qa_html}
 """
 
 
 def render_zodiac(z: dict, names: dict[str, str] | None = None) -> str:
     en = template_enrichment(z, "zodiac")
-    mag_lines = chr(10).join(f"  - {x}" for x in en.get("magnifier_3", []))
     looks_str = _looks_str(en, names)
     qa_html = _qa_html(en)
+    ext_lines = [
+        f"- **🌏 生肖氛围**：{en['habitat']}",
+        f"- **📜 时代背景**：{en['era_background']}",
+        f"- **✨ 哇！冷知识**：{z['fun_fact']}",
+        "- **🔍 放大镜 3 个特征**：",
+        *[f"    - {x}" for x in en.get("magnifier_3", [])],
+        f"- **🎵 诗与生肖**：{en['poem_or_song']}",
+        f"- **🛡️ 生肖礼仪**：{en['safety_tip']}",
+        f"- **👀 同款对照**：{looks_str}",
+    ]
+    sister = _clean_sister_link(en.get("sister_link", ""))
+    if sister:
+        ext_lines.append(f"- **📚 姐妹馆互链**：{sister}")
+    ext_lines.append(f"- *出生年份参考：{z['year_cycle']}*")
+    ext_html = _ext_note("📖 给妈妈的延伸 · 生肖典故、诗词与年份", ext_lines)
     return f"""## {z["code"]} · {z["name"]}（{z["emoji"]}）
 
 <div class="enc-card" markdown="1">
@@ -136,32 +170,33 @@ def render_zodiac(z: dict, names: dict[str, str] | None = None) -> str:
   <span class="enc-pill enc-pill-warm">🌈 {z["color_word"]}</span>
 </div>
 
-> **🌏 生肖氛围**：{en["habitat"]}
-> **📜 时代背景**：{en["era_background"]}
-
 - **👶 3 岁指着看**：{z["age3"]}
 - **🤔 4 岁为什么**：{z["age4"]}
 - **🔬 5–6 岁小科学家**：{z["age5"]}
-- **🧠 这是给我的道德启示**：{z["moral_lesson"]}
-- **✨ 哇！冷知识**：{z["fun_fact"]}
-- **🔍 放大镜 3 个特征**：
-{mag_lines}
-- **🎵 诗与生肖**：{en["poem_or_song"]}
+- **🧠 成长启发**：{z["moral_lesson"]}
 - **🎨 亲子手工**：{en["hands_on"]}
-- **👀 同款对照**：{looks_str}
-- **📚 姐妹馆互链**：{en["sister_link"]}
-- **🛡️ 生肖礼仪**：{en["safety_tip"]}
-- *出生年份参考：{z["year_cycle"]}*
 </div>
+{ext_html}
 {qa_html}
 """
 
 
 def render_idiom(s: dict, names: dict[str, str] | None = None) -> str:
     en = template_enrichment(s, "idiom")
-    mag_lines = chr(10).join(f"  - {x}" for x in en.get("magnifier_3", []))
     looks_str = _looks_str(en, names)
     qa_html = _qa_html(en)
+    ext_lines = [
+        f"- **📜 典籍与时代**：{en['era_background']}",
+        "- **🔍 放大镜 3 个看点**：",
+        *[f"    - {x}" for x in en.get("magnifier_3", [])],
+        f"- **🎵 诗与成语**：{en['poem_or_song']}",
+        f"- **🛡️ 使用小提醒**：{en['safety_tip']}",
+        f"- **👀 同款对照**：{looks_str}",
+    ]
+    sister = _clean_sister_link(en.get("sister_link", ""))
+    if sister:
+        ext_lines.append(f"- **📚 姐妹馆互链**：{sister}")
+    ext_html = _ext_note("📖 给妈妈的延伸 · 出处、诗句与对照", ext_lines)
     return f"""## {s["code"]} · {s["idiom"]}（{s["source_dynasty"]}）
 
 <div class="enc-card" markdown="1">
@@ -172,29 +207,32 @@ def render_idiom(s: dict, names: dict[str, str] | None = None) -> str:
   <span class="enc-pill enc-pill-warm">📜 出自{s["source_dynasty"]}</span>
 </div>
 
-> **🌏 成语氛围**：{en["habitat"]}
-> **📜 时代背景**：{en["era_background"]}
-
-- **👶 孩子的画面**：{s["age3_meaning"]}
+- **👶 一句话画面**：{s["age3_meaning"]}
 - **📖 寓言小故事**：{s["fable_story"]}
-- **🧠 道德启示**：{s["moral_lesson"]}
-- **🔍 放大镜 3 个特征**：
-{mag_lines}
-- **🎵 诗与成语**：{en["poem_or_song"]}
+- **🧠 温柔启发**：{s["moral_lesson"]}
 - **🎨 亲子游戏**：{en["hands_on"]}
-- **👀 同款对照**：{looks_str}
-- **📚 姐妹馆互链**：{en["sister_link"]}
-- **🛡️ 成语使用礼仪**：{en["safety_tip"]}
 </div>
+{ext_html}
 {qa_html}
 """
 
 
 def render_myth(m: dict, names: dict[str, str] | None = None) -> str:
     en = template_enrichment(m, "myth")
-    mag_lines = chr(10).join(f"  - {x}" for x in en.get("magnifier_3", []))
     looks_str = _looks_str(en, names)
     qa_html = _qa_html(en)
+    ext_lines = [
+        f"- **📜 典籍与时代**：{en['era_background']}",
+        "- **🔍 放大镜 3 个看点**：",
+        *[f"    - {x}" for x in en.get("magnifier_3", [])],
+        f"- **🎵 诗与神话**：{en['poem_or_song']}",
+        f"- **🛡️ 讲述小提醒**：{en['safety_tip']}",
+        f"- **👀 同款对照**：{looks_str}",
+    ]
+    sister = _clean_sister_link(en.get("sister_link", ""))
+    if sister:
+        ext_lines.append(f"- **📚 姐妹馆互链**：{sister}")
+    ext_html = _ext_note("📖 给妈妈的延伸 · 典籍、诗句与对照", ext_lines)
     return f"""## {m["code"]} · {m["name"]}（{m["source"]}）
 
 <div class="enc-card" markdown="1">
@@ -206,29 +244,32 @@ def render_myth(m: dict, names: dict[str, str] | None = None) -> str:
   <span class="enc-pill">🌈 {m["color_word"]}</span>
 </div>
 
-> **🌏 神话氛围**：{en["habitat"]}
-> **📜 时代背景**：{en["era_background"]}
-
-- **👶 孩子的画面**：{m["age3"]}
+- **👶 一句话画面**：{m["age3"]}
 - **📖 神话小故事**：{m["story"]}
-- **🧠 道德启示**：{m["moral_lesson"]}
-- **🔍 放大镜 3 个特征**：
-{mag_lines}
-- **🎵 诗与神话**：{en["poem_or_song"]}
+- **🧠 温柔启发**：{m["moral_lesson"]}
 - **🎨 亲子游戏**：{en["hands_on"]}
-- **👀 同款对照**：{looks_str}
-- **📚 姐妹馆互链**：{en["sister_link"]}
-- **🛡️ 神话讲述礼仪**：{en["safety_tip"]}
 </div>
+{ext_html}
 {qa_html}
 """
 
 
 def render_history(h: dict, names: dict[str, str] | None = None) -> str:
     en = template_enrichment(h, "history")
-    mag_lines = chr(10).join(f"  - {x}" for x in en.get("magnifier_3", []))
     looks_str = _looks_str(en, names)
     qa_html = _qa_html(en)
+    ext_lines = [
+        f"- **📜 时代背景**：{en['era_background']}",
+        "- **🔍 放大镜 3 个看点**：",
+        *[f"    - {x}" for x in en.get("magnifier_3", [])],
+        f"- **🎵 诗与历史**：{en['poem_or_song']}",
+        f"- **🛡️ 讲述小提醒**：{en['safety_tip']}",
+        f"- **👀 同款对照**：{looks_str}",
+    ]
+    sister = _clean_sister_link(en.get("sister_link", ""))
+    if sister:
+        ext_lines.append(f"- **📚 姐妹馆互链**：{sister}")
+    ext_html = _ext_note("📖 给妈妈的延伸 · 时代背景、诗句与对照", ext_lines)
     return f"""## {h["code"]} · {h["title"]}（{h["era"]}）
 
 <div class="enc-card" markdown="1">
@@ -240,29 +281,32 @@ def render_history(h: dict, names: dict[str, str] | None = None) -> str:
   <span class="enc-pill">🌈 {h["color_word"]}</span>
 </div>
 
-> **🌏 历史氛围**：{en["habitat"]}
-> **📜 时代背景**：{en["era_background"]}
-
-- **👶 孩子的画面**：{h["age3"]}
+- **👶 一句话画面**：{h["age3"]}
 - **📖 历史小故事**：{h["story"]}
-- **🧠 道德启示**：{h["moral_lesson"]}
-- **🔍 放大镜 3 个特征**：
-{mag_lines}
-- **🎵 诗与历史**：{en["poem_or_song"]}
+- **🧠 温柔启发**：{h["moral_lesson"]}
 - **🎨 亲子游戏**：{en["hands_on"]}
-- **👀 同款对照**：{looks_str}
-- **📚 姐妹馆互链**：{en["sister_link"]}
-- **🛡️ 历史讲述礼仪**：{en["safety_tip"]}
 </div>
+{ext_html}
 {qa_html}
 """
 
 
 def render_time_card(t: dict, names: dict[str, str] | None = None) -> str:
     en = template_enrichment(t, "time_card")
-    mag_lines = chr(10).join(f"  - {x}" for x in en.get("magnifier_3", []))
     looks_str = _looks_str(en, names)
     qa_html = _qa_html(en)
+    ext_lines = [
+        f"- **📜 演变背景**：{en['era_background']}",
+        "- **🔍 放大镜 3 个看点**：",
+        *[f"    - {x}" for x in en.get("magnifier_3", [])],
+        f"- **🎵 诗与古今**：{en['poem_or_song']}",
+        f"- **🛡️ 古今文明**：{en['safety_tip']}",
+        f"- **👀 同款对照**：{looks_str}",
+    ]
+    sister = _clean_sister_link(en.get("sister_link", ""))
+    if sister:
+        ext_lines.append(f"- **📚 姐妹馆互链**：{sister}")
+    ext_html = _ext_note("📖 给妈妈的延伸 · 演变背景与古诗", ext_lines)
     return f"""## {t["code"]} · {t["title"]}（{t["flip_label"]}）
 
 <div class="enc-card" markdown="1">
@@ -273,19 +317,11 @@ def render_time_card(t: dict, names: dict[str, str] | None = None) -> str:
   <span class="enc-pill enc-pill-warm">{t["flip_label"].split(" vs ")[1]}</span>
 </div>
 
-> **🌏 时间氛围**：{en["habitat"]}
-> **📜 时代背景**：{en["era_background"]}
-
 {t["description"]}
 
-- **🔍 放大镜 3 个特征**：
-{mag_lines}
-- **🎵 诗与古今**：{en["poem_or_song"]}
 - **🎨 亲子手工**：{en["hands_on"]}
-- **👀 同款对照**：{looks_str}
-- **📚 姐妹馆互链**：{en["sister_link"]}
-- **🛡️ 古今文明**：{en["safety_tip"]}
 </div>
+{ext_html}
 {qa_html}
 """
 
@@ -301,35 +337,35 @@ def _chapter_toc(culture: dict) -> list[tuple[str, str, str, str, int]]:
         (
             "02-festivals-spring.md",
             "CULT-02",
-            "中华节日馆·春夏篇",
+            "中华节日与美食",
             "春夏天节日：春节 · 元宵 · 清明 · 端午 · 立春",
             len(spring_summer),
         ),
         (
             "03-festivals-autumn-winter.md",
             "CULT-03",
-            "中华节日馆·秋冬篇",
+            "中华节日与美食",
             "秋冬天节日：七夕 · 中秋 · 重阳 · 腊八 · 小年 · 除夕 · 冬至",
             len(festivals) - len(spring_summer),
         ),
         (
             "04-festival-foods.md",
             "CULT-04",
-            "中华美食馆",
+            "中华节日与美食",
             "12 个节日的中华美食故事",
             len(festivals),
         ),
         (
             "05-zodiac-stories.md",
             "CULT-05",
-            "中国生肖馆 I",
+            "中国生肖馆",
             "生肖小动物鼠牛虎兔龙蛇的双面故事",
             6,
         ),
         (
             "06-zodiac-stories-2.md",
             "CULT-06",
-            "中国生肖馆 II",
+            "中国生肖馆",
             "生肖小动物马羊猴鸡狗猪的双面故事",
             6,
         ),
@@ -369,15 +405,15 @@ def _chapter_toc(culture: dict) -> list[tuple[str, str, str, str, int]]:
             (
                 "16-time-long-river.md",
                 "CULT-16",
-                "古今对比长廊",
+                "时间长河与节气",
                 "16 张时间长河翻翻卡",
                 len(culture["time_cards"]),
             ),
-            ("17-year-cycle.md", "CULT-17", "岁月轮回馆", "24 节气的小小年华", 24),
+            ("17-year-cycle.md", "CULT-17", "时间长河与节气", "24 节气的小小年华", 24),
             (
                 "18-today-cut.md",
                 "CULT-18",
-                "中华文化小仪式",
+                "时间长河与节气",
                 "每月小种植：节日纪念 · 生肖追踪 · 早安成语",
                 12,
             ),
@@ -508,13 +544,13 @@ def render_outputs() -> dict[Path, str]:
         if not f["name"].startswith(("春节", "元宵", "清明", "端午", "立春"))
     ]
     outputs[BOOK_DIR / "02-festivals-spring.md"] = (
-        "# CULT-02｜中华节日馆·春夏篇｜春节 · 元宵 · 清明 · 端午 · 立春\n\n"
+        "# CULT-02｜中华节日与美食｜春夏节日：春节 · 元宵 · 清明 · 端午 · 立春\n\n"
         f"![中华节日](assets/svg/01-festival-calendar.svg)\n\n"
         f"> 本章收录 **{len(spring_summer)} 个春夏天节日**，与孩子一起：贴对联、看灯笼、缅怀祖先、赛龙舟、吃春卷！\n\n"
         + "\n".join(render_festival(f, names) for f in spring_summer)
     )
     outputs[BOOK_DIR / "03-festivals-autumn-winter.md"] = (
-        "# CULT-03｜中华节日馆·秋冬篇｜七夕 · 中秋 · 重阳 · 腊八 · 小年 · 除夕 · 冬至\n\n"
+        "# CULT-03｜中华节日与美食｜秋冬节日：七夕 · 中秋 · 重阳 · 腊八 · 小年 · 除夕 · 冬至\n\n"
         f"![中华节日](assets/svg/01-festival-calendar.svg)\n\n"
         f"> 本章收录 **{len(autumn_winter)} 个秋冬天节日**，秋：星月相会、重阳爬山；冬：腊月熬粥、冬至饺子、除夕守岁！\n\n"
         + "\n".join(render_festival(f, names) for f in autumn_winter)
@@ -525,13 +561,13 @@ def render_outputs() -> dict[Path, str]:
     z_first = zodiac[:6]
     z_second = zodiac[6:]
     outputs[BOOK_DIR / "05-zodiac-stories.md"] = (
-        "# CULT-05｜中国生肖馆 I｜小动物鼠牛虎兔龙蛇的双面故事\n\n"
+        "# CULT-05｜中国生肖馆｜鼠牛虎兔龙蛇的双面故事\n\n"
         "![12 生肖每一面智慧](assets/svg/02-zodiac-morals.svg)\n\n"
         "> 本章收录 **6 只小动物**（鼠、牛、虎、兔、龙、蛇）的今代双面故事：告诉孩子：「十二生肖教会我们一起成为一个更好的人！」\n\n"
         + "\n".join(render_zodiac(z, names) for z in z_first)
     )
     outputs[BOOK_DIR / "06-zodiac-stories-2.md"] = (
-        "# CULT-06｜中国生肖馆 II｜小动物马羊猴鸡狗猪的双面故事\n\n"
+        "# CULT-06｜中国生肖馆｜马羊猴鸡狗猪的双面故事\n\n"
         "![12 生肖每一面智慧](assets/svg/02-zodiac-morals.svg)\n\n"
         "> 本章收录 **6 只小动物**（马、羊、猴、鸡、狗、猪）的今代双面故事：每 12 年，12 个小动物会再次相遇！\n\n"
         + "\n".join(render_zodiac(z, names) for z in z_second)
@@ -577,7 +613,7 @@ def render_outputs() -> dict[Path, str]:
 
     # 16-17-18 time chapters
     outputs[BOOK_DIR / "16-time-long-river.md"] = (
-        "# CULT-16｜古今对比长廊｜16 张时间长河翻翻卡\n\n"
+        "# CULT-16｜时间长河与节气｜古今对比长廊：16 张时间翻翻卡\n\n"
         "![古今对比长廊](assets/svg/06-time-long-river.svg)\n\n"
         "> 本章收录 **16 张古今对比翻翻卡**（纸 vs 屏、书信 vs 短信、毛笔 vs 键盘），让孩子在手掌上比较古今！\n\n"
         + "\n".join(render_time_card(t, names) for t in time_cards)

@@ -585,7 +585,7 @@ def render_ch04_foods(festivals: list[dict]) -> str:
         )
 
     return (
-        "# CULT-04｜中华美食馆｜12 个传统节日的味道故事与亲子厨房\n\n"
+        "# CULT-04｜中华节日与美食｜12 个传统节日的味道故事与亲子厨房\n\n"
         "![中华美食故事](assets/svg/05-chinese-food-story.svg)\n\n"
         "> 每一道中国节日美食，都是端上餐桌的活历史。本章完整收录 **全部 12 个传统节日的代表食物**——讲清背后典故、对比大江南北的风味差异，并标出 3–6 岁孩子零明火就能亲手参与的「小小厨师步」。\n\n"
         "## 一、12 个传统节日美食与典故总览\n\n"
@@ -607,7 +607,7 @@ def render_ch17_solar_terms() -> str:
         ("冬", "❄️ 冬季六节气（立冬 → 大寒）：瑞雪藏暖，喜迎新春"),
     ]
     blocks = [
-        "# CULT-17｜岁月轮回馆｜24 节气完整物候卡与农历奥秘",
+        "# CULT-17｜时间长河与节气｜24 节气完整物候卡与农历奥秘",
         "",
         "![中国式的一年](assets/svg/04-chinese-year-circle.svg)",
         "",
@@ -671,7 +671,7 @@ def render_ch18_rituals() -> str:
 </div>"""
         for m in MONTHLY_RITUALS_12
     )
-    return f"""# CULT-18｜中华文化小仪式｜一年 12 个月的温柔家庭传承
+    return f"""# CULT-18｜时间长河与节气｜一年 12 个月的温柔家庭传承
 
 ![中国式的一年](assets/svg/04-chinese-year-circle.svg)
 

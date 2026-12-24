@@ -1,4 +1,4 @@
-# CULT-18｜中华文化小仪式｜一年 12 个月的温柔家庭传承
+# CULT-18｜时间长河与节气｜一年 12 个月的温柔家庭传承
 
 ![中国式的一年](assets/svg/04-chinese-year-circle.svg)
 
