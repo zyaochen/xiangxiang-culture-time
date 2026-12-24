@@ -4,13 +4,20 @@
       <stop offset="0%" stop-color="#ECFDF5"/>
       <stop offset="100%" stop-color="#C7F4DE"/>
     </linearGradient>
+    <radialGradient id="sunGlow" cx="18%" cy="16%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="#1F6E4A" stroke-width="2" stroke-opacity="0.45"/>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="#1F6E4A" stroke-width="1.8" stroke-opacity="0.48"/>
+  <rect x="4" y="4" width="432" height="242" rx="19" fill="url(#sunGlow)"/>
+  <rect x="10" y="10" width="420" height="230" rx="15" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.62"/>
   <path d="M44,186 Q150,145 270,174 T396,162 L396,208 L44,208 Z" fill="#86EFAC" opacity="0.55"/><path d="M62,40 Q88,92 72,155" fill="none" stroke="#15803D" stroke-width="3"/><ellipse cx="78" cy="82" rx="10" ry="4" transform="rotate(-25 78 82)" fill="#22C55E"/><ellipse cx="80" cy="112" rx="10" ry="4" transform="rotate(20 80 112)" fill="#22C55E"/><polygon points="344,54 370,80 344,106 318,80" fill="#FB923C" stroke="#C2410C" stroke-width="2"/><path d="M344,106 Q334,132 350,152" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-dasharray="4 3"/><circle cx="220" cy="116" r="44" fill="#FFFDF8" stroke="#1F6E4A" stroke-width="2.5"/>
   <text x="220" y="131" text-anchor="middle" font-size="44" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">🌸</text>
   <rect x="18" y="16" width="128" height="26" rx="13" fill="#FFFDF8" stroke="#1F6E4A" stroke-width="1.3"/>
   <text x="82" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1F6E4A" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">📅 公历 4 月 4 日或 5 日</text>
-  <rect x="16" y="182" width="408" height="52" rx="12" fill="#FFFDF8" fill-opacity="0.92" stroke="#1F6E4A" stroke-width="1.2" stroke-opacity="0.35"/>
+  <rect x="18" y="184" width="408" height="52" rx="12" fill="#1F6E4A" opacity="0.1"/>
+  <rect x="16" y="182" width="408" height="52" rx="12" fill="#FFFDF8" fill-opacity="0.95" stroke="#1F6E4A" stroke-width="1.2" stroke-opacity="0.38"/>
   <text x="220" y="204" text-anchor="middle" font-size="16" font-weight="800" fill="#2B2D3C" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">清明节</text>
   <text x="220" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5D6475" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">🍽️ 节令味：青团（青色糯米团）、清明馃</text>
 </svg>

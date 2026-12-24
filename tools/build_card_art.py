@@ -154,13 +154,20 @@ def render_festival_svg(f: dict) -> str:
       <stop offset="0%" stop-color="{bg}"/>
       <stop offset="100%" stop-color="{band}"/>
     </linearGradient>
+    <radialGradient id="sunGlow" cx="18%" cy="16%" r="68%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="{accent}" stroke-width="2" stroke-opacity="0.45"/>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#bg)" stroke="{accent}" stroke-width="1.8" stroke-opacity="0.48"/>
+  <rect x="4" y="4" width="432" height="242" rx="19" fill="url(#sunGlow)"/>
+  <rect x="10" y="10" width="420" height="230" rx="15" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.62"/>
   {scene}
   <text x="220" y="131" text-anchor="middle" font-size="44" font-family={FONT!r}>{emoji}</text>
   <rect x="18" y="16" width="128" height="26" rx="13" fill="#FFFDF8" stroke="{accent}" stroke-width="1.3"/>
   <text x="82" y="33" text-anchor="middle" font-size="11.5" font-weight="700" fill="{accent}" font-family={FONT!r}>📅 {lunar}</text>
-  <rect x="16" y="182" width="408" height="52" rx="12" fill="#FFFDF8" fill-opacity="0.92" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.35"/>
+  <rect x="18" y="184" width="408" height="52" rx="12" fill="{accent}" opacity="0.1"/>
+  <rect x="16" y="182" width="408" height="52" rx="12" fill="#FFFDF8" fill-opacity="0.95" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.38"/>
   <text x="220" y="204" text-anchor="middle" font-size="16" font-weight="800" fill="#2B2D3C" font-family={FONT!r}>{title}</text>
   <text x="220" y="224" text-anchor="middle" font-size="11.5" font-weight="600" fill="#5D6475" font-family={FONT!r}>🍽️ 节令味：{food}</text>
 </svg>
@@ -175,15 +182,25 @@ def render_zodiac_svg(z: dict) -> str:
     emoji = escape(z["emoji"])
     years = escape(z["year_cycle"][:26])
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="{name}">
-  <rect x="3" y="3" width="434" height="244" rx="20" fill="{tint}" stroke="{accent}" stroke-width="2" stroke-opacity="0.5"/>
-  <circle cx="220" cy="108" r="68" fill="#FFFDF8" stroke="{accent}" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <defs>
+    <radialGradient id="zodiacGlow" cx="24%" cy="18%" r="76%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="{tint}" stroke="{accent}" stroke-width="1.8" stroke-opacity="0.5"/>
+  <rect x="4" y="4" width="432" height="242" rx="19" fill="url(#zodiacGlow)"/>
+  <rect x="10" y="10" width="420" height="230" rx="15" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.65"/>
+  <ellipse cx="220" cy="176" rx="52" ry="7" fill="{accent}" opacity="0.13"/>
+  <circle cx="220" cy="108" r="68" fill="#FFFDF8" stroke="{accent}" stroke-width="2.4" stroke-dasharray="6 4"/>
   <circle cx="220" cy="108" r="56" fill="{tint}" stroke="{accent}" stroke-width="1.8"/>
   <text x="220" y="126" text-anchor="middle" font-size="52" font-family={FONT!r}>{emoji}</text>
   <rect x="24" y="22" width="44" height="44" rx="10" fill="{accent}"/>
   <text x="46" y="51" text-anchor="middle" font-size="22" font-weight="800" fill="#FFFDF8" font-family={FONT!r}>{branch}</text>
   <rect x="310" y="24" width="106" height="28" rx="14" fill="#FFFDF8" stroke="{accent}" stroke-width="1.4"/>
   <text x="363" y="42" text-anchor="middle" font-size="11.5" font-weight="700" fill="{accent}" font-family={FONT!r}>{traits}</text>
-  <rect x="18" y="182" width="404" height="52" rx="12" fill="#FFFDF8" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.35"/>
+  <rect x="20" y="184" width="404" height="52" rx="12" fill="{accent}" opacity="0.1"/>
+  <rect x="18" y="182" width="404" height="52" rx="12" fill="#FFFDF8" stroke="{accent}" stroke-width="1.2" stroke-opacity="0.38"/>
   <text x="220" y="204" text-anchor="middle" font-size="16" font-weight="800" fill="#2B2D3C" font-family={FONT!r}>十二生肖 · {name}</text>
   <text x="220" y="224" text-anchor="middle" font-size="11" font-weight="600" fill="#5D6475" font-family={FONT!r}>🗓️ {years}</text>
 </svg>
@@ -196,15 +213,25 @@ def render_idiom_svg(s: dict) -> str:
     src = escape(s["source_dynasty"][:24])
     moral = escape(_clip(s["age3_meaning"], 26))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 250" width="440" height="250" role="img" aria-label="{idiom}">
-  <rect x="3" y="3" width="434" height="244" rx="20" fill="#FAF3E3" stroke="#C8A97E" stroke-width="2"/>
-  <!-- Scroll rollers -->
-  <rect x="18" y="20" width="16" height="210" rx="6" fill="#92400E" stroke="#78350F" stroke-width="1.5"/>
-  <rect x="406" y="20" width="16" height="210" rx="6" fill="#92400E" stroke="#78350F" stroke-width="1.5"/>
-  <rect x="34" y="28" width="372" height="194" rx="8" fill="#FFFDF8" stroke="#E6D5B8" stroke-width="1.5"/>
+  <defs>
+    <linearGradient id="scrollWood" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B46224"/><stop offset="50%" stop-color="#8A3E12"/><stop offset="100%" stop-color="#6B2F0C"/>
+    </linearGradient>
+    <radialGradient id="scrollPaper" cx="25%" cy="20%" r="80%">
+      <stop offset="0%" stop-color="#FFFDF8"/><stop offset="100%" stop-color="#F7EEDB"/>
+    </radialGradient>
+  </defs>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="#FAF3E3" stroke="#C8A97E" stroke-width="1.8"/>
+  <!-- Scroll rollers with wood sheen -->
+  <rect x="18" y="20" width="16" height="210" rx="6" fill="url(#scrollWood)" stroke="#6B2F0C" stroke-width="1.4"/>
+  <rect x="406" y="20" width="16" height="210" rx="6" fill="url(#scrollWood)" stroke="#6B2F0C" stroke-width="1.4"/>
+  <rect x="36" y="31" width="372" height="194" rx="8" fill="#8A5A2B" opacity="0.1"/>
+  <rect x="34" y="28" width="372" height="194" rx="8" fill="url(#scrollPaper)" stroke="#DFC9A4" stroke-width="1.5"/>
   <!-- Subtle ink mountains -->
-  <path d="M36,184 Q120,126 210,164 T404,142 L404,220 L36,220 Z" fill="#EFE4CE" opacity="0.55"/>
+  <path d="M36,184 Q120,126 210,164 T404,142 L404,220 L36,220 Z" fill="#EFE4CE" opacity="0.58"/>
   <!-- Red seal stamp -->
   <rect x="352" y="42" width="34" height="34" rx="6" fill="#C23616"/>
+  <rect x="354" y="44" width="30" height="30" rx="4.5" fill="none" stroke="#FDE2D8" stroke-width="1" opacity="0.65"/>
   <text x="369" y="65" text-anchor="middle" font-size="18" font-weight="800" fill="#FFFDF8" font-family={FONT!r}>典</text>
   <!-- Center emblem & title -->
   <circle cx="116" cy="112" r="40" fill="#FFF4E6" stroke="#C23616" stroke-width="2"/>
@@ -255,8 +282,14 @@ def render_myth_svg(m: dict) -> str:
       <stop offset="0%" stop-color="#EEF2FF"/>
       <stop offset="100%" stop-color="#FDF4FF"/>
     </linearGradient>
+    <radialGradient id="mythGlow" cx="20%" cy="16%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#mythSky)" stroke="#7C5DBA" stroke-width="2" stroke-opacity="0.55"/>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#mythSky)" stroke="#7C5DBA" stroke-width="1.8" stroke-opacity="0.52"/>
+  <rect x="4" y="4" width="432" height="242" rx="19" fill="url(#mythGlow)"/>
+  <rect x="10" y="10" width="420" height="230" rx="15" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.65"/>
   <!-- Cloud sea -->
   <path d="M20,168 Q90,140 160,164 T300,158 T420,166 L420,210 L20,210 Z" fill="#C7D2FE" opacity="0.5"/>
   <circle cx="352" cy="58" r="26" fill="#FDE68A" opacity="0.9"/>
@@ -288,8 +321,14 @@ def render_history_svg(h: dict) -> str:
       <stop offset="0%" stop-color="#FFF8E7"/>
       <stop offset="100%" stop-color="#FDE8C8"/>
     </linearGradient>
+    <radialGradient id="histGlow" cx="20%" cy="16%" r="72%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#histPaper)" stroke="#B45309" stroke-width="2" stroke-opacity="0.55"/>
+  <rect x="3" y="3" width="434" height="244" rx="20" fill="url(#histPaper)" stroke="#B45309" stroke-width="1.8" stroke-opacity="0.52"/>
+  <rect x="4" y="4" width="432" height="242" rx="19" fill="url(#histGlow)"/>
+  <rect x="10" y="10" width="420" height="230" rx="15" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-opacity="0.65"/>
   <!-- Bamboo slips & ink hill -->
   <path d="M24,168 Q110,136 196,160 T416,150 L416,210 L24,210 Z" fill="#FDE68A" opacity="0.45"/>
   <g stroke="#B45309" stroke-width="1.4" opacity="0.45">
