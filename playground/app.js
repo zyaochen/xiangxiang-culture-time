@@ -719,7 +719,18 @@
         </div>`
       : "";
 
-    document.getElementById("modal-body").innerHTML = bodyHtml + deepHtml + magHtml + moreHtml + qaHtml + `
+    const retellHtml = ["idiom", "myth", "history", "festival", "zodiac"].includes(kind)
+      ? `<div class="info-tile" style="margin-top:0.65rem;background:#f0fdf4;border:1.5px dashed #16a34a;">
+          <strong>🗣️ 3 步复述练表达（爸妈带孩子把「听故事」变成「讲故事」）</strong>
+          <ol style="margin:0.35rem 0 0 1.1rem;padding:0;font-size:0.84rem;line-height:1.6;">
+            <li><b>🌱 小班一句话</b>：这个故事的主角是谁？最可爱/最厉害的是哪一幕？</li>
+            <li><b>🌼 中班说因果</b>：它遇到了什么难题？后来用了什么办法解决的？</li>
+            <li><b>🚀 大班当小老师</b>：请想想合上屏幕，把这个故事完整讲给爸爸或爷爷奶奶听！</li>
+          </ol>
+        </div>`
+      : "";
+
+    document.getElementById("modal-body").innerHTML = bodyHtml + deepHtml + magHtml + moreHtml + qaHtml + retellHtml + `
       <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem;">
         <button class="primary-btn" id="btn-toggle-fav" type="button">${
           kind === "festival"
