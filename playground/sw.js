@@ -1,6 +1,6 @@
 /* Dual-cache Service Worker for 想想的中国文化与时间长河馆
    SHELL_CACHE refreshes on deploy; MEDIA_CACHE persists downloaded SVGs/cards/audio across updates. */
-const SHELL_CACHE = "xiangxiang-culture-time-shell-v10";
+const SHELL_CACHE = "xiangxiang-culture-time-shell-v11";
 const MEDIA_CACHE = "xiangxiang-culture-time-media-v2";
 
 const CORE_ASSETS = [
