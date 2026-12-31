@@ -23,7 +23,7 @@
   const H_BY_ID = Object.fromEntries(HISTORY.map((h) => [h.id, h]));
   const GROUP_IDS = Object.fromEntries(IDIOM_GROUPS.map((g) => [g.key, g.ids]));
 
-  const SHELL_CACHE = "xiangxiang-culture-time-shell-v7";
+  const SHELL_CACHE = "xiangxiang-culture-time-shell-v8";
   const MEDIA_CACHE = "xiangxiang-culture-time-media-v1";
   const PROFILE_KEY = "xiangxiang_culture_time_profile_v1";
 
@@ -1182,6 +1182,7 @@
       tip: "抱想想看看窗外远处 20 秒，或用 A4 打印纸卡离屏玩成语和生肖吧。",
     });
     window.XXCore.initKidMode({ container: document.querySelector(".topbar-actions") });
+    window.XXCore.initMinimalChrome({ slug: "culture-time", primaryTabs: ["festivals", "zodiac", "idioms", "quiz"] });
     const dl = window.XXCore.parseDeepLink();
     if (dl.tab && document.querySelector(`.tab-btn[data-tab="${dl.tab}"]`)) {
       activateTab(dl.tab);
