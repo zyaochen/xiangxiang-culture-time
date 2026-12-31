@@ -1,6 +1,6 @@
 /* Dual-cache Service Worker for 想想的中国文化与时间长河馆
    SHELL_CACHE refreshes on deploy; MEDIA_CACHE persists downloaded SVGs/cards/audio across updates. */
-const SHELL_CACHE = "xiangxiang-culture-time-shell-v7";
+const SHELL_CACHE = "xiangxiang-culture-time-shell-v8";
 const MEDIA_CACHE = "xiangxiang-culture-time-media-v1";
 
 const CORE_ASSETS = [
@@ -54,6 +54,8 @@ self.addEventListener("fetch", (event) => {
     url.pathname.includes("/assets/photos/") ||
     url.pathname.includes("/assets/icons/") ||
     url.pathname.includes("/playground/audio/") ||
+    url.pathname.includes("/audio/") ||
+    url.pathname.includes("/chunks/") ||
     url.pathname.includes("/assets/audio/");
 
   if (isMedia) {
