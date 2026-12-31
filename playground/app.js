@@ -23,7 +23,7 @@
   const H_BY_ID = Object.fromEntries(HISTORY.map((h) => [h.id, h]));
   const GROUP_IDS = Object.fromEntries(IDIOM_GROUPS.map((g) => [g.key, g.ids]));
 
-  const SHELL_CACHE = "xiangxiang-culture-time-shell-v13";
+  const SHELL_CACHE = "xiangxiang-culture-time-shell-v14";
   const MEDIA_CACHE = "xiangxiang-culture-time-media-v2";
   const PROFILE_KEY = "xiangxiang_culture_time_profile_v1";
 
