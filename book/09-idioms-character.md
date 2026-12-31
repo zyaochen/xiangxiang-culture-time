@@ -7,7 +7,7 @@
 ## I25 · 孔融让梨（南朝宋 · 《后汉书·孔融传》注）
 
 <div class="enc-card" markdown="1">
-![孔融让梨](assets/cards/idiom-rangli.svg)
+![孔融让梨](assets/cards/idiom-rangli.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🍐</span>
@@ -40,7 +40,7 @@
 ## I26 · 指鹿为马（西汉 · 《史记·秦始皇本纪》）
 
 <div class="enc-card" markdown="1">
-![指鹿为马](assets/cards/idiom-shulujx.svg)
+![指鹿为马](assets/cards/idiom-shulujx.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🦌</span>
@@ -73,7 +73,7 @@
 ## I27 · 掩耳盗铃（战国 · 《吕氏春秋·自知》）
 
 <div class="enc-card" markdown="1">
-![掩耳盗铃](assets/cards/idiom-quanludi.svg)
+![掩耳盗铃](assets/cards/idiom-quanludi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">👂</span>
@@ -106,7 +106,7 @@
 ## I28 · 三人成虎（战国 · 《战国策·魏策》）
 
 <div class="enc-card" markdown="1">
-![三人成虎](assets/cards/idiom-shenjdeng.svg)
+![三人成虎](assets/cards/idiom-shenjdeng.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">👂</span>
@@ -139,7 +139,7 @@
 ## I29 · 班门弄斧（明代 · 《梅之焕题李白墓诗》等典籍）
 
 <div class="enc-card" markdown="1">
-![班门弄斧](assets/cards/idiom-banjhan.svg)
+![班门弄斧](assets/cards/idiom-banjhan.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">👟</span>
@@ -172,7 +172,7 @@
 ## I30 · 狗尾续貂（唐代 · 《晋书·赵王伦传》）
 
 <div class="enc-card" markdown="1">
-![狗尾续貂](assets/cards/idiom-gourohudan.svg)
+![狗尾续貂](assets/cards/idiom-gourohudan.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐶</span>
@@ -205,7 +205,7 @@
 ## I31 · 沐猴而冠（西汉 · 《史记·项羽本纪》）
 
 <div class="enc-card" markdown="1">
-![沐猴而冠](assets/cards/idiom-muhuan.svg)
+![沐猴而冠](assets/cards/idiom-muhuan.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐵</span>
@@ -238,7 +238,7 @@
 ## I32 · 厚此薄彼（战国 · 《墨子·兼爱》等典籍）
 
 <div class="enc-card" markdown="1">
-![厚此薄彼](assets/cards/idiom-houshi.svg)
+![厚此薄彼](assets/cards/idiom-houshi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🏔️</span>
@@ -271,7 +271,7 @@
 ## I33 · 自相矛盾（战国 · 《韩非子·难一》）
 
 <div class="enc-card" markdown="1">
-![自相矛盾](assets/cards/idiom-zixiangmaodun.svg)
+![自相矛盾](assets/cards/idiom-zixiangmaodun.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🛡️</span>
@@ -304,7 +304,7 @@
 ## I34 · 买椟还珠（战国 · 《韩非子·外储说左上》）
 
 <div class="enc-card" markdown="1">
-![买椟还珠](assets/cards/idiom-maiduhuanzhu.svg)
+![买椟还珠](assets/cards/idiom-maiduhuanzhu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">📦</span>
@@ -337,7 +337,7 @@
 ## I35 · 滥竽充数（战国 · 《韩非子·内储说上》）
 
 <div class="enc-card" markdown="1">
-![滥竽充数](assets/cards/idiom-lanyu.svg)
+![滥竽充数](assets/cards/idiom-lanyu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🎺</span>
@@ -370,7 +370,7 @@
 ## I36 · 郑人买履（战国 · 《韩非子·外储说左上》）
 
 <div class="enc-card" markdown="1">
-![郑人买履](assets/cards/idiom-zhengren.svg)
+![郑人买履](assets/cards/idiom-zhengren.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">👟</span>

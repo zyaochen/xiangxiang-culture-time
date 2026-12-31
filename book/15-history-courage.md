@@ -7,7 +7,7 @@
 ## H11 · 毕昇活字印刷（北宋 · 《梦溪笔谈》）
 
 <div class="enc-card" markdown="1">
-![毕昇活字印刷](assets/cards/history-bisheng.svg)
+![毕昇活字印刷](assets/cards/history-bisheng.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🔤</span>
@@ -41,7 +41,7 @@
 ## H12 · 李时珍著本草（明 · 《明史·李时珍传》）
 
 <div class="enc-card" markdown="1">
-![李时珍著本草](assets/cards/history-lishizhen.svg)
+![李时珍著本草](assets/cards/history-lishizhen.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🌱</span>
@@ -75,7 +75,7 @@
 ## H13 · 张骞出使西域（西汉 · 《汉书·张骞传》）
 
 <div class="enc-card" markdown="1">
-![张骞出使西域](assets/cards/history-zhangqian.svg)
+![张骞出使西域](assets/cards/history-zhangqian.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐫</span>
@@ -109,7 +109,7 @@
 ## H14 · 苏武牧羊（西汉 · 《汉书·苏武传》）
 
 <div class="enc-card" markdown="1">
-![苏武牧羊](assets/cards/history-suwu.svg)
+![苏武牧羊](assets/cards/history-suwu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐑</span>
@@ -143,7 +143,7 @@
 ## H15 · 晏子使楚（春秋 · 《晏子春秋》）
 
 <div class="enc-card" markdown="1">
-![晏子使楚](assets/cards/history-yanzi.svg)
+![晏子使楚](assets/cards/history-yanzi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🚪</span>
@@ -177,7 +177,7 @@
 ## H16 · 商鞅立木取信（战国 · 《史记·商君列传》）
 
 <div class="enc-card" markdown="1">
-![商鞅立木取信](assets/cards/history-shangyang.svg)
+![商鞅立木取信](assets/cards/history-shangyang.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🌲</span>
@@ -211,7 +211,7 @@
 ## H17 · 花木兰从军（南北朝 · 《木兰诗》）
 
 <div class="enc-card" markdown="1">
-![花木兰从军](assets/cards/history-mulan.svg)
+![花木兰从军](assets/cards/history-mulan.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🏇</span>
@@ -245,7 +245,7 @@
 ## H18 · 岳飞精忠报国（南宋 · 《宋史·岳飞传》）
 
 <div class="enc-card" markdown="1">
-![岳飞精忠报国](assets/cards/history-yuefei.svg)
+![岳飞精忠报国](assets/cards/history-yuefei.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🛡️</span>
@@ -279,7 +279,7 @@
 ## H19 · 郑和下西洋（明 · 《明史·郑和传》）
 
 <div class="enc-card" markdown="1">
-![郑和下西洋](assets/cards/history-zhenghe.svg)
+![郑和下西洋](assets/cards/history-zhenghe.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">⛵</span>
@@ -313,7 +313,7 @@
 ## H20 · 玄奘西行取经（唐 · 《大唐西域记》）
 
 <div class="enc-card" markdown="1">
-![玄奘西行取经](assets/cards/history-xuanzang.svg)
+![玄奘西行取经](assets/cards/history-xuanzang.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">📜</span>

@@ -637,6 +637,8 @@ def render_ch17_solar_terms() -> str:
                     f"### {t['index']} · {t['name']}（{t['pinyin']} · {t['date']}）",
                     "",
                     '<div class="enc-card" markdown="1">',
+                    f"![{t['name']}](assets/cards/solar-{t['id']}.webp)",
+                    "",
                     '<div class="enc-meta">',
                     f'  <span class="enc-pill">{t["emoji"]} {t["season"]}季</span>',
                     f'  <span class="enc-pill enc-pill-warm">📅 公历 {t["date"]}</span>',

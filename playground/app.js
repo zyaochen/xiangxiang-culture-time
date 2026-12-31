@@ -23,8 +23,8 @@
   const H_BY_ID = Object.fromEntries(HISTORY.map((h) => [h.id, h]));
   const GROUP_IDS = Object.fromEntries(IDIOM_GROUPS.map((g) => [g.key, g.ids]));
 
-  const SHELL_CACHE = "xiangxiang-culture-time-shell-v9";
-  const MEDIA_CACHE = "xiangxiang-culture-time-media-v1";
+  const SHELL_CACHE = "xiangxiang-culture-time-shell-v10";
+  const MEDIA_CACHE = "xiangxiang-culture-time-media-v2";
   const PROFILE_KEY = "xiangxiang_culture_time_profile_v1";
 
   function loadProfile() {
@@ -327,7 +327,7 @@
       .map((f) => `
       <button class="entry-card" data-fid="${f.id}" type="button">
         <div class="entry-thumb-wrap" style="padding:0;overflow:hidden;background:var(--surface-soft);">
-          ${f.card_svg ? `<img src="${f.card_svg}" alt="${f.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.2rem;">${f.emoji}</span>`}
+          ${f.card_svg ? `<img src="${f.card_svg}" alt="${f.name}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#ffffff;display:block;">` : `<span style="font-size:3.2rem;">${f.emoji}</span>`}
           ${profile.festival_fav[f.id] ? '<span class="stamp-badge">⭐ 收藏</span>' : ""}
           <span class="code-badge">${f.code}</span>
         </div>
@@ -368,7 +368,7 @@
       .map((z) => `
       <button class="entry-card" data-zid="${z.id}" type="button">
         <div class="entry-thumb-wrap" style="padding:0;overflow:hidden;background:var(--surface-soft);">
-          ${z.card_svg ? `<img src="${z.card_svg}" alt="${z.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.2rem;">${z.emoji}</span>`}
+          ${z.card_svg ? `<img src="${z.card_svg}" alt="${z.name}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#ffffff;display:block;">` : `<span style="font-size:3.2rem;">${z.emoji}</span>`}
           ${profile.zodiac_fav[z.id] ? '<span class="stamp-badge">💖 我的属相</span>' : ""}
           <span class="code-badge">${z.code}</span>
         </div>
@@ -435,7 +435,7 @@
       .map((s) => `
       <button class="entry-card" data-iid="${s.id}" type="button">
         <div class="entry-thumb-wrap" style="padding:0;overflow:hidden;background:var(--surface-soft);">
-          ${s.card_svg ? `<img src="${s.card_svg}" alt="${s.idiom}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.2rem;">${s.emoji}</span>`}
+          ${s.card_svg ? `<img src="${s.card_svg}" alt="${s.idiom}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#ffffff;display:block;">` : `<span style="font-size:3.2rem;">${s.emoji}</span>`}
           ${profile.idiom_fav[s.id] ? '<span class="stamp-badge">⭐ 收藏</span>' : ""}
           <span class="code-badge">${s.code}</span>
         </div>
@@ -500,7 +500,7 @@
       .map((m) => `
       <button class="entry-card" data-mid="${m.id}" type="button">
         <div class="entry-thumb-wrap" style="padding:0;overflow:hidden;background:var(--surface-soft);">
-          ${m.card_svg ? `<img src="${m.card_svg}" alt="${m.name}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.2rem;">${m.emoji}</span>`}
+          ${m.card_svg ? `<img src="${m.card_svg}" alt="${m.name}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#ffffff;display:block;">` : `<span style="font-size:3.2rem;">${m.emoji}</span>`}
           ${profile.myth_fav[m.id] ? '<span class="stamp-badge">⭐ 收藏</span>' : ""}
           <span class="code-badge">${m.code}</span>
         </div>
@@ -565,7 +565,7 @@
       .map((h) => `
       <button class="entry-card" data-hid="${h.id}" type="button">
         <div class="entry-thumb-wrap" style="padding:0;overflow:hidden;background:var(--surface-soft);">
-          ${h.card_svg ? `<img src="${h.card_svg}" alt="${h.title}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<span style="font-size:3.2rem;">${h.emoji}</span>`}
+          ${h.card_svg ? `<img src="${h.card_svg}" alt="${h.title}" loading="lazy" style="width:100%;height:100%;object-fit:contain;background:#ffffff;display:block;">` : `<span style="font-size:3.2rem;">${h.emoji}</span>`}
           ${profile.history_fav[h.id] ? '<span class="stamp-badge">⭐ 收藏</span>' : ""}
           <span class="code-badge">${h.code}</span>
         </div>
@@ -612,6 +612,7 @@
       .map((t) => {
         const isNow = curTerm && t.id === curTerm.id;
         return `<article class="entry-card" data-solar-id="${t.id}" style="text-align:left;cursor:pointer;${isNow ? "border:2px solid var(--accent);" : ""}">
+          ${t.card_svg ? `<div class="entry-thumb" style="background:#ffffff;"><img src="${t.card_svg}" alt="${t.name}" loading="lazy" style="width:100%;height:100%;object-fit:contain;display:block;"></div>` : ""}
           <div class="entry-body">
             <div class="entry-title-row">
               <div class="entry-name">${t.emoji} ${t.index} · ${t.name} <span style="font-size:0.78rem;color:var(--muted);font-weight:600;">${t.pinyin}</span></div>

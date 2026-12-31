@@ -7,7 +7,7 @@
 ## Z07 · 马（疾勇雄健的东风之龙）（🐴）
 
 <div class="enc-card" markdown="1">
-![马（疾勇雄健的东风之龙）](assets/cards/zodiac-horse.svg)
+![马（疾勇雄健的东风之龙）](assets/cards/zodiac-horse.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐴</span>
@@ -44,7 +44,7 @@
 ## Z08 · 羊（温柔团结的小和事）（🐑）
 
 <div class="enc-card" markdown="1">
-![羊（温柔团结的小和事）](assets/cards/zodiac-ram.svg)
+![羊（温柔团结的小和事）](assets/cards/zodiac-ram.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐑</span>
@@ -81,7 +81,7 @@
 ## Z09 · 猴（聪明灵活的小嬉戏）（🐵）
 
 <div class="enc-card" markdown="1">
-![猴（聪明灵活的小嬉戏）](assets/cards/zodiac-monkey.svg)
+![猴（聪明灵活的小嬉戏）](assets/cards/zodiac-monkey.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐵</span>
@@ -118,7 +118,7 @@
 ## Z10 · 鸡（认真负责的小歌王）（🐔）
 
 <div class="enc-card" markdown="1">
-![鸡（认真负责的小歌王）](assets/cards/zodiac-rooster.svg)
+![鸡（认真负责的小歌王）](assets/cards/zodiac-rooster.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐔</span>
@@ -155,7 +155,7 @@
 ## Z11 · 狗（忠心温顺的小守护）（🐶）
 
 <div class="enc-card" markdown="1">
-![狗（忠心温顺的小守护）](assets/cards/zodiac-dog.svg)
+![狗（忠心温顺的小守护）](assets/cards/zodiac-dog.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐶</span>
@@ -192,7 +192,7 @@
 ## Z12 · 猪（憨态富贵的小满足）（🐷）
 
 <div class="enc-card" markdown="1">
-![猪（憨态富贵的小满足）](assets/cards/zodiac-pig.svg)
+![猪（憨态富贵的小满足）](assets/cards/zodiac-pig.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐷</span>

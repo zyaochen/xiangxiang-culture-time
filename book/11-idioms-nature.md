@@ -7,7 +7,7 @@
 ## I49 · 狐假虎威（战国 · 《战国策·楚策一》）
 
 <div class="enc-card" markdown="1">
-![狐假虎威](assets/cards/idiom-hujiahuwei.svg)
+![狐假虎威](assets/cards/idiom-hujiahuwei.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🦊</span>
@@ -40,7 +40,7 @@
 ## I50 · 惊弓之鸟（战国 · 《战国策·楚策四》）
 
 <div class="enc-card" markdown="1">
-![惊弓之鸟](assets/cards/idiom-jinggong.svg)
+![惊弓之鸟](assets/cards/idiom-jinggong.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐦</span>
@@ -73,7 +73,7 @@
 ## I51 · 朝三暮四（战国 · 《庄子·齐物论》）
 
 <div class="enc-card" markdown="1">
-![朝三暮四](assets/cards/idiom-zhaosansi.svg)
+![朝三暮四](assets/cards/idiom-zhaosansi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐒</span>
@@ -106,7 +106,7 @@
 ## I52 · 鹬蚌相争（战国 · 《战国策·燕策二》）
 
 <div class="enc-card" markdown="1">
-![鹬蚌相争](assets/cards/idiom-yubang.svg)
+![鹬蚌相争](assets/cards/idiom-yubang.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐚</span>
@@ -139,7 +139,7 @@
 ## I53 · 螳螂捕蝉（西汉 · 《说苑·正谏》）
 
 <div class="enc-card" markdown="1">
-![螳螂捕蝉](assets/cards/idiom-tanglang.svg)
+![螳螂捕蝉](assets/cards/idiom-tanglang.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🦗</span>
@@ -172,7 +172,7 @@
 ## I54 · 鹤立鸡群（南朝宋 · 《世说新语·容止》）
 
 <div class="enc-card" markdown="1">
-![鹤立鸡群](assets/cards/idiom-helijiqun.svg)
+![鹤立鸡群](assets/cards/idiom-helijiqun.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🦩</span>
@@ -205,7 +205,7 @@
 ## I55 · 黔驴技穷（唐代 · 柳宗元《三戒·黔之驴》）
 
 <div class="enc-card" markdown="1">
-![黔驴技穷](assets/cards/idiom-qianlv.svg)
+![黔驴技穷](assets/cards/idiom-qianlv.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐴</span>
@@ -238,7 +238,7 @@
 ## I56 · 望洋兴叹（战国 · 《庄子·秋水》）
 
 <div class="enc-card" markdown="1">
-![望洋兴叹](assets/cards/idiom-wangyang.svg)
+![望洋兴叹](assets/cards/idiom-wangyang.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🌊</span>
@@ -271,7 +271,7 @@
 ## I57 · 东施效颦（战国 · 《庄子·天运》）
 
 <div class="enc-card" markdown="1">
-![东施效颦](assets/cards/idiom-dongshi.svg)
+![东施效颦](assets/cards/idiom-dongshi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🎀</span>
@@ -304,7 +304,7 @@
 ## I58 · 胸有成竹（北宋 · 苏轼《文与可画筼筜谷偃竹记》）
 
 <div class="enc-card" markdown="1">
-![胸有成竹](assets/cards/idiom-xiongyouchengzhu.svg)
+![胸有成竹](assets/cards/idiom-xiongyouchengzhu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🎋</span>
@@ -337,7 +337,7 @@
 ## I59 · 杞人忧天（战国 · 《列子·天瑞》）
 
 <div class="enc-card" markdown="1">
-![杞人忧天](assets/cards/idiom-qirenyoutian.svg)
+![杞人忧天](assets/cards/idiom-qirenyoutian.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">☁️</span>
@@ -370,7 +370,7 @@
 ## I60 · 走马观花（唐代 · 孟郊《登科后》）
 
 <div class="enc-card" markdown="1">
-![走马观花](assets/cards/idiom-zoumaguanghua.svg)
+![走马观花](assets/cards/idiom-zoumaguanghua.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐎</span>

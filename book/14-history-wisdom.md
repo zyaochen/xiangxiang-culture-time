@@ -7,7 +7,7 @@
 ## H01 · 曹冲称象（三国 · 《三国志·魏书》）
 
 <div class="enc-card" markdown="1">
-![曹冲称象](assets/cards/history-caochong.svg)
+![曹冲称象](assets/cards/history-caochong.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐘</span>
@@ -41,7 +41,7 @@
 ## H02 · 司马光砸缸（北宋 · 《宋史·司马光传》）
 
 <div class="enc-card" markdown="1">
-![司马光砸缸](assets/cards/history-sima-guang.svg)
+![司马光砸缸](assets/cards/history-sima-guang.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🪨</span>
@@ -75,7 +75,7 @@
 ## H03 · 何晏画地为庐（三国 · 《世说新语·夙惠》）
 
 <div class="enc-card" markdown="1">
-![何晏画地为庐](assets/cards/history-hey-an.svg)
+![何晏画地为庐](assets/cards/history-hey-an.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🏠</span>
@@ -109,7 +109,7 @@
 ## H04 · 诸葛恪得驴（三国 · 《三国志·吴书》）
 
 <div class="enc-card" markdown="1">
-![诸葛恪得驴](assets/cards/history-zhugeke.svg)
+![诸葛恪得驴](assets/cards/history-zhugeke.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐴</span>
@@ -143,7 +143,7 @@
 ## H05 · 王戎识李（西晋 · 《世说新语·雅量》）
 
 <div class="enc-card" markdown="1">
-![王戎识李](assets/cards/history-wangrong.svg)
+![王戎识李](assets/cards/history-wangrong.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🍐</span>
@@ -177,7 +177,7 @@
 ## H06 · 曹植七步成诗（三国 · 《世说新语·文学》）
 
 <div class="enc-card" markdown="1">
-![曹植七步成诗](assets/cards/history-caozhi.svg)
+![曹植七步成诗](assets/cards/history-caozhi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🖌️</span>
@@ -211,7 +211,7 @@
 ## H07 · 张衡数星星（东汉 · 《后汉书·张衡传》）
 
 <div class="enc-card" markdown="1">
-![张衡数星星](assets/cards/history-zhangheng.svg)
+![张衡数星星](assets/cards/history-zhangheng.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">⭐</span>
@@ -245,7 +245,7 @@
 ## H08 · 祖冲之算圆周率（南北朝 · 《隋书·律历志》）
 
 <div class="enc-card" markdown="1">
-![祖冲之算圆周率](assets/cards/history-zuchongzhi.svg)
+![祖冲之算圆周率](assets/cards/history-zuchongzhi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">⚪</span>
@@ -279,7 +279,7 @@
 ## H09 · 王羲之入木三分（东晋 · 《书断》）
 
 <div class="enc-card" markdown="1">
-![王羲之入木三分](assets/cards/history-wangxizhi.svg)
+![王羲之入木三分](assets/cards/history-wangxizhi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🖋️</span>
@@ -313,7 +313,7 @@
 ## H10 · 蔡伦造纸（东汉 · 《后汉书·蔡伦传》）
 
 <div class="enc-card" markdown="1">
-![蔡伦造纸](assets/cards/history-cailun.svg)
+![蔡伦造纸](assets/cards/history-cailun.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">📄</span>

@@ -7,7 +7,7 @@
 ## M01 · 盘古开天辟地（上古 · 徐整《三五历纪》）
 
 <div class="enc-card" markdown="1">
-![盘古开天辟地](assets/cards/myth-pangu.svg)
+![盘古开天辟地](assets/cards/myth-pangu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🌏</span>
@@ -41,7 +41,7 @@
 ## M02 · 女娲造人（上古 · 《风俗通义》）
 
 <div class="enc-card" markdown="1">
-![女娲造人](assets/cards/myth-nuwa-zaoren.svg)
+![女娲造人](assets/cards/myth-nuwa-zaoren.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🧒</span>
@@ -75,7 +75,7 @@
 ## M03 · 燧人钻木取火（上古 · 《韩非子·五蠹》）
 
 <div class="enc-card" markdown="1">
-![燧人钻木取火](assets/cards/myth-suiren.svg)
+![燧人钻木取火](assets/cards/myth-suiren.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🔥</span>
@@ -109,7 +109,7 @@
 ## M04 · 伏羲画八卦（上古 · 《周易·系辞》）
 
 <div class="enc-card" markdown="1">
-![伏羲画八卦](assets/cards/myth-fuxi.svg)
+![伏羲画八卦](assets/cards/myth-fuxi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">☯️</span>
@@ -143,7 +143,7 @@
 ## M05 · 神农尝百草（上古 · 《淮南子·修务训》）
 
 <div class="enc-card" markdown="1">
-![神农尝百草](assets/cards/myth-shennong.svg)
+![神农尝百草](assets/cards/myth-shennong.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🌿</span>
@@ -177,7 +177,7 @@
 ## M06 · 仓颉造字（上古 · 《淮南子·本经训》）
 
 <div class="enc-card" markdown="1">
-![仓颉造字](assets/cards/myth-cangjie.svg)
+![仓颉造字](assets/cards/myth-cangjie.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">✍️</span>
@@ -211,7 +211,7 @@
 ## M07 · 后羿射日（上古 · 《淮南子·本经训》）
 
 <div class="enc-card" markdown="1">
-![后羿射日](assets/cards/myth-houyi.svg)
+![后羿射日](assets/cards/myth-houyi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🏹</span>
@@ -245,7 +245,7 @@
 ## M08 · 嫦娥奔月（上古 · 《淮南子·览冥训》）
 
 <div class="enc-card" markdown="1">
-![嫦娥奔月](assets/cards/myth-chang-e.svg)
+![嫦娥奔月](assets/cards/myth-chang-e.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🌕</span>
@@ -279,7 +279,7 @@
 ## M09 · 玉兔捣药（汉 · 乐府《董逃行》）
 
 <div class="enc-card" markdown="1">
-![玉兔捣药](assets/cards/myth-yutu.svg)
+![玉兔捣药](assets/cards/myth-yutu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐇</span>
@@ -313,7 +313,7 @@
 ## M10 · 吴刚伐桂（唐 · 段成式《酉阳杂俎》）
 
 <div class="enc-card" markdown="1">
-![吴刚伐桂](assets/cards/myth-wugang.svg)
+![吴刚伐桂](assets/cards/myth-wugang.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🪓</span>
