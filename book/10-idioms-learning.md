@@ -7,7 +7,7 @@
 ## I37 · 凿壁偷光（西汉 · 《西京杂记》）
 
 <div class="enc-card" markdown="1">
-![凿壁偷光](assets/cards/idiom-zaobi.svg)
+![凿壁偷光](assets/cards/idiom-zaobi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🕯️</span>
@@ -40,7 +40,7 @@
 ## I38 · 囊萤映雪（晋代 · 《晋书·车胤传》）
 
 <div class="enc-card" markdown="1">
-![囊萤映雪](assets/cards/idiom-nangying.svg)
+![囊萤映雪](assets/cards/idiom-nangying.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">✨</span>
@@ -73,7 +73,7 @@
 ## I39 · 手不释卷（三国 · 《三国志·吴书·吕蒙传》）
 
 <div class="enc-card" markdown="1">
-![手不释卷](assets/cards/idiom-shoubu.svg)
+![手不释卷](assets/cards/idiom-shoubu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">📚</span>
@@ -106,7 +106,7 @@
 ## I40 · 韦编三绝（西汉 · 《史记·孔子世家》）
 
 <div class="enc-card" markdown="1">
-![韦编三绝](assets/cards/idiom-weibian.svg)
+![韦编三绝](assets/cards/idiom-weibian.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">📖</span>
@@ -139,7 +139,7 @@
 ## I41 · 铁杵磨针（唐代 · 《方舆胜览》）
 
 <div class="enc-card" markdown="1">
-![铁杵磨针](assets/cards/idiom-tiechumo.svg)
+![铁杵磨针](assets/cards/idiom-tiechumo.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🪡</span>
@@ -172,7 +172,7 @@
 ## I42 · 熟能生巧（宋代 · 《归田录》）
 
 <div class="enc-card" markdown="1">
-![熟能生巧](assets/cards/idiom-shuneng.svg)
+![熟能生巧](assets/cards/idiom-shuneng.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🏹</span>
@@ -205,7 +205,7 @@
 ## I43 · 专心致志（战国 · 《孟子·告子上》）
 
 <div class="enc-card" markdown="1">
-![专心致志](assets/cards/idiom-zhuanxin.svg)
+![专心致志](assets/cards/idiom-zhuanxin.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🎯</span>
@@ -238,7 +238,7 @@
 ## I44 · 废寝忘食（春秋 · 《论语·述而》）
 
 <div class="enc-card" markdown="1">
-![废寝忘食](assets/cards/idiom-feiqin.svg)
+![废寝忘食](assets/cards/idiom-feiqin.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🍚</span>
@@ -271,7 +271,7 @@
 ## I45 · 温故知新（春秋 · 《论语·为政》）
 
 <div class="enc-card" markdown="1">
-![温故知新](assets/cards/idiom-wengu.svg)
+![温故知新](assets/cards/idiom-wengu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🔄</span>
@@ -304,7 +304,7 @@
 ## I46 · 学而不厌（春秋 · 《论语·述而》）
 
 <div class="enc-card" markdown="1">
-![学而不厌](assets/cards/idiom-xueeryan.svg)
+![学而不厌](assets/cards/idiom-xueeryan.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🧩</span>
@@ -337,7 +337,7 @@
 ## I47 · 程门立雪（元 · 《宋史·杨时传》）
 
 <div class="enc-card" markdown="1">
-![程门立雪](assets/cards/idiom-chengmen.svg)
+![程门立雪](assets/cards/idiom-chengmen.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">❄️</span>
@@ -370,7 +370,7 @@
 ## I48 · 开卷有益（宋代 · 《渑水燕谈录》）
 
 <div class="enc-card" markdown="1">
-![开卷有益](assets/cards/idiom-kaijuan.svg)
+![开卷有益](assets/cards/idiom-kaijuan.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">📕</span>

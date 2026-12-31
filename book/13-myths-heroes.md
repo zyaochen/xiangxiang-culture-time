@@ -7,7 +7,7 @@
 ## M11 · 牛郎织女（汉 · 《古诗十九首》）
 
 <div class="enc-card" markdown="1">
-![牛郎织女](assets/cards/myth-niulang-zhinv.svg)
+![牛郎织女](assets/cards/myth-niulang-zhinv.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🌌</span>
@@ -41,7 +41,7 @@
 ## M12 · 大禹治水（上古 · 《尚书·禹贡》）
 
 <div class="enc-card" markdown="1">
-![大禹治水](assets/cards/myth-dayu.svg)
+![大禹治水](assets/cards/myth-dayu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🌊</span>
@@ -75,7 +75,7 @@
 ## M13 · 黄帝战蚩尤（上古 · 《史记·五帝本纪》）
 
 <div class="enc-card" markdown="1">
-![黄帝战蚩尤](assets/cards/myth-huangdi.svg)
+![黄帝战蚩尤](assets/cards/myth-huangdi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">👑</span>
@@ -109,7 +109,7 @@
 ## M14 · 嫘祖养蚕（上古 · 《通鉴外纪》）
 
 <div class="enc-card" markdown="1">
-![嫘祖养蚕](assets/cards/myth-leizu.svg)
+![嫘祖养蚕](assets/cards/myth-leizu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🧵</span>
@@ -143,7 +143,7 @@
 ## M15 · 哪吒闹海（明 · 《封神演义》）
 
 <div class="enc-card" markdown="1">
-![哪吒闹海](assets/cards/myth-nezha.svg)
+![哪吒闹海](assets/cards/myth-nezha.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">⛵</span>
@@ -177,7 +177,7 @@
 ## M16 · 八仙过海（明 · 《东游记》）
 
 <div class="enc-card" markdown="1">
-![八仙过海](assets/cards/myth-baxian.svg)
+![八仙过海](assets/cards/myth-baxian.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🥢</span>
@@ -211,7 +211,7 @@
 ## M17 · 鲤鱼跳龙门（汉 · 《三秦记》）
 
 <div class="enc-card" markdown="1">
-![鲤鱼跳龙门](assets/cards/myth-liyu-tiaolongmen.svg)
+![鲤鱼跳龙门](assets/cards/myth-liyu-tiaolongmen.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐟</span>
@@ -245,7 +245,7 @@
 ## M18 · 年兽的传说（民间 · 年俗传说）
 
 <div class="enc-card" markdown="1">
-![年兽的传说](assets/cards/myth-nian-shou.svg)
+![年兽的传说](assets/cards/myth-nian-shou.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🧨</span>
@@ -279,7 +279,7 @@
 ## M19 · 田螺姑娘（晋 · 《搜神后记》）
 
 <div class="enc-card" markdown="1">
-![田螺姑娘](assets/cards/myth-tianluo.svg)
+![田螺姑娘](assets/cards/myth-tianluo.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐚</span>
@@ -313,7 +313,7 @@
 ## M20 · 龙王行雨（民间 · 龙王传说）
 
 <div class="enc-card" markdown="1">
-![龙王行雨](assets/cards/myth-longwang.svg)
+![龙王行雨](assets/cards/myth-longwang.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐉</span>

@@ -23,6 +23,14 @@ DATA_DIR = ROOT / "data"
 BOOK_DIR = ROOT / "book"
 PG_DIR = ROOT / "playground"
 
+
+def _card_rel(prefix: str, item_id: str) -> str:
+    """Prefer upgraded mineral-watercolor WebP when present, else fall back to SVG."""
+    webp = BOOK_DIR / "assets" / "cards" / f"{prefix}-{item_id}.webp"
+    ext = "webp" if webp.is_file() else "svg"
+    return f"assets/cards/{prefix}-{item_id}.{ext}"
+
+
 IDIOM_GROUP_BLURB = {
     "persistence": "陪孩子感受恒心、担当与勇气。",
     "wisdom": "教孩子看清方向、开阔眼界与换位思考。",
@@ -123,7 +131,7 @@ def render_festival(f: dict, names: dict[str, str] | None = None) -> str:
     return f"""## {f["code"]} · {f["name"]}（{f["lunar_date"]}）
 
 <div class="enc-card" markdown="1">
-![{f["name"]}](assets/cards/festival-{f["id"]}.svg)
+![{f["name"]}]({_card_rel("festival", f["id"])})
 
 <div class="enc-meta">
   <span class="enc-pill">🏮 {f["emoji"]}</span>
@@ -163,7 +171,7 @@ def render_zodiac(z: dict, names: dict[str, str] | None = None) -> str:
     return f"""## {z["code"]} · {z["name"]}（{z["emoji"]}）
 
 <div class="enc-card" markdown="1">
-![{z["name"]}](assets/cards/zodiac-{z["id"]}.svg)
+![{z["name"]}]({_card_rel("zodiac", z["id"])})
 
 <div class="enc-meta">
   <span class="enc-pill">{z["emoji"]}</span>
@@ -200,7 +208,7 @@ def render_idiom(s: dict, names: dict[str, str] | None = None) -> str:
     return f"""## {s["code"]} · {s["idiom"]}（{s["source_dynasty"]}）
 
 <div class="enc-card" markdown="1">
-![{s["idiom"]}](assets/cards/idiom-{s["id"]}.svg)
+![{s["idiom"]}]({_card_rel("idiom", s["id"])})
 
 <div class="enc-meta">
   <span class="enc-pill">{s["emoji"]}</span>
@@ -236,7 +244,7 @@ def render_myth(m: dict, names: dict[str, str] | None = None) -> str:
     return f"""## {m["code"]} · {m["name"]}（{m["source"]}）
 
 <div class="enc-card" markdown="1">
-![{m["name"]}](assets/cards/myth-{m["id"]}.svg)
+![{m["name"]}]({_card_rel("myth", m["id"])})
 
 <div class="enc-meta">
   <span class="enc-pill">{m["emoji"]}</span>
@@ -273,7 +281,7 @@ def render_history(h: dict, names: dict[str, str] | None = None) -> str:
     return f"""## {h["code"]} · {h["title"]}（{h["era"]}）
 
 <div class="enc-card" markdown="1">
-![{h["title"]}](assets/cards/history-{h["id"]}.svg)
+![{h["title"]}]({_card_rel("history", h["id"])})
 
 <div class="enc-meta">
   <span class="enc-pill">{h["emoji"]}</span>
@@ -310,7 +318,7 @@ def render_time_card(t: dict, names: dict[str, str] | None = None) -> str:
     return f"""## {t["code"]} · {t["title"]}（{t["flip_label"]}）
 
 <div class="enc-card" markdown="1">
-![{t["title"]}](assets/cards/time-{t["id"]}.svg)
+![{t["title"]}]({_card_rel("time", t["id"])})
 
 <div class="enc-meta">
   <span class="enc-pill">{t["flip_label"].split(" vs ")[0]}</span>
@@ -642,7 +650,7 @@ def render_outputs() -> dict[Path, str]:
         for it in items:
             en = template_enrichment(it, kind)
             merged = dict(it)
-            merged["card_svg"] = f"../assets/cards/{pfx}-{it['id']}.svg"
+            merged["card_svg"] = f"../{_card_rel(pfx, it['id'])}"
             for ek in (
                 "habitat",
                 "era_background",
@@ -657,13 +665,29 @@ def render_outputs() -> dict[Path, str]:
             out.append(merged)
         return out
 
-    svg_assets = [
-        f"../assets/svg/{p.name}"
-        for p in sorted((BOOK_DIR / "assets" / "svg").glob("*.svg"))
-    ] + [
-        f"../assets/cards/{p.name}"
-        for p in sorted((BOOK_DIR / "assets" / "cards").glob("*.svg"))
+    solar_enriched = [
+        {
+            **t,
+            "card_svg": f"../{_card_rel('solar', t['id'])}",
+        }
+        for t in SOLAR_TERMS_24
     ]
+
+    svg_assets = (
+        [
+            f"../assets/svg/{p.name}"
+            for p in sorted((BOOK_DIR / "assets" / "svg").glob("*.svg"))
+        ]
+        + [
+            f"../assets/cards/{p.name}"
+            for p in sorted((BOOK_DIR / "assets" / "cards").glob("*.webp"))
+        ]
+        + [
+            f"../assets/cards/{p.name}"
+            for p in sorted((BOOK_DIR / "assets" / "cards").glob("*.svg"))
+            if not (BOOK_DIR / "assets" / "cards" / f"{p.stem}.webp").is_file()
+        ]
+    )
     payload = {
         "version": "4.0",
         "festivals": _attach(festivals, "festival"),
@@ -683,7 +707,7 @@ def render_outputs() -> dict[Path, str]:
             {"key": g["key"], "label": g["title"], "ids": g["ids"]}
             for g in HISTORY_GROUPS
         ],
-        "solar_terms": SOLAR_TERMS_24,
+        "solar_terms": solar_enriched,
         "svgAssets": svg_assets,
     }
     outputs[PG_DIR / "data.js"] = (

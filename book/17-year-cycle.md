@@ -21,6 +21,8 @@
 ### 01 · 立春（Lìchūn · 2月3日–5日）
 
 <div class="enc-card" markdown="1">
+![立春](assets/cards/solar-lichun.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🌱 春季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 2月3日–5日</span>
@@ -36,6 +38,8 @@
 ### 02 · 雨水（Yǔshuǐ · 2月18日–20日）
 
 <div class="enc-card" markdown="1">
+![雨水](assets/cards/solar-yushui.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🌧️ 春季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 2月18日–20日</span>
@@ -51,6 +55,8 @@
 ### 03 · 惊蛰（Jīngzhé · 3月5日–7日）
 
 <div class="enc-card" markdown="1">
+![惊蛰](assets/cards/solar-jingzhe.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">⚡ 春季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 3月5日–7日</span>
@@ -66,6 +72,8 @@
 ### 04 · 春分（Chūnfēn · 3月20日–22日）
 
 <div class="enc-card" markdown="1">
+![春分](assets/cards/solar-chunfen.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">⚖️ 春季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 3月20日–22日</span>
@@ -81,6 +89,8 @@
 ### 05 · 清明（Qīngmíng · 4月4日–6日）
 
 <div class="enc-card" markdown="1">
+![清明](assets/cards/solar-qingming_term.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🪁 春季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 4月4日–6日</span>
@@ -96,6 +106,8 @@
 ### 06 · 谷雨（Gǔyǔ · 4月19日–21日）
 
 <div class="enc-card" markdown="1">
+![谷雨](assets/cards/solar-guyu.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🌾 春季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 4月19日–21日</span>
@@ -113,6 +125,8 @@
 ### 07 · 立夏（Lìxià · 5月5日–7日）
 
 <div class="enc-card" markdown="1">
+![立夏](assets/cards/solar-lixia.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🥚 夏季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 5月5日–7日</span>
@@ -128,6 +142,8 @@
 ### 08 · 小满（Xiǎomǎn · 5月20日–22日）
 
 <div class="enc-card" markdown="1">
+![小满](assets/cards/solar-xiaoman.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🌻 夏季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 5月20日–22日</span>
@@ -143,6 +159,8 @@
 ### 09 · 芒种（Mángzhòng · 6月5日–7日）
 
 <div class="enc-card" markdown="1">
+![芒种](assets/cards/solar-mangzhong.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🌾 夏季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 6月5日–7日</span>
@@ -158,6 +176,8 @@
 ### 10 · 夏至（Xiàzhì · 6月21日–22日）
 
 <div class="enc-card" markdown="1">
+![夏至](assets/cards/solar-xiazhi.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">☀️ 夏季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 6月21日–22日</span>
@@ -173,6 +193,8 @@
 ### 11 · 小暑（Xiǎoshǔ · 7月6日–8日）
 
 <div class="enc-card" markdown="1">
+![小暑](assets/cards/solar-xiaoshu.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🍉 夏季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 7月6日–8日</span>
@@ -188,6 +210,8 @@
 ### 12 · 大暑（Dàshǔ · 7月22日–24日）
 
 <div class="enc-card" markdown="1">
+![大暑](assets/cards/solar-dashu.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🍧 夏季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 7月22日–24日</span>
@@ -205,6 +229,8 @@
 ### 13 · 立秋（Lìqiū · 8月7日–9日）
 
 <div class="enc-card" markdown="1">
+![立秋](assets/cards/solar-liqiu.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🍂 秋季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 8月7日–9日</span>
@@ -220,6 +246,8 @@
 ### 14 · 处暑（Chǔshǔ · 8月22日–24日）
 
 <div class="enc-card" markdown="1">
+![处暑](assets/cards/solar-chushu.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">☁️ 秋季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 8月22日–24日</span>
@@ -235,6 +263,8 @@
 ### 15 · 白露（Báilù · 9月7日–9日）
 
 <div class="enc-card" markdown="1">
+![白露](assets/cards/solar-bailu.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">💧 秋季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 9月7日–9日</span>
@@ -250,6 +280,8 @@
 ### 16 · 秋分（Qiūfēn · 9月22日–24日）
 
 <div class="enc-card" markdown="1">
+![秋分](assets/cards/solar-qiufen.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🌕 秋季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 9月22日–24日</span>
@@ -265,6 +297,8 @@
 ### 17 · 寒露（Hánlù · 10月8日–9日）
 
 <div class="enc-card" markdown="1">
+![寒露](assets/cards/solar-hanlu.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🌼 秋季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 10月8日–9日</span>
@@ -280,6 +314,8 @@
 ### 18 · 霜降（Shuāngjiàng · 10月23日–24日）
 
 <div class="enc-card" markdown="1">
+![霜降](assets/cards/solar-shuangjiang.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🍁 秋季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 10月23日–24日</span>
@@ -297,6 +333,8 @@
 ### 19 · 立冬（Lìdōng · 11月7日–8日）
 
 <div class="enc-card" markdown="1">
+![立冬](assets/cards/solar-lidong.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🥟 冬季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 11月7日–8日</span>
@@ -312,6 +350,8 @@
 ### 20 · 小雪（Xiǎoxuě · 11月22日–23日）
 
 <div class="enc-card" markdown="1">
+![小雪](assets/cards/solar-xiaoxue.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🌨️ 冬季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 11月22日–23日</span>
@@ -327,6 +367,8 @@
 ### 21 · 大雪（Dàxuě · 12月6日–8日）
 
 <div class="enc-card" markdown="1">
+![大雪](assets/cards/solar-daxue.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">⛄ 冬季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 12月6日–8日</span>
@@ -342,6 +384,8 @@
 ### 22 · 冬至（Dōngzhì · 12月21日–23日）
 
 <div class="enc-card" markdown="1">
+![冬至](assets/cards/solar-dongzhi_term.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🏮 冬季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 12月21日–23日</span>
@@ -357,6 +401,8 @@
 ### 23 · 小寒（Xiǎohán · 1月5日–7日）
 
 <div class="enc-card" markdown="1">
+![小寒](assets/cards/solar-xiaohan.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🧣 冬季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 1月5日–7日</span>
@@ -372,6 +418,8 @@
 ### 24 · 大寒（Dàhán · 1月20日–21日）
 
 <div class="enc-card" markdown="1">
+![大寒](assets/cards/solar-dahan.webp)
+
 <div class="enc-meta">
   <span class="enc-pill">🧧 冬季</span>
   <span class="enc-pill enc-pill-warm">📅 公历 1月20日–21日</span>

@@ -7,7 +7,7 @@
 ## I13 · 塞翁失马（西汉 · 《淮南子·人间训》）
 
 <div class="enc-card" markdown="1">
-![塞翁失马](assets/cards/idiom-sleon.svg)
+![塞翁失马](assets/cards/idiom-sleon.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐴</span>
@@ -40,7 +40,7 @@
 ## I14 · 南辕北辙（战国 · 《战国策·魏策》）
 
 <div class="enc-card" markdown="1">
-![南辕北辙](assets/cards/idiom-nanji.svg)
+![南辕北辙](assets/cards/idiom-nanji.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🦊</span>
@@ -73,7 +73,7 @@
 ## I15 · 井底之蛙（战国 · 《庄子·秋水》）
 
 <div class="enc-card" markdown="1">
-![井底之蛙](assets/cards/idiom-jingdiwa.svg)
+![井底之蛙](assets/cards/idiom-jingdiwa.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐸</span>
@@ -106,7 +106,7 @@
 ## I16 · 盲人摸象（南北朝 · 《大般涅槃经》）
 
 <div class="enc-card" markdown="1">
-![盲人摸象](assets/cards/idiom-lougenpi.svg)
+![盲人摸象](assets/cards/idiom-lougenpi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🍈</span>
@@ -139,7 +139,7 @@
 ## I17 · 叶公好龙（西汉 · 《新序·杂事》）
 
 <div class="enc-card" markdown="1">
-![叶公好龙](assets/cards/idiom-zhangonglong.svg)
+![叶公好龙](assets/cards/idiom-zhangonglong.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐉</span>
@@ -172,7 +172,7 @@
 ## I18 · 画蛇添足（战国 · 《战国策·齐策》）
 
 <div class="enc-card" markdown="1">
-![画蛇添足](assets/cards/idiom-huaibi.svg)
+![画蛇添足](assets/cards/idiom-huaibi.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐍</span>
@@ -205,7 +205,7 @@
 ## I19 · 打草惊蛇（宋代 · 《南唐近事》）
 
 <div class="enc-card" markdown="1">
-![打草惊蛇](assets/cards/idiom-dengdryan.svg)
+![打草惊蛇](assets/cards/idiom-dengdryan.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">😊</span>
@@ -238,7 +238,7 @@
 ## I20 · 杯水车薪（战国 · 《孟子·告子上》）
 
 <div class="enc-card" markdown="1">
-![杯水车薪](assets/cards/idiom-beizhou.svg)
+![杯水车薪](assets/cards/idiom-beizhou.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🌊</span>
@@ -271,7 +271,7 @@
 ## I21 · 对牛弹琴（东汉 · 《理惑论》）
 
 <div class="enc-card" markdown="1">
-![对牛弹琴](assets/cards/idiom-aici.svg)
+![对牛弹琴](assets/cards/idiom-aici.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐯</span>
@@ -304,7 +304,7 @@
 ## I22 · 守株待兔（战国 · 《韩非子·五蠹》）
 
 <div class="enc-card" markdown="1">
-![守株待兔](assets/cards/idiom-shouzhudaitu.svg)
+![守株待兔](assets/cards/idiom-shouzhudaitu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐰</span>
@@ -337,7 +337,7 @@
 ## I23 · 拔苗助长（战国 · 《孟子·公孙丑上》）
 
 <div class="enc-card" markdown="1">
-![拔苗助长](assets/cards/idiom-bamiaozhuzhang.svg)
+![拔苗助长](assets/cards/idiom-bamiaozhuzhang.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🌱</span>
@@ -370,7 +370,7 @@
 ## I24 · 刻舟求剑（战国 · 《吕氏春秋·察今》）
 
 <div class="enc-card" markdown="1">
-![刻舟求剑](assets/cards/idiom-kezhouqiujian.svg)
+![刻舟求剑](assets/cards/idiom-kezhouqiujian.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🚣</span>

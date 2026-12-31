@@ -7,7 +7,7 @@
 ## I01 · 愚公移山（战国 · 《列子·汤问》）
 
 <div class="enc-card" markdown="1">
-![愚公移山](assets/cards/idiom-yugong.svg)
+![愚公移山](assets/cards/idiom-yugong.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">⛰️</span>
@@ -40,7 +40,7 @@
 ## I02 · 精卫填海（先秦 · 《山海经·北山经》）
 
 <div class="enc-card" markdown="1">
-![精卫填海](assets/cards/idiom-jingwei.svg)
+![精卫填海](assets/cards/idiom-jingwei.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐦</span>
@@ -73,7 +73,7 @@
 ## I03 · 女娲补天（西汉 · 《淮南子·览冥训》）
 
 <div class="enc-card" markdown="1">
-![女娲补天](assets/cards/idiom-nuxia.svg)
+![女娲补天](assets/cards/idiom-nuxia.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐌</span>
@@ -106,7 +106,7 @@
 ## I04 · 夸父追日（先秦 · 《山海经·海外北经》）
 
 <div class="enc-card" markdown="1">
-![夸父追日](assets/cards/idiom-kuafu.svg)
+![夸父追日](assets/cards/idiom-kuafu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🌞</span>
@@ -139,7 +139,7 @@
 ## I05 · 背水一战（西汉 · 《史记·淮阴侯列传》）
 
 <div class="enc-card" markdown="1">
-![背水一战](assets/cards/idiom-chishui.svg)
+![背水一战](assets/cards/idiom-chishui.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">💧</span>
@@ -172,7 +172,7 @@
 ## I06 · 望梅止渴（南朝宋 · 《世说新语·假谲》）
 
 <div class="enc-card" markdown="1">
-![望梅止渴](assets/cards/idiom-caimeng.svg)
+![望梅止渴](assets/cards/idiom-caimeng.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🍊</span>
@@ -205,7 +205,7 @@
 ## I07 · 亡羊补牢（战国 · 《战国策·楚策》）
 
 <div class="enc-card" markdown="1">
-![亡羊补牢](assets/cards/idiom-wanjx.svg)
+![亡羊补牢](assets/cards/idiom-wanjx.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐰</span>
@@ -238,7 +238,7 @@
 ## I08 · 画龙点睛（唐代 · 《历代名画记》）
 
 <div class="enc-card" markdown="1">
-![画龙点睛](assets/cards/idiom-yuechuddn.svg)
+![画龙点睛](assets/cards/idiom-yuechuddn.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🎨</span>
@@ -271,7 +271,7 @@
 ## I09 · 破釜沉舟（秦末 · 《史记·项羽本纪》）
 
 <div class="enc-card" markdown="1">
-![破釜沉舟](assets/cards/idiom-pofu.svg)
+![破釜沉舟](assets/cards/idiom-pofu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🔥</span>
@@ -304,7 +304,7 @@
 ## I10 · 卧薪尝胆（春秋 · 《史记·越王勾践世家》）
 
 <div class="enc-card" markdown="1">
-![卧薪尝胆](assets/cards/idiom-woxin.svg)
+![卧薪尝胆](assets/cards/idiom-woxin.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🌾</span>
@@ -337,7 +337,7 @@
 ## I11 · 闻鸡起舞（东晋 · 《晋书·祖逖传》）
 
 <div class="enc-card" markdown="1">
-![闻鸡起舞](assets/cards/idiom-wenjiqiwu.svg)
+![闻鸡起舞](assets/cards/idiom-wenjiqiwu.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">🐓</span>
@@ -370,7 +370,7 @@
 ## I12 · 滴水穿石（宋代 · 《鹤林玉露》）
 
 <div class="enc-card" markdown="1">
-![滴水穿石](assets/cards/idiom-dishichuan.svg)
+![滴水穿石](assets/cards/idiom-dishichuan.webp)
 
 <div class="enc-meta">
   <span class="enc-pill">💧</span>
